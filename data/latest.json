@@ -1,47 +1,39 @@
 {
- "question": "how does the circuit breaker help when a provider never answers?",
+ "question": "how do I take the relic from my rival?",
  "mode": "answer",
  "sentences": [
   {
-   "text": "When a provider never answers, the circuit breaker reduces the median time‑to‑first‑token from about 2 seconds to roughly 50 ms, while the p99 remains near 2 seconds.",
+   "text": "Use `c` to select an entrance to watch; if the rival comes in by that entrance carrying the relic, the relic becomes yours.",
    "sources": [
     1,
     2
    ]
   },
   {
-   "text": "Without a breaker every request waits the full timeout, but with a breaker only the few requests that trip it (and occasional probes) incur the 2‑second delay, so most requests complete quickly.",
+   "text": "When you are at the relic’s location you can press `g` to take it.",
    "sources": [
-    3
+    2
    ]
   }
  ],
- "ms": 2962,
+ "ms": 2695,
  "date": "2026-12-02",
  "sources": [
   {
-   "repo": "modelmesh",
-   "path": "docs/benchmarks.md",
-   "line": 124,
-   "score": 0.779,
-   "quote": "mock-a never answers. mock-b is healthy. `first_token` is 2 s, and the load is 50",
-   "commit": "cb246475112f974af2cc73780269ca7f632f7e42"
-  },
-  {
-   "repo": "modelmesh",
+   "repo": "last-ferry",
    "path": "README.md",
-   "line": 40,
-   "score": 0.779,
-   "quote": "| Dead primary provider (never answers) | Median TTFT **2,052 ms → 52 ms** with the circuit breaker |",
-   "commit": "cb246475112f974af2cc73780269ca7f632f7e42"
+   "line": 77,
+   "score": 0.567,
+   "quote": "lasts 60s. If the rival comes in by that entrance carrying the relic, the relic is yours. The other entrance stays",
+   "commit": "35d3b2da75660c99e7feb7f81807f48721063fc2"
   },
   {
-   "repo": "modelmesh",
-   "path": "docs/benchmarks.md",
-   "line": 132,
-   "score": 0.428,
-   "quote": "- **Without a breaker:** every request waits the full first-token timeout on the dead",
-   "commit": "cb246475112f974af2cc73780269ca7f632f7e42"
+   "repo": "last-ferry",
+   "path": "README.md",
+   "line": 88,
+   "score": 0.793,
+   "quote": "| `g` | take the relic |",
+   "commit": "35d3b2da75660c99e7feb7f81807f48721063fc2"
   }
  ]
 }
