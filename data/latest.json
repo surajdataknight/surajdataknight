@@ -1,16 +1,23 @@
 {
- "question": "does he know go?",
- "mode": "quotes",
- "sentences": [],
- "ms": 494,
+ "question": "how do I take the relic from my rival?",
+ "mode": "answer",
+ "sentences": [
+  {
+   "text": "Set a watch on an entrance; after the 10‑second setup, if your rival arrives carrying the relic the relic becomes yours.",
+   "sources": [
+    1
+   ]
+  }
+ ],
+ "ms": 2306,
  "date": "2026-12-02",
  "sources": [
   {
    "repo": "last-ferry",
    "path": "README.md",
    "line": 77,
-   "score": 0.721,
-   "quote": "The practice rival knows where the relic is and sets off for it at the first bell. Get there first, or meet it at",
+   "score": 0.567,
+   "quote": "lasts 60s. If the rival comes in by that entrance carrying the relic, the relic is yours. The other entrance stays",
    "commit": "35d3b2da75660c99e7feb7f81807f48721063fc2"
   }
  ]
