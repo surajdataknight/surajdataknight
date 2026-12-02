@@ -59,6 +59,14 @@ def link(s):
     return f"https://github.com/{USER}/{s['repo']}/blob/{s['commit']}/{s['path']}#L{s['line']}"
 
 
+def cited_only(sentences, kept):
+    """Keep only the sources the answer cites, renumbered 1..n in order."""
+    cited = sorted({n for x in sentences for n in x["sources"]})
+    remap = {old: new for new, old in enumerate(cited, 1)}
+    return ([dict(x, sources=[remap[n] for n in x["sources"]]) for x in sentences],
+            [kept[n - 1] for n in cited])
+
+
 def reply_text(question, r, kept, best):
     if r["mode"] == "not_found":
         return ("Nothing in my public repos answers this. The closest passage scored "
@@ -66,10 +74,10 @@ def reply_text(question, r, kept, best):
                 "Try naming a project (modelmesh, last-ferry, todo-cli) or a topic from their docs.")
     out = []
     if r["mode"] == "answer":
-        cited = sorted({n for s in r["sentences"] for n in s["sources"]})
-        out.append("\n".join(s["text"] + " " + "".join(f"[{n}]" for n in s["sources"]) for s in r["sentences"]))
+        sentences, sources = cited_only(r["sentences"], kept)
+        out.append("\n".join(x["text"] + " " + "".join(f"[{n}]" for n in x["sources"]) for x in sentences))
         out.append("**Sources**\n" + "\n".join(
-            f"{n}. [{kept[n-1]['repo']}/{kept[n-1]['path']}:{kept[n-1]['line']}]({link(kept[n-1])})" for n in cited))
+            f"{n}. [{h['repo']}/{h['path']}:{h['line']}]({link(h)})" for n, h in enumerate(sources, 1)))
     else:
         out.append("I found passages that may help, but no written answer passed every check, so here they are as they are:")
         out.append("\n".join(f"{n}. [{h['repo']}/{h['path']}:{h['line']}]({link(h)})\n   > {render.clean(h['quote'])}"
@@ -123,10 +131,7 @@ def main():
         print("panel unchanged")
         return
     if r["mode"] == "answer":
-        cited = sorted({n for s in r["sentences"] for n in s["sources"]})
-        remap = {old: new for new, old in enumerate(cited, 1)}
-        sentences = [dict(s, sources=[remap[n] for n in s["sources"]]) for s in r["sentences"]]
-        sources = [kept[n - 1] for n in cited]
+        sentences, sources = cited_only(r["sentences"], kept)
     else:
         sentences, sources = [], kept[:2]
     latest = {"question": question, "mode": r["mode"], "sentences": sentences, "ms": ms,
