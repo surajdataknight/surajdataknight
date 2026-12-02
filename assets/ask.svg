@@ -16,9 +16,9 @@
 <text x="808" y="34" text-anchor="end" class="s d">latest · 2026-12-02</text>
 <rect x="32" y="44" width="776" height="32" rx="6" fill="#110e1a" stroke="#272038"/>
 <text x="46" y="65"><tspan class="v b">?</tspan>  <tspan class="p">how do I take the relic from my rival?</tspan></text>
-<text x="32" y="102" class="s fade" style="animation-delay:0.30s">Use `c` to select an entrance to watch; if the rival comes in by that entrance carrying the relic, the</text>
+<text x="32" y="102" class="s fade" style="animation-delay:0.30s">Use c to select an entrance to watch; if the rival comes in by that entrance carrying the relic, the</text>
 <text x="32" y="120" class="s fade" style="animation-delay:0.42s">relic becomes yours. <tspan class="v">[1][2]</tspan></text>
-<text x="32" y="143" class="s fade" style="animation-delay:0.54s">When you are at the relic’s location you can press `g` to take it. <tspan class="v">[2]</tspan></text>
+<text x="32" y="143" class="s fade" style="animation-delay:0.54s">When you are at the relic’s location you can press g to take it. <tspan class="v">[2]</tspan></text>
 <text x="32" y="171" class="s d">[1]</text>
 <rect x="66" y="162" width="80" height="7" rx="2" fill="#272038"/>
 <rect class="grow" style="animation-delay:0.55s" x="66" y="162" width="45" height="7" rx="2" fill="#a78bfa"/>

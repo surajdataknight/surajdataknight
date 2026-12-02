@@ -52,8 +52,9 @@ def panel(latest):
         k = 0
         for s in latest["sentences"]:
             marks = "".join(f"[{n}]" for n in s["sources"])
-            for j, ln in enumerate(textwrap.wrap(s["text"], WRAP)):
-                tail = f' <tspan class="v">{marks}</tspan>' if j == len(textwrap.wrap(s["text"], WRAP)) - 1 else ""
+            lines = textwrap.wrap(re.sub(r"\*\*|`", "", s["text"]), WRAP)
+            for j, ln in enumerate(lines):
+                tail = f' <tspan class="v">{marks}</tspan>' if j == len(lines) - 1 else ""
                 g.append(f'<text x="32" y="{y}" class="s fade" style="animation-delay:{.3 + k*.12:.2f}s">{e(ln)}{tail}</text>')
                 y += 18; k += 1
             y += 5
