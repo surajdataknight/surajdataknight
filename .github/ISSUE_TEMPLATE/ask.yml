@@ -1,0 +1,17 @@
+name: Ask about my work
+description: Ask a question about my public projects. You get an answer with sources, or quotes, or an honest "not found".
+title: "ask: "
+labels: ["ask"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: "One question, in plain words. For example: how does modelmesh handle a provider failing mid-stream?"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Press **Create**. A reply with sources appears in this issue in about a minute, then the issue closes.
+        Up to 3 questions per person per day. Your question may appear on my profile if it only uses words from my docs.

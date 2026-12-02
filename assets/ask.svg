@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="282" viewBox="0 0 840 282" role="img" aria-label="Ask my profile: the latest question and its answer with sources">
+<style>text{font-family:ui-monospace,'JetBrains Mono','Cascadia Code',SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:13.5px;fill:#ddd7ea}
+.d{fill:#827a96} .f{fill:#4a4260} .v{fill:#a78bfa} .li{fill:#c4b5fd} .p{fill:#f1ecff} .g{fill:#86efac} .a{fill:#fbbf24}
+.b{font-weight:700} .s{font-size:12px}
+.blink{animation:bl 1.1s steps(1) infinite} @keyframes bl{50%{fill-opacity:0}}
+.grow{transform-box:fill-box;transform-origin:left;animation:gr .9s cubic-bezier(.2,.8,.2,1) both} @keyframes gr{from{transform:scaleX(0)}}
+.fade{opacity:0;animation:fd .4s ease-out forwards} @keyframes fd{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.blink,.grow,.fade{animation:none!important;opacity:1;fill-opacity:1}}</style>
+<defs>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" opacity=".018"/></pattern>
+<radialGradient id="vig" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#6d28d9" stop-opacity=".16"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x=".5" y=".5" width="839" height="281" rx="10" fill="#0b0911" stroke="#272038"/>
+<rect x="1" y="1" width="838" height="280" rx="10" fill="url(#vig)"/>
+<text x="32" y="34"><tspan class="v b">ask my profile</tspan><tspan class="s d">  · search my public repos, then an LLM writes and a second one checks</tspan></text>
+<text x="808" y="34" text-anchor="end" class="s d">latest · 2026-12-02</text>
+<rect x="32" y="44" width="776" height="32" rx="6" fill="#110e1a" stroke="#272038"/>
+<text x="46" y="65"><tspan class="v b">?</tspan>  <tspan class="p">how does the circuit breaker help when a provider never answers?</tspan></text>
+<text x="32" y="102" class="s fade" style="animation-delay:0.30s">When a provider never answers, the circuit breaker reduces the median time‑to‑first‑token from about</text>
+<text x="32" y="120" class="s fade" style="animation-delay:0.42s">2 seconds to roughly 50 ms, while the p99 remains near 2 seconds. <tspan class="v">[1][2]</tspan></text>
+<text x="32" y="143" class="s fade" style="animation-delay:0.54s">Without a breaker every request waits the full timeout, but with a breaker only the few requests that</text>
+<text x="32" y="161" class="s fade" style="animation-delay:0.66s">trip it (and occasional probes) incur the 2‑second delay, so most requests complete quickly. <tspan class="v">[3]</tspan></text>
+<text x="32" y="189" class="s d">[1]</text>
+<rect x="66" y="180" width="80" height="7" rx="2" fill="#272038"/>
+<rect class="grow" style="animation-delay:0.55s" x="66" y="180" width="62" height="7" rx="2" fill="#a78bfa"/>
+<text x="154" y="189" class="s li">0.78</text>
+<text x="200" y="189" class="s v">modelmesh/docs/benchmarks.md:124</text>
+<text x="32" y="208" class="s d">[2]</text>
+<rect x="66" y="199" width="80" height="7" rx="2" fill="#272038"/>
+<rect class="grow" style="animation-delay:0.70s" x="66" y="199" width="62" height="7" rx="2" fill="#a78bfa"/>
+<text x="154" y="208" class="s li">0.78</text>
+<text x="200" y="208" class="s v">modelmesh/README.md:40</text>
+<text x="32" y="227" class="s d">[3]</text>
+<rect x="66" y="218" width="80" height="7" rx="2" fill="#272038"/>
+<rect class="grow" style="animation-delay:0.85s" x="66" y="218" width="34" height="7" rx="2" fill="#a78bfa"/>
+<text x="154" y="227" class="s li">0.43</text>
+<text x="200" y="227" class="s v">modelmesh/docs/benchmarks.md:132</text>
+<line x1="32" y1="244" x2="808" y2="244" stroke="#272038" stroke-dasharray="2 4"/>
+<text x="32" y="260" class="s"><tspan class="g">answer</tspan>  3 sources · checks pass · judge pass <tspan class="d">· bm25 + groq · 3.0 s</tspan></text>
+<text x="808" y="260" text-anchor="end" class="s"><tspan class="li">ask your own below </tspan><tspan class="v blink">█</tspan></text>
+<rect x="1" y="1" width="838" height="280" rx="10" fill="url(#scan)" pointer-events="none"/>
+</svg>
