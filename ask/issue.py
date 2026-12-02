@@ -60,8 +60,8 @@ def link(s):
 
 
 def cited_only(sentences, kept):
-    """Keep only the sources the answer cites, renumbered 1..n in order."""
-    cited = sorted({n for x in sentences for n in x["sources"]})
+    """Keep only the sources the answer cites, highest confidence first, renumbered 1..n."""
+    cited = sorted({n for x in sentences for n in x["sources"]}, key=lambda n: (-kept[n - 1]["score"], n))
     remap = {old: new for new, old in enumerate(cited, 1)}
     return ([dict(x, sources=[remap[n] for n in x["sources"]]) for x in sentences],
             [kept[n - 1] for n in cited])
@@ -69,8 +69,10 @@ def cited_only(sentences, kept):
 
 def reply_text(question, r, kept, best):
     if r["mode"] == "not_found":
-        return ("Nothing in my public repos answers this. The closest passage scored "
-                f"{best:.2f}, below the {THRESHOLD} I need before answering.\n\n"
+        why = ("Some passages share words with your question, but none of them answers it."
+               if r.get("why") == "writer" else
+               f"The closest passage scored {best:.2f}, below the {THRESHOLD} I need before answering.")
+        return (f"Nothing in my public repos answers this. {why}\n\n"
                 "Try naming a project (modelmesh, last-ferry, todo-cli) or a topic from their docs.")
     out = []
     if r["mode"] == "answer":
@@ -133,7 +135,7 @@ def main():
     if r["mode"] == "answer":
         sentences, sources = cited_only(r["sentences"], kept)
     else:
-        sentences, sources = [], kept[:2]
+        sentences, sources = [], sorted(kept, key=lambda h: -h["score"])[:2]
     latest = {"question": question, "mode": r["mode"], "sentences": sentences, "ms": ms,
               "date": dt.date.today().isoformat(),
               "sources": [{k: s[k] for k in ("repo", "path", "line", "score", "quote", "commit")} for s in sources]}

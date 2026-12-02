@@ -103,8 +103,9 @@ class Rag(unittest.TestCase):
         bad = [{"text": "It is configured by `retry.max_attempts`.", "sources": [1]}]  # true, but cites the wrong source
         self.assertTrue(rag.check(bad, CHUNKS, Q))
 
-    def test_writer_saying_not_found_shows_quotes(self):
-        self.assertEqual(rag.answer(Q, CHUNKS, llm=fake({"not_found": True, "answer": []}))["mode"], "quotes")
+    def test_writer_saying_not_found_means_not_found(self):
+        r = rag.answer(Q, CHUNKS, llm=fake({"not_found": True, "answer": []}))
+        self.assertEqual((r["mode"], r["why"]), ("not_found", "writer"))
 
     def test_too_many_sentences_falls_back(self):
         many = {"answer": [{"text": "Nothing is retried after the first byte.", "sources": [1]}] * 4}

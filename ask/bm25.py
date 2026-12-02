@@ -78,7 +78,8 @@ class Index:
         for s, i in ranked[:k]:
             conf = sum(w[t] for t in q if t in self.tf[i]) / total
             out.append(dict(self.chunks[i], score=round(conf, 3), bm25=round(s, 2),
-                            quote=self.best_line(i, q)))
+                            quote=self.best_line(i, q), matched=sum(t in self.tf[i] for t in q),
+                            q_words=len(q), q_rarity=round(max(w.values()), 2)))
         return out
 
     def best_line(self, i, q):

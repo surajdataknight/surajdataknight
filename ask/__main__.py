@@ -18,11 +18,18 @@ def load_index():
     return Index([c for d in docs for c in chunk(d)])
 
 
+RARE = 2.5  # a one-word question must use a word this rare to be answered
+
+
 def retrieve(index, question, k=3, threshold=THRESHOLD):
-    """Answer only if the top-ranked chunk clears the threshold. Later chunks are cited
-    only if they also clear it and rank at least half as high as the top one."""
+    """Answer only if the top-ranked chunk clears the threshold and matches at least two words
+    of the question (or the question's only word is rare). Later chunks are cited only if they
+    also clear it and rank at least half as high as the top one."""
     hits = index.search(question, k=k)
     if not hits or hits[0]["score"] < threshold:
+        return [], hits
+    top = hits[0]
+    if top["matched"] < 2 and not (top["q_words"] == 1 and top["q_rarity"] >= RARE):
         return [], hits
     kept = [h for h in hits if h["score"] >= threshold and h["bm25"] >= 0.5 * hits[0]["bm25"]]
     return kept, hits
