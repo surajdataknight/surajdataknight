@@ -8,7 +8,7 @@ import re
 import time
 
 from . import bm25
-from .llm import LLMError, chat, parse_json
+from .llm import CUT_OFF, MAX_TOKENS, LLMError, chat, parse_json
 
 MAX_TASKS = 4
 PER_TASK = 4
@@ -112,13 +112,13 @@ class Run:
             self.spans.append({"name": name, "secs": round(time.perf_counter() - t, 2), **extra})
 
 
-def _ask(llm, system, user, max_tokens=3000):
-    """One model call that must come back as a JSON object; an unreadable reply is asked once more."""
+def _ask(llm, system, user, max_tokens=MAX_TOKENS):
+    """One model call that must come back as a JSON object; an unreadable or cut-off reply is asked once more."""
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     try:
         out = parse_json(llm(messages, max_tokens=max_tokens))
     except LLMError as e:
-        if str(e) != "reply was not JSON":
+        if str(e) not in ("reply was not JSON", CUT_OFF):
             raise
         out = parse_json(llm(messages, max_tokens=max_tokens))
     if not isinstance(out, dict):
@@ -334,7 +334,7 @@ def run(window, llm=chat):
                 for k in again:
                     fixes.pop(order[k], None)
     except LLMError as e:
-        print(f"run stopped: {e}")
+        print(f"run stopped in the {r.spans[-1]['name'] if r.spans else 'planner'}: {e}")
         return None
 
     rows = []

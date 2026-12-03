@@ -15,6 +15,10 @@ class LLMError(Exception):
 
 
 MAX_WAIT = 65  # a per-minute limit clears within this; a longer wait means the daily quota is spent
+# The model thinks before it answers. Its thinking alone has passed 3,000 tokens, leaving no room for the
+# answer; the budget is only spent if used.
+MAX_TOKENS = 6000
+CUT_OFF = "reply cut off: the model used its whole token budget"
 
 
 def _wait(headers, attempt):
@@ -30,7 +34,7 @@ def _wait(headers, attempt):
     return min(10 * 2 ** attempt, MAX_WAIT)
 
 
-def chat(messages, max_tokens=3000, retries=5):
+def chat(messages, max_tokens=MAX_TOKENS, retries=5):
     key = os.environ.get("LLM_API_KEY")
     if not key:
         raise LLMError("LLM_API_KEY is not set")
@@ -41,7 +45,10 @@ def chat(messages, max_tokens=3000, retries=5):
             "Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "profile-digest"})
         try:
             with urllib.request.urlopen(req, timeout=90) as r:
-                return json.loads(r.read())["choices"][0]["message"]["content"]
+                choice = json.loads(r.read())["choices"][0]
+            if choice.get("finish_reason") == "length":
+                raise LLMError(CUT_OFF)
+            return choice["message"]["content"]
         except urllib.error.HTTPError as e:
             try:
                 msg = json.loads(e.read()).get("error", {}).get("code") or ""

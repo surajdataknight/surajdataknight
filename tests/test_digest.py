@@ -117,6 +117,27 @@ class TestLLM(unittest.TestCase):
         self.assertIn("response_format", sent[0])
         self.assertNotIn("response_format", sent[1])
 
+    def test_reply_cut_off_by_the_budget_is_named(self):
+        import io
+        import os
+        from unittest import mock
+        from digest import llm
+
+        class Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def fake_urlopen(req, timeout=0):
+            return Resp(json.dumps({"choices": [{"finish_reason": "length", "message": {"content": ""}}]}).encode())
+
+        with mock.patch.dict(os.environ, {"LLM_API_KEY": "x"}), mock.patch("urllib.request.urlopen", fake_urlopen):
+            with self.assertRaises(LLMError) as e:
+                llm.chat([{"role": "user", "content": "hi"}])
+        self.assertEqual(str(e.exception), llm.CUT_OFF)
+
 
 class TestWait(unittest.TestCase):
     def test_server_times_are_used(self):
@@ -203,6 +224,18 @@ class TestRun(unittest.TestCase):
         def llm(messages, max_tokens=0):
             calls.append(1)
             return "sorry" if len(calls) == 1 else '{"claims": []}'
+        self.assertEqual(agents._ask(llm, "s", "u"), {"claims": []})
+        self.assertEqual(len(calls), 2)
+
+    def test_cut_off_reply_is_asked_once_more(self):
+        from digest.llm import CUT_OFF
+        calls = []
+
+        def llm(messages, max_tokens=0):
+            calls.append(1)
+            if len(calls) == 1:
+                raise LLMError(CUT_OFF)
+            return '{"claims": []}'
         self.assertEqual(agents._ask(llm, "s", "u"), {"claims": []})
         self.assertEqual(len(calls), 2)
 
