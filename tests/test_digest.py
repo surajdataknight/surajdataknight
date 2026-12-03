@@ -1,7 +1,10 @@
 import datetime as dt
+import io
 import json
+import os
 import unittest
 import xml.dom.minidom
+from unittest import mock
 
 from digest import agents, commits, render
 from digest.llm import LLMError
@@ -32,7 +35,7 @@ class FakeLLM:
                                              {"repo": "last-ferry", "query": "browser clock"}]}
         self.judge_calls = 0
 
-    def __call__(self, messages, max_tokens=0):
+    def __call__(self, messages, max_tokens=0, reasoning_effort=None):
         sys = messages[0]["content"]
         if sys == agents.PLANNER:
             return json.dumps(self.planner)
@@ -189,7 +192,7 @@ class TestRun(unittest.TestCase):
     def test_shortener_sees_the_commits(self):
         seen = []
 
-        def llm(messages, max_tokens=0):
+        def llm(messages, max_tokens=0, reasoning_effort=None):
             seen.append(messages[1]["content"])
             return '{"lines": [{"i": 0, "text": "Caught early stream stalls"}]}'
         pool = {"c1": dict(COMMITS[0], body="Stalls in the first second are caught.")}
@@ -199,7 +202,7 @@ class TestRun(unittest.TestCase):
         self.assertIn("Stalls in the first second are caught.", seen[0])
 
     def test_shortening_that_drops_empty_is_refused(self):
-        def llm(messages, max_tokens=0):
+        def llm(messages, max_tokens=0, reasoning_effort=None):
             return ('{"lines": [{"i": 0, "text": "Reset the deadline to avoid replies"},'
                     ' {"i": 1, "text": "Avoided empty replies"},'
                     ' {"i": 2, "text": "Stopped the stream from retrying"}]}')
@@ -212,6 +215,37 @@ class TestRun(unittest.TestCase):
         self.assertEqual(claims[0]["text"], a)                       # "empty" gone, "reply" kept: refused
         self.assertEqual(claims[1]["text"], "Avoided empty replies.")  # same meaning: accepted
         self.assertEqual(claims[2]["text"], c)                       # "not" gone, "retrying" kept: refused
+
+    def test_only_the_shortener_thinks_low(self):
+        efforts = {}
+
+        def llm(messages, max_tokens=0, **kw):
+            efforts[messages[0]["content"]] = kw.get("reasoning_effort")
+            return '{"lines": [], "claims": []}'
+        agents.shorten([{"text": "x" * 80, "cites": []}], {}, llm)
+        agents._ask(llm, agents.WRITER, "u")
+        self.assertEqual(efforts, {agents.SHORTENER: "low", agents.WRITER: None})
+
+    def test_chat_sends_effort_only_when_set(self):
+        from digest import llm as L
+        sent = []
+
+        class Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def urlopen(req, timeout=None):
+            sent.append(json.loads(req.data))
+            return Resp(b'{"choices": [{"finish_reason": "stop", "message": {"content": "{}"}}]}')
+        with mock.patch.dict(os.environ, {"LLM_API_KEY": "k"}), \
+                mock.patch.object(L.urllib.request, "urlopen", urlopen):
+            L.chat([], reasoning_effort="low")
+            L.chat([])
+        self.assertEqual(sent[0]["reasoning_effort"], "low")
+        self.assertNotIn("reasoning_effort", sent[1])
 
     def test_flip_check(self):
         self.assertFalse(agents._flipped("Caught stalls and rejected empty chunks in replies.", "Caught early stalls."))

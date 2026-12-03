@@ -34,12 +34,15 @@ def _wait(headers, attempt):
     return min(10 * 2 ** attempt, MAX_WAIT)
 
 
-def chat(messages, max_tokens=MAX_TOKENS, retries=5):
+def chat(messages, max_tokens=MAX_TOKENS, retries=5, reasoning_effort=None):
+    """reasoning_effort (low, medium, high) sets how long the model thinks; unset, the server default (medium)."""
     key = os.environ.get("LLM_API_KEY")
     if not key:
         raise LLMError("LLM_API_KEY is not set")
     payload = {"model": MODEL, "messages": messages, "temperature": 0,
                "max_tokens": max_tokens, "response_format": {"type": "json_object"}}
+    if reasoning_effort:
+        payload["reasoning_effort"] = reasoning_effort
     for attempt in range(retries + 1):
         req = urllib.request.Request(f"{BASE_URL}/chat/completions", data=json.dumps(payload).encode(), headers={
             "Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "profile-digest"})

@@ -112,15 +112,16 @@ class Run:
             self.spans.append({"name": name, "secs": round(time.perf_counter() - t, 2), **extra})
 
 
-def _ask(llm, system, user, max_tokens=MAX_TOKENS):
+def _ask(llm, system, user, max_tokens=MAX_TOKENS, effort=None):
     """One model call that must come back as a JSON object; an unreadable or cut-off reply is asked once more."""
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    kw = {"max_tokens": max_tokens, **({"reasoning_effort": effort} if effort else {})}
     try:
-        out = parse_json(llm(messages, max_tokens=max_tokens))
+        out = parse_json(llm(messages, **kw))
     except LLMError as e:
         if str(e) not in ("reply was not JSON", CUT_OFF):
             raise
-        out = parse_json(llm(messages, max_tokens=max_tokens))
+        out = parse_json(llm(messages, **kw))
     if not isinstance(out, dict):
         raise LLMError("reply was not a JSON object")
     return out
@@ -235,7 +236,8 @@ def shorten(claims, pool, llm):
         "\n".join("    " + _message(c, pool[c], "      ") for c in claims[i]["cites"] if c in pool)
         for i in long)
     try:
-        got = _ask(llm, SHORTENER, f"<lines>\n{listing}\n</lines>").get("lines") or []
+        # Low thinking: on the default it thought through its whole token budget, twice, and gave no reply.
+        got = _ask(llm, SHORTENER, f"<lines>\n{listing}\n</lines>", effort="low").get("lines") or []
     except LLMError:
         return  # the header cuts the line with an ellipsis instead
     for x in got:
