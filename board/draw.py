@@ -1,4 +1,4 @@
-"""Draws the board under the header: one card per project, the repo lanes, the language bar.
+"""Draws the board under the header: one card per project, the repo lanes, the language bar, the year skyline.
 Self-contained SVGs in the header's palette; CSS animation only, off for reduced motion."""
 import datetime as dt
 
@@ -182,3 +182,74 @@ def languages(repos):
     by_repo = " · ".join(f'<tspan class="li">{esc(l)}</tspan> {len(n)} ({esc(", ".join(n))})' for l, n in main_language_counts(repos))
     b.append(f'<text x="24" y="110" class="xs d">main language: {by_repo}</text>')
     return _svg(840, 128, "".join(b), css)
+
+
+# Year skyline: the profile's contribution graph for the last year, as a small city ------------------------
+SKY_W = 840
+SKY_TOP = ["#1a1527", "#4a3a7a", "#6b55b8", "#8b6fe0", "#c4b5fd"]
+SKY_FRONT = ["#15111f", "#352a5a", "#4f3f8c", "#6a53b4", "#9a86d8"]
+SKY_SIDE = ["#110d19", "#281f45", "#3b2f6a", "#4f3f8c", "#7a68b8"]
+STEP, DEPTH, CELL, CELL_D, TALL = 12, 5, 10, 4, 56  # week step, row step, cell width, cell depth, tallest bar
+
+
+def level(v):
+    """GitHub's five shades: none, 1-3, 4-7, 8-12, 13+."""
+    return 0 if not v else 1 if v < 4 else 2 if v < 8 else 3 if v < 13 else 4
+
+
+def skyline(cal):
+    """`cal` = {date: contributions} as GitHub's graph has it (weeks run Sunday to Saturday, the last day is today).
+    Weeks run left to right, Sunday is the back row; bar height grows with the square root of the count."""
+    days = sorted((dt.date.fromisoformat(k), v) for k, v in cal.items())
+    if not days:
+        raise ValueError("empty contribution calendar")
+    first = days[0][0] - dt.timedelta(days=(days[0][0].weekday() + 1) % 7)  # the Sunday that starts week 0
+    today = days[-1][0]
+    total = sum(v for _, v in days)
+    active = sum(1 for _, v in days if v)
+    top = max(v for _, v in days)
+    busiest = max(days, key=lambda p: (p[1], p[0]))[0] if top else None
+    weeks = (today - first).days // 7 + 1
+    span = (weeks - 1) * STEP + 6 * DEPTH + CELL + CELL_D
+    ox, oy = round((SKY_W - span) / 2), 166
+    css = ("@keyframes rise{from{transform:scaleY(0)}to{transform:none}}"
+           ".r{transform-box:fill-box;transform-origin:50% 100%;animation:rise .8s cubic-bezier(.3,.7,.3,1) both}"
+           f"@keyframes now{{0%,100%{{fill:{A}}}50%{{fill:#7a5a10}}}}.now{{animation:now 1.6s ease-in-out 2s infinite}}"
+           "@keyframes in{from{opacity:0}to{opacity:1}}.lab{animation:in .6s 2.2s both}")
+    b = ['<text x="24" y="30" class="v b">a year on GitHub</text>',
+         f'<text x="816" y="30" class="s d" text-anchor="end">{total} contribution{"s" if total != 1 else ""} in the last year'
+         f' · {active} active day{"s" if active != 1 else ""} · today in amber</text>']
+    cells = []
+    for d, v in days:
+        wk, row = (d - first).days // 7, (d.weekday() + 1) % 7  # row 0 = Sunday
+        cells.append((6 - row, wk, d, v))  # depth 0 = Saturday, the front row
+    label = ""
+    for z, wk, d, v in sorted(cells, key=lambda c: (-c[0], c[1])):  # back rows first, then left to right
+        x, y = ox + wk * STEP + z * DEPTH, oy - z * DEPTH
+        h = 4 + TALL * (v / top) ** 0.5 if v else 0
+        lv = level(v)
+        now = ' class="now"' if d == today else ""
+        face = (f'{x},{y - h:.1f} {x + CELL},{y - h:.1f} {x + CELL + CELL_D},{y - CELL_D - h:.1f} '
+                f'{x + CELL_D},{y - CELL_D - h:.1f}')
+        tip = f'<title>{d:%d %b %Y}: {v} contribution{"s" if v != 1 else ""}</title>'
+        if not h:
+            b.append(f'<polygon points="{face}" fill="{SKY_TOP[0]}"{now}>{tip}</polygon>')
+            continue
+        b.append(f'<g class="r" style="animation-delay:{0.2 + wk * 0.025:.3f}s">{tip}'
+                 f'<polygon points="{x},{y - h:.1f} {x + CELL},{y - h:.1f} {x + CELL},{y} {x},{y}" fill="{SKY_FRONT[lv]}"/>'
+                 f'<polygon points="{x + CELL},{y - h:.1f} {x + CELL + CELL_D},{y - CELL_D - h:.1f} '
+                 f'{x + CELL + CELL_D},{y - CELL_D} {x + CELL},{y}" fill="{SKY_SIDE[lv]}"/>'
+                 f'<polygon points="{face}" fill="{SKY_TOP[lv]}"{now}/></g>')
+        if d == busiest:
+            bx, by = x + CELL / 2 + 2, y - CELL_D - h - 6
+            anchor = "end" if bx > SKY_W / 2 else "start"
+            label = (f'<g class="lab"><line x1="{bx}" y1="{by:.1f}" x2="{bx}" y2="{by - 10:.1f}" stroke="{A}"/>'
+                     f'<text x="{bx + (2 if anchor == "start" else -2)}" y="{by - 14:.1f}" class="xs a" text-anchor="{anchor}">'
+                     f'busiest: {v} on {d:%d %b}</text></g>')
+    b.append(label)  # last, so no bar covers it
+    if not total:
+        b.append(f'<text x="{SKY_W / 2}" y="{oy - 50}" class="s d" text-anchor="middle">no contributions in the last year</text>')
+    for d, _ in days:
+        if d.day == 1:
+            b.append(f'<text x="{ox + (d - first).days // 7 * STEP}" y="{oy + 18}" class="xs f">{d:%b}</text>')
+    return _svg(SKY_W, oy + 34, "".join(b), css)

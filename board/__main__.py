@@ -1,7 +1,7 @@
 """python -m board [--data saved.json] [--out DIR]
 
 Reads public repos from GitHub and writes the board under the header:
-assets/card-<repo>.svg (one per project in board/projects.json), assets/lanes.svg, assets/languages.svg,
+assets/card-<repo>.svg (one per project in board/projects.json), assets/lanes.svg, assets/languages.svg, assets/skyline.svg,
 and the numbers they were drawn from in data/board.json. Needs no model.
 """
 import argparse
@@ -48,12 +48,16 @@ def main():
         out[f"assets/card-{c['repo']}.svg"] = draw.card(r, c.get("line") or r["description"], today, delay=0.12 * i)
     out["assets/lanes.svg"] = draw.lanes(data["repos"], today, data["days"])
     out["assets/languages.svg"] = draw.languages(data["repos"])
+    if "calendar" in data:  # older saved data has no contribution graph
+        out["assets/skyline.svg"] = draw.skyline(data["calendar"])
     for path, svg in out.items():
         write(os.path.join(a.out, path), svg)
     if not a.data:
         write(os.path.join(a.out, "data", "board.json"), json.dumps(data, indent=1) + "\n")
     for r in data["repos"]:
         print(f"  {r['repo']:<16} {len(r['commits']):>3} commits in {data['days']} days")
+    if "calendar" in data:
+        print(f"  contribution graph: {sum(data['calendar'].values())} in {len(data['calendar'])} days")
     return 0
 
 

@@ -83,5 +83,48 @@ class Drawings(unittest.TestCase):
         self.assertIn("3 public repos", svg)
 
 
+def CAL(end, counts, days=369):
+    """A calendar like GitHub's: `days` days ending on `end`, counts given as {days_ago: n}."""
+    return {(end - dt.timedelta(days=k)).isoformat(): counts.get(k, 0) for k in range(days)}
+
+
+class Skyline(unittest.TestCase):
+    def test_draws_and_counts(self):
+        svg = draw.skyline(CAL(TODAY, {1: 26, 3: 2, 200: 5}))
+        self.assertTrue(parses(svg))
+        self.assertIn("33 contributions in the last year · 3 active days", svg)
+        self.assertIn("busiest: 26 on 02 Dec", svg)
+        self.assertEqual(svg.count('class="r"'), 3)  # one rising bar per active day
+
+    def test_busiest_label_turns_at_the_left_edge(self):
+        svg = draw.skyline(CAL(TODAY, {360: 9, 1: 2}))
+        self.assertRegex(svg, r'text-anchor="start">busiest: 9 on ')
+
+    def test_today_is_marked_even_when_empty(self):
+        svg = draw.skyline(CAL(TODAY, {5: 1}))
+        self.assertEqual(svg.count('class="now"'), 1)
+        self.assertIn("03 Dec 2026: 0 contributions", svg)
+
+    def test_sunday_is_the_back_row(self):
+        # 29 Nov 2026 is a Sunday, 28 Nov a Saturday: the Saturday bar stands lower on the page (front row)
+        svg = draw.skyline(CAL(TODAY, {4: 1, 5: 1}))
+        sun = svg.index("29 Nov 2026: 1")
+        sat = svg.index("28 Nov 2026: 1")
+        self.assertLess(sun, sat)  # back rows are drawn first
+
+    def test_nothing_at_all(self):
+        svg = draw.skyline(CAL(TODAY, {}))
+        self.assertTrue(parses(svg))
+        self.assertIn("no contributions in the last year", svg)
+        self.assertNotIn("busiest", svg)
+
+    def test_longest_calendar_fits(self):
+        # 54 week columns (GitHub starts on a Sunday up to 6 days before one year ago)
+        svg = draw.skyline(CAL(dt.date(2026, 12, 5), {0: 1, 377: 1}, days=378))
+        xs = [float(v) for v in __import__("re").findall(r'points="([\d.]+),', svg)]
+        self.assertGreaterEqual(min(xs), 24)
+        self.assertLessEqual(max(xs) + draw.CELL + draw.CELL_D, 816)
+
+
 if __name__ == "__main__":
     unittest.main()

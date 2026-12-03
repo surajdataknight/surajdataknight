@@ -1,10 +1,39 @@
-"""What the board needs from the GitHub REST API: public repos, their languages, and commit days."""
+"""What the board needs from GitHub: public repos, their languages and commit days (REST),
+and the profile's contribution graph for the last year (GraphQL)."""
 import datetime as dt
+import json
+import os
 import urllib.error
+import urllib.request
 
-from digest.commits import USER, _get, _iso
+from digest.commits import API, USER, _get, _iso
 
 DAYS = 30
+
+
+def _graphql(query, variables):
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if not token:
+        raise RuntimeError("the contribution graph needs GITHUB_TOKEN: GitHub's GraphQL API has no anonymous access")
+    req = urllib.request.Request(f"{API}/graphql", data=json.dumps({"query": query, "variables": variables}).encode(),
+                                 headers={"Authorization": f"Bearer {token}", "User-Agent": "profile-digest",
+                                          "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        out = json.loads(r.read())
+    if out.get("errors"):
+        raise RuntimeError(f"GraphQL: {out['errors'][0].get('message')}")
+    return out["data"]
+
+
+CALENDAR = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
+  weeks{contributionDays{date contributionCount}}}}}}"""
+
+
+def calendar():
+    """{date: contributions} for the last year, exactly the days and counts the profile's own graph shows
+    (private work is in it as bare counts when the profile shares private contributions)."""
+    weeks = _graphql(CALENDAR, {"login": USER})["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    return {d["date"]: d["contributionCount"] for w in weeks for d in w["contributionDays"]}
 
 
 def _commit_dates(repo, since):
@@ -50,4 +79,4 @@ def fetch(now):
             "commits": sorted(_commit_dates(name, since)),
             "last_commit": _last_commit(name),
         })
-    return {"user": USER, "date": now.date().isoformat(), "days": DAYS, "repos": repos}
+    return {"user": USER, "date": now.date().isoformat(), "days": DAYS, "repos": repos, "calendar": calendar()}

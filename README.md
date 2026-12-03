@@ -6,3 +6,5 @@
 <a href="board/"><img src="assets/lanes.svg" width="840" alt="Commits per repo per day over the last 30 days"></a>
 
 <a href="board/"><img src="assets/languages.svg" width="840" alt="Languages across my public repos"></a>
+
+<a href="board/"><img src="assets/skyline.svg" width="840" alt="My GitHub contributions over the last year, drawn as a small city"></a>

@@ -36,5 +36,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/digest.svg data/digest.json assets/card-*.svg assets/lanes.svg assets/languages.svg data/board.json
+          git add assets/digest.svg data/digest.json assets/card-*.svg assets/lanes.svg assets/languages.svg assets/skyline.svg data/board.json
           git diff --cached --quiet || (git commit -m "digest: nightly run" && git push)

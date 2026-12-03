@@ -1,6 +1,6 @@
 # How the board is made
 
-The cards, the repo lanes and the language bar under the header are redrawn every night at 02:00 UTC by the
+The cards, the repo lanes, the language bar and the year skyline under the header are redrawn every night at 02:00 UTC by the
 same GitHub Action as the header. No model is involved: it is all counted from the GitHub API.
 
 - **Cards**: one per project listed in [`projects.json`](projects.json), with its one-line description.
@@ -11,6 +11,10 @@ same GitHub Action as the header. No model is involved: it is all counted from t
   does not drown out the rest.
 
 Only my own commits to public, non-fork repos are counted; this profile repo is left out.
+
+- **A year on GitHub**: the same days and counts as the contribution graph on my profile, drawn as a small city:
+  one week per column, Sunday at the back, taller = more contributions. Unlike the parts above, this is GitHub's own
+  count, so it includes issues, new repos and private work (as bare numbers, nothing more).
 
 - Code: [`github.py`](github.py) (GitHub API), [`draw.py`](draw.py) (the SVGs).
 - Numbers behind the last drawing: [`data/board.json`](../data/board.json).
