@@ -1,0 +1,184 @@
+"""Draws the board under the header: one card per project, the repo lanes, the language bar.
+Self-contained SVGs in the header's palette; CSS animation only, off for reduced motion."""
+import datetime as dt
+
+from digest.render import MONO, BG, LINE, V, LI, P, D, F, A, esc, fit, wrap
+
+PANEL = "#120e1c"
+EMPTY = "#15111f"
+CSS = f"""text{{font-family:{MONO};font-size:13px;fill:#ddd7ea}}
+.d{{fill:{D}}}.f{{fill:{F}}}.v{{fill:{V}}}.li{{fill:{LI}}}.p{{fill:{P}}}.a{{fill:{A}}}
+.b{{font-weight:700}}.s{{font-size:11.5px}}.xs{{font-size:10.5px}}
+@keyframes up{{from{{opacity:0;transform:translateY(6px)}}to{{opacity:1;transform:none}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}"""
+
+LANG_COLOR = {"Go": V, "Python": LI, "TypeScript": "#7c6aa8", "Svelte": "#5b47a0", "JavaScript": "#6d5a99"}
+OTHER = "#3b2f63"
+SHORT = {"TypeScript": "TS", "JavaScript": "JS"}
+
+
+def _svg(w, h, body, css=""):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+            f'<style>{CSS}{css}</style>'
+            f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="{BG}" stroke="{LINE}"/>{body}</svg>')
+
+
+def day(iso):
+    return dt.date.fromisoformat(iso[:10])
+
+
+def per_day(dates):
+    out = {}
+    for d in dates:
+        out[day(d)] = out.get(day(d), 0) + 1
+    return out
+
+
+def shares(langs, top=3, min_pct=1):
+    """[(language, percent)] of one repo by bytes: the biggest `top` at min_pct or more, the rest as 'other'."""
+    total = sum(langs.values())
+    if not total:
+        return []
+    ranked = sorted(langs.items(), key=lambda kv: -kv[1])
+    out = [(k, 100 * v / total) for k, v in ranked[:top] if 100 * v / total >= min_pct]
+    rest = 100 - sum(p for _, p in out)
+    if rest >= min_pct:
+        out.append(("other", rest))
+    return out
+
+
+def ago(last, today):
+    if not last:
+        return "no commits yet"
+    n = (today - day(last)).days
+    return "last commit today" if n <= 0 else f"last commit {n} day{'s' if n != 1 else ''} ago"
+
+
+# Project cards: one SVG per repo, so each can link to its repo ------------------------------------------
+CARD_W, CARD_H, SPARK = 416, 134, 15
+
+
+def card(repo, line, today, delay=0.0):
+    w = CARD_W
+    b = [f'<g style="animation:up .5s ease-out {delay:.2f}s both">',
+         f'<text x="16" y="26" class="v b">{esc(repo["repo"])}</text>',
+         f'<text x="{w - 16}" y="26" class="xs d" text-anchor="end">{ago(repo["last_commit"], today)}</text>']
+    lines = wrap(line, 54)
+    if len(lines) > 3:
+        raise ValueError(f"{repo['repo']}: card line is too long for 3 lines of 54 characters")
+    for k, ln in enumerate(lines):
+        b.append(f'<text x="16" y="{48 + k * 16}" class="s">{esc(ln)}</text>')
+    sh = shares(repo["languages"])
+    cur, bw = 16.0, 220
+    for lang, pct in sh:
+        lw = bw * pct / 100
+        b.append(f'<rect x="{cur:.1f}" y="98" width="{lw:.1f}" height="6" fill="{LANG_COLOR.get(lang, OTHER)}"/>')
+        cur += lw
+    label = " · ".join(f"{SHORT.get(l, l)} {p:.0f}%" for l, p in sh if l != "other")
+    b.append(f'<text x="16" y="120" class="xs d">{esc(fit(label, 236, 10.5))}</text>')
+    counts = per_day(repo["commits"])
+    days = [today - dt.timedelta(days=SPARK - 1 - k) for k in range(SPARK)]
+    vals = [counts.get(d, 0) for d in days]
+    sx, top, mx = w - 16 - 140, 90, max(vals) or 1
+    for k, v in enumerate(vals):
+        h = 2 + 22 * v / mx
+        b.append(f'<rect x="{sx + k * 9.6:.1f}" y="{top + 24 - h:.1f}" width="6.5" height="{h:.1f}" rx="1" '
+                 f'fill="{V if v else "#2a2140"}"><title>{days[k]:%d %b}: {v}</title></rect>')
+    b.append(f'<text x="{w - 16}" y="126" class="xs f" text-anchor="end">commits, last {SPARK} days</text></g>')
+    return _svg(w, CARD_H, "".join(b))
+
+
+# Repo lanes: the last 30 days, one row per repo ---------------------------------------------------------
+LANES_W, MAX_ROWS = 840, 8
+
+
+def lanes(repos, today, days=30):
+    dates = [today - dt.timedelta(days=days - 1 - k) for k in range(days)]
+    rows = [r for r in repos if r["commits"]]
+    rows.sort(key=lambda r: r["commits"][-1], reverse=True)
+    rows = rows[:MAX_ROWS]
+    x0, y0, cell, gap = 150, 50, 19, 3
+    css = ("@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}"
+           ".c{transform-box:fill-box;transform-origin:center;animation:pop .35s ease-out both}"
+           "@keyframes sw{from{opacity:.9}to{opacity:.25}}.now{animation:sw 1.2s ease-in-out infinite alternate}")
+    b = ['<text x="24" y="30" class="v b">where the work went</text>',
+         f'<text x="816" y="30" class="s d" text-anchor="end">last {days} days · one row per repo · bigger = more commits</text>']
+    if not rows:
+        b.append(f'<text x="24" y="66" class="s d">no public commits in the last {days} days</text>')
+        return _svg(LANES_W, 90, "".join(b), css)
+    for r, repo in enumerate(rows):
+        y = y0 + r * (cell + gap)
+        counts = per_day(repo["commits"])
+        b.append(f'<text x="136" y="{y + 14}" class="s li" text-anchor="end">{esc(fit(repo["repo"], 126, 11.5))}</text>')
+        for k, d in enumerate(dates):
+            x = x0 + k * (cell + gap)
+            v = counts.get(d, 0)
+            if not v:
+                b.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{EMPTY}"/>')
+                continue
+            s = min(cell, 8 + 11 * min(v, 9) / 9)
+            op = 0.45 + 0.55 * min(v, 9) / 9
+            b.append(f'<rect class="c" style="animation-delay:{0.03 * k:.2f}s" x="{x + (cell - s) / 2:.1f}" '
+                     f'y="{y + (cell - s) / 2:.1f}" width="{s:.1f}" height="{s:.1f}" rx="3" fill="{V}" opacity="{op:.2f}">'
+                     f'<title>{esc(repo["repo"])}, {d:%d %b}: {v} commit{"s" if v != 1 else ""}</title></rect>')
+    yb = y0 + len(rows) * (cell + gap) + 6
+    for k, d in enumerate(dates):
+        last = k == days - 1
+        if last or (d.day in (5, 15, 25) and k < days - 4):
+            x = x0 + k * (cell + gap) + cell / 2
+            b.append(f'<text x="{x:.0f}" y="{yb + 12}" class="xs {"a" if last else "f"}" text-anchor="middle">'
+                     f'{"today" if last else f"{d:%d %b}"}</text>')
+    xn = x0 + (days - 1) * (cell + gap)
+    b.append(f'<rect class="now" x="{xn - 2}" y="{y0 - 3}" width="{cell + 4}" height="{len(rows) * (cell + gap) + 2}" rx="4" '
+             f'fill="none" stroke="{A}"/>')
+    return _svg(LANES_W, yb + 26, "".join(b), css)
+
+
+# Language bar: every repo counts once, split by its own languages ---------------------------------------
+def language_mix(repos, min_pct=2):
+    """[(language, percent)] where each repo weighs the same, then languages under min_pct as 'other'."""
+    weights = {}
+    counted = [r for r in repos if sum(r["languages"].values())]
+    for r in counted:
+        total = sum(r["languages"].values())
+        for lang, v in r["languages"].items():
+            weights[lang] = weights.get(lang, 0) + v / total / len(counted)
+    ranked = sorted(weights.items(), key=lambda kv: -kv[1])
+    out = [(k, 100 * w) for k, w in ranked if 100 * w >= min_pct]
+    rest = 100 - sum(p for _, p in out)
+    if rest > 0.5:
+        out.append(("other", rest))
+    return out
+
+
+def main_language_counts(repos):
+    counts = {}
+    for r in repos:
+        if r["languages"]:
+            top = max(r["languages"].items(), key=lambda kv: kv[1])[0]
+            counts.setdefault(top, []).append(r["repo"])
+    return sorted(counts.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+
+
+def languages(repos):
+    mix = language_mix(repos)
+    css = (".bar{transform-box:fill-box;transform-origin:left;animation:gr 1.4s cubic-bezier(.3,.7,.3,1) .2s both}"
+           "@keyframes gr{from{transform:scaleX(0)}to{transform:scaleX(1)}}")
+    b = ['<text x="24" y="30" class="v b">what it is written in</text>',
+         f'<text x="816" y="30" class="s d" text-anchor="end">{len(repos)} public repos · each repo counts once</text>',
+         '<g class="bar">']
+    x = 24.0
+    for lang, pct in mix:
+        w = 792 * pct / 100
+        b.append(f'<rect x="{x:.1f}" y="46" width="{w:.1f}" height="12" fill="{LANG_COLOR.get(lang, OTHER)}">'
+                 f'<title>{esc(lang)} {pct:.0f}%</title></rect>')
+        x += w
+    b.append('</g>')
+    x = 24
+    for lang, pct in mix[:5]:
+        b.append(f'<rect x="{x}" y="74" width="10" height="10" rx="2" fill="{LANG_COLOR.get(lang, OTHER)}"/>'
+                 f'<text x="{x + 16}" y="83" class="s">{esc(lang)} <tspan class="d">{pct:.0f}%</tspan></text>')
+        x += 158
+    by_repo = " · ".join(f'<tspan class="li">{esc(l)}</tspan> {len(n)} ({esc(", ".join(n))})' for l, n in main_language_counts(repos))
+    b.append(f'<text x="24" y="110" class="xs d">main language: {by_repo}</text>')
+    return _svg(840, 128, "".join(b), css)
