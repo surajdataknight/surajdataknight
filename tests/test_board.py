@@ -1,4 +1,5 @@
 import datetime as dt
+import re
 import unittest
 import xml.dom.minidom
 
@@ -82,6 +83,26 @@ class Drawings(unittest.TestCase):
         self.assertTrue(parses(svg))
         self.assertIn("3 public repos", svg)
 
+    def test_languages_one_row_each_biggest_first_and_longest(self):
+        svg = draw.languages(REPOS)
+        mix = draw.language_mix(REPOS)
+        rows = re.findall(r'<rect class="bar"[^>]* width="([\d.]+)"', svg)
+        self.assertEqual(len(rows), len(mix))
+        self.assertEqual(float(rows[0]), 580.0)
+        self.assertEqual(rows, sorted(rows, key=float, reverse=True))
+        for lang, pct in mix:
+            self.assertIn(f"{lang} {pct:.0f}%</title>", svg)
+
+    def test_card_lists_its_languages_one_row_each(self):
+        repo = R("a", {"Go": 70, "Svelte": 25, "TypeScript": 5})
+        svg = draw.card(repo, "short line", TODAY)
+        self.assertTrue(parses(svg))
+        for name in ("Go", "Svelte", "TS"):
+            self.assertIn(f'class="xs">{name}</text>', svg)
+        long = draw.card(repo, "word " * 29, TODAY)  # 3 description lines: room for 2 language rows
+        self.assertIn('class="xs">Svelte</text>', long)
+        self.assertNotIn('class="xs">TS</text>', long)
+
 
 def CAL(end, counts, days=369):
     """A calendar like GitHub's: `days` days ending on `end`, counts given as {days_ago: n}."""
@@ -127,7 +148,7 @@ class Skyline(unittest.TestCase):
         self.assertIn(">3 days in a row</text>", svg)
 
     def test_empty_today_does_not_break_the_run(self):
-        # the nightly run starts the day, so today is usually still empty
+        # early in the day, today is often still empty
         svg = draw.skyline(CAL(TODAY, {1: 2, 2: 1, 3: 5, 4: 1}))
         self.assertIn(">4 days in a row</text>", svg)
 

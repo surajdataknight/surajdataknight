@@ -12,8 +12,6 @@ CSS = f"""text{{font-family:{MONO};font-size:14px;fill:#ddd7ea}}
 @keyframes up{{from{{opacity:0;transform:translateY(6px)}}to{{opacity:1;transform:none}}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}"""
 
-LANG_COLOR = {"Go": V, "Python": LI, "TypeScript": "#7c6aa8", "Svelte": "#5b47a0", "JavaScript": "#6d5a99"}
-OTHER = "#3b2f63"
 SHORT = {"TypeScript": "TS", "JavaScript": "JS"}
 
 
@@ -68,14 +66,15 @@ def card(repo, line, today, delay=0.0):
         raise ValueError(f"{repo['repo']}: card line is too long for 3 lines of 50 characters")
     for k, ln in enumerate(lines):
         b.append(f'<text x="16" y="{48 + k * 16}" class="s">{esc(ln)}</text>')
-    sh = shares(repo["languages"])
-    cur, bw = 16.0, 220
-    for lang, pct in sh:
-        lw = bw * pct / 100
-        b.append(f'<rect x="{cur:.1f}" y="98" width="{lw:.1f}" height="6" fill="{LANG_COLOR.get(lang, OTHER)}"/>')
-        cur += lw
-    label = " · ".join(f"{SHORT.get(l, l)} {p:.0f}%" for l, p in sh if l != "other")
-    b.append(f'<text x="16" y="120" class="xs d">{esc(fit(label, 236, 11.5))}</text>')
+    # one row per language (top 3; 2 when the description takes 3 lines), longest bar = biggest share
+    sh = [(l, p) for l, p in shares(repo["languages"]) if l != "other"][:3 if len(lines) < 3 else 2]
+    y0 = 85 if len(lines) < 3 else 98
+    for k, (lang, pct) in enumerate(sh):
+        y, lw = y0 + k * 13, 130 * pct / sh[0][1]
+        b.append(f'<text x="16" y="{y + 7}" class="xs">{esc(fit(SHORT.get(lang, lang), 50, 11.5))}</text>'
+                 f'<rect x="70" y="{y}" width="{max(lw, 2):.1f}" height="7" rx="1.5" fill="{V if k == 0 else LI}" '
+                 f'opacity="{1 if k == 0 else .75}"/>'
+                 f'<text x="{76 + max(lw, 2):.1f}" y="{y + 7}" class="xs d">{pct:.0f}%</text>')
     counts = per_day(repo["commits"])
     days = [today - dt.timedelta(days=SPARK - 1 - k) for k in range(SPARK)]
     vals = [counts.get(d, 0) for d in days]
@@ -161,27 +160,23 @@ def main_language_counts(repos):
 
 
 def languages(repos):
+    """One row per language: its name, its own bar (the biggest share fills the width) and its %."""
     mix = language_mix(repos)
-    css = (".bar{transform-box:fill-box;transform-origin:left;animation:gr 1.4s cubic-bezier(.3,.7,.3,1) .2s both}"
+    css = (".bar{transform-box:fill-box;transform-origin:left;animation:gr 1.2s cubic-bezier(.3,.7,.3,1) both}"
            "@keyframes gr{from{transform:scaleX(0)}to{transform:scaleX(1)}}")
     b = ['<text x="24" y="30" class="v b">what it is written in</text>',
-         f'<text x="816" y="30" class="s d" text-anchor="end">{len(repos)} public repos · each repo counts once</text>',
-         '<g class="bar">']
-    x = 24.0
-    for lang, pct in mix:
-        w = 792 * pct / 100
-        b.append(f'<rect x="{x:.1f}" y="46" width="{w:.1f}" height="12" fill="{LANG_COLOR.get(lang, OTHER)}">'
-                 f'<title>{esc(lang)} {pct:.0f}%</title></rect>')
-        x += w
-    b.append('</g>')
-    x = 24
-    for lang, pct in mix[:5]:
-        b.append(f'<rect x="{x}" y="74" width="10" height="10" rx="2" fill="{LANG_COLOR.get(lang, OTHER)}"/>'
-                 f'<text x="{x + 16}" y="83" class="s">{esc(lang)} <tspan class="d">{pct:.0f}%</tspan></text>')
-        x += 158
+         f'<text x="816" y="30" class="s d" text-anchor="end">{len(repos)} public repos · each repo counts once</text>']
+    for k, (lang, pct) in enumerate(mix):
+        y, w = 52 + k * 20, 580 * pct / mix[0][1]
+        b.append(f'<text x="130" y="{y + 10}" class="s" text-anchor="end">{esc(fit(lang, 106, 12.5))}</text>'
+                 f'<rect class="bar" style="animation-delay:{0.2 + 0.1 * k:.1f}s" x="142" y="{y}" width="{max(w, 2):.1f}" '
+                 f'height="12" rx="2" fill="{V if k == 0 else LI}" opacity="{1 if k == 0 else .75}">'
+                 f'<title>{esc(lang)} {pct:.0f}%</title></rect>'
+                 f'<text x="{150 + max(w, 2):.1f}" y="{y + 10}" class="s d">{pct:.0f}%</text>')
+    foot = 52 + len(mix) * 20 + 18
     by_repo = " · ".join(f'<tspan class="li">{esc(l)}</tspan> {len(n)} ({esc(", ".join(n))})' for l, n in main_language_counts(repos))
-    b.append(f'<text x="24" y="110" class="xs d">main language: {by_repo}</text>')
-    return _svg(840, 128, "".join(b), css)
+    b.append(f'<text x="24" y="{foot}" class="xs d">main language: {by_repo}</text>')
+    return _svg(840, foot + 20, "".join(b), css)
 
 
 # Year skyline: the profile's contribution graph for the last year, as a small city ------------------------
@@ -198,7 +193,7 @@ def level(v):
 
 
 def current_run(days):
-    """Active days in a row up to today. Today still empty (the nightly run starts the day) does not break it:
+    """Active days in a row up to today. Today still empty (the day may have only just begun) does not break it:
     then the run is counted up to yesterday."""
     vals = [v for _, v in days]
     if vals and not vals[-1]:

@@ -2,7 +2,8 @@ name: digest
 
 on:
   schedule:
-    - cron: "0 2 * * *"
+    - cron: "0 2 * * *"   # header (uses the model) + board
+    - cron: "17 * * * *"  # board only, every hour; saved only when a picture changed
   workflow_dispatch:
 
 permissions:
@@ -26,7 +27,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -m board
       - name: Run the agents
-        if: ${{ !cancelled() && steps.test.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.test.outcome == 'success' && github.event.schedule != '17 * * * *' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LLM_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -37,4 +38,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/digest.svg data/digest.json assets/card-*.svg assets/lanes.svg assets/languages.svg assets/skyline.svg data/board.json
-          git diff --cached --quiet || (git commit -m "digest: nightly run" && git push)
+          git diff --cached --quiet || (git commit -m "${{ github.event.schedule == '17 * * * *' && 'board: hourly redraw' || 'digest: nightly run' }}" && git push)
