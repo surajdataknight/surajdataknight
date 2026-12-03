@@ -55,7 +55,7 @@ def ago(last, today):
 
 
 # Project cards: one SVG per repo, so each can link to its repo ------------------------------------------
-CARD_W, CARD_H, SPARK = 416, 134, 15
+CARD_W, CARD_H, SPARK = 408, 134, 15  # 2 x 408 + a space fits GitHub's 831px README column
 
 
 def card(repo, line, today, delay=0.0):
@@ -79,12 +79,12 @@ def card(repo, line, today, delay=0.0):
     counts = per_day(repo["commits"])
     days = [today - dt.timedelta(days=SPARK - 1 - k) for k in range(SPARK)]
     vals = [counts.get(d, 0) for d in days]
-    sx, top, mx = w - 16 - 140, 90, max(vals) or 1
+    sx, top, mx = w - 16 - 140, 86, max(vals) or 1
     for k, v in enumerate(vals):
         h = 2 + 22 * v / mx
         b.append(f'<rect x="{sx + k * 9.6:.1f}" y="{top + 24 - h:.1f}" width="6.5" height="{h:.1f}" rx="1" '
                  f'fill="{V if v else "#2a2140"}"><title>{days[k]:%d %b}: {v}</title></rect>')
-    b.append(f'<text x="{w - 16}" y="126" class="xs f" text-anchor="end">commits, last {SPARK} days</text></g>')
+    b.append(f'<text x="{w - 16}" y="126" class="xs d" text-anchor="end">commits, last {SPARK} days</text></g>')
     return _svg(w, CARD_H, "".join(b))
 
 
@@ -126,7 +126,7 @@ def lanes(repos, today, days=30):
         last = k == days - 1
         if last or (d.day in (5, 15, 25) and k < days - 4):
             x = x0 + k * (cell + gap) + cell / 2
-            b.append(f'<text x="{x:.0f}" y="{yb + 12}" class="xs {"a" if last else "f"}" text-anchor="middle">'
+            b.append(f'<text x="{x:.0f}" y="{yb + 12}" class="xs {"a" if last else "d"}" text-anchor="middle">'
                      f'{"today" if last else f"{d:%d %b}"}</text>')
     xn = x0 + (days - 1) * (cell + gap)
     b.append(f'<rect class="now" x="{xn - 2}" y="{y0 - 3}" width="{cell + 4}" height="{len(rows) * (cell + gap) + 2}" rx="4" '
@@ -262,7 +262,7 @@ def skyline(cal):
     for d, _ in days:
         if d.day == 1:
             x, n = ox + (d - first).days // 7 * STEP, month_total[d.year, d.month]
-            b.append(f'<text x="{x}" y="{oy + 18}" class="xs f">{d:%b}</text>'
+            b.append(f'<text x="{x}" y="{oy + 18}" class="xs d">{d:%b}</text>'
                      f'<text x="{x}" y="{oy + 33}" class="xs {"li" if n else "f"}">{n if n else "·"}</text>')
     run = current_run(days)
     if run >= 2:
