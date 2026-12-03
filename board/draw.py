@@ -2,13 +2,13 @@
 Self-contained SVGs in the header's palette; CSS animation only, off for reduced motion."""
 import datetime as dt
 
-from digest.render import MONO, BG, LINE, V, LI, P, D, F, A, esc, fit, wrap
+from digest.render import MONO, BG, LINE, V, LI, P, D, F, A, CW, esc, fit, wrap
 
 PANEL = "#120e1c"
 EMPTY = "#15111f"
-CSS = f"""text{{font-family:{MONO};font-size:13px;fill:#ddd7ea}}
+CSS = f"""text{{font-family:{MONO};font-size:14px;fill:#ddd7ea}}
 .d{{fill:{D}}}.f{{fill:{F}}}.v{{fill:{V}}}.li{{fill:{LI}}}.p{{fill:{P}}}.a{{fill:{A}}}
-.b{{font-weight:700}}.s{{font-size:11.5px}}.xs{{font-size:10.5px}}
+.b{{font-weight:700}}.s{{font-size:12.5px}}.xs{{font-size:11.5px}}
 @keyframes up{{from{{opacity:0;transform:translateY(6px)}}to{{opacity:1;transform:none}}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}"""
 
@@ -63,9 +63,9 @@ def card(repo, line, today, delay=0.0):
     b = [f'<g style="animation:up .5s ease-out {delay:.2f}s both">',
          f'<text x="16" y="26" class="v b">{esc(repo["repo"])}</text>',
          f'<text x="{w - 16}" y="26" class="xs d" text-anchor="end">{ago(repo["last_commit"], today)}</text>']
-    lines = wrap(line, 54)
+    lines = wrap(line, 50)
     if len(lines) > 3:
-        raise ValueError(f"{repo['repo']}: card line is too long for 3 lines of 54 characters")
+        raise ValueError(f"{repo['repo']}: card line is too long for 3 lines of 50 characters")
     for k, ln in enumerate(lines):
         b.append(f'<text x="16" y="{48 + k * 16}" class="s">{esc(ln)}</text>')
     sh = shares(repo["languages"])
@@ -75,7 +75,7 @@ def card(repo, line, today, delay=0.0):
         b.append(f'<rect x="{cur:.1f}" y="98" width="{lw:.1f}" height="6" fill="{LANG_COLOR.get(lang, OTHER)}"/>')
         cur += lw
     label = " · ".join(f"{SHORT.get(l, l)} {p:.0f}%" for l, p in sh if l != "other")
-    b.append(f'<text x="16" y="120" class="xs d">{esc(fit(label, 236, 10.5))}</text>')
+    b.append(f'<text x="16" y="120" class="xs d">{esc(fit(label, 236, 11.5))}</text>')
     counts = per_day(repo["commits"])
     days = [today - dt.timedelta(days=SPARK - 1 - k) for k in range(SPARK)]
     vals = [counts.get(d, 0) for d in days]
@@ -109,7 +109,7 @@ def lanes(repos, today, days=30):
     for r, repo in enumerate(rows):
         y = y0 + r * (cell + gap)
         counts = per_day(repo["commits"])
-        b.append(f'<text x="136" y="{y + 14}" class="s li" text-anchor="end">{esc(fit(repo["repo"], 126, 11.5))}</text>')
+        b.append(f'<text x="136" y="{y + 14}" class="s li" text-anchor="end">{esc(fit(repo["repo"], 126, 12.5))}</text>')
         for k, d in enumerate(dates):
             x = x0 + k * (cell + gap)
             v = counts.get(d, 0)
@@ -197,9 +197,24 @@ def level(v):
     return 0 if not v else 1 if v < 4 else 2 if v < 8 else 3 if v < 13 else 4
 
 
+def current_run(days):
+    """Active days in a row up to today. Today still empty (the nightly run starts the day) does not break it:
+    then the run is counted up to yesterday."""
+    vals = [v for _, v in days]
+    if vals and not vals[-1]:
+        vals.pop()
+    n = 0
+    for v in reversed(vals):
+        if not v:
+            break
+        n += 1
+    return n
+
+
 def skyline(cal):
     """`cal` = {date: contributions} as GitHub's graph has it (weeks run Sunday to Saturday, the last day is today).
-    Weeks run left to right, Sunday is the back row; bar height grows with the square root of the count."""
+    Weeks run left to right, Sunday is the back row; bar height grows with the square root of the count.
+    Under each month's name its total; above today's column the current run of active days, from 2 days on."""
     days = sorted((dt.date.fromisoformat(k), v) for k, v in cal.items())
     if not days:
         raise ValueError("empty contribution calendar")
@@ -208,25 +223,24 @@ def skyline(cal):
     total = sum(v for _, v in days)
     active = sum(1 for _, v in days if v)
     top = max(v for _, v in days)
-    busiest = max(days, key=lambda p: (p[1], p[0]))[0] if top else None
     weeks = (today - first).days // 7 + 1
     span = (weeks - 1) * STEP + 6 * DEPTH + CELL + CELL_D
     ox, oy = round((SKY_W - span) / 2), 166
     css = ("@keyframes rise{from{transform:scaleY(0)}to{transform:none}}"
            ".r{transform-box:fill-box;transform-origin:50% 100%;animation:rise .8s cubic-bezier(.3,.7,.3,1) both}"
            f"@keyframes now{{0%,100%{{fill:{A}}}50%{{fill:#7a5a10}}}}.now{{animation:now 1.6s ease-in-out 2s infinite}}"
-           "@keyframes in{from{opacity:0}to{opacity:1}}.lab{animation:in .6s 2.2s both}")
+           "@keyframes in{from{opacity:0}to{opacity:1}}.lab{animation:in .6s 2s both}")
     b = ['<text x="24" y="30" class="v b">a year on GitHub</text>',
          f'<text x="816" y="30" class="s d" text-anchor="end">{total} contribution{"s" if total != 1 else ""} in the last year'
          f' · {active} active day{"s" if active != 1 else ""} · today in amber</text>']
-    cells = []
+    cells, tops = [], []  # tops: (left x, right x, top y) of every bar, to keep the run label clear of them
     for d, v in days:
         wk, row = (d - first).days // 7, (d.weekday() + 1) % 7  # row 0 = Sunday
         cells.append((6 - row, wk, d, v))  # depth 0 = Saturday, the front row
-    label = ""
     for z, wk, d, v in sorted(cells, key=lambda c: (-c[0], c[1])):  # back rows first, then left to right
         x, y = ox + wk * STEP + z * DEPTH, oy - z * DEPTH
         h = 4 + TALL * (v / top) ** 0.5 if v else 0
+        tops.append((x, x + CELL + CELL_D, y - CELL_D - h))
         lv = level(v)
         now = ' class="now"' if d == today else ""
         face = (f'{x},{y - h:.1f} {x + CELL},{y - h:.1f} {x + CELL + CELL_D},{y - CELL_D - h:.1f} '
@@ -240,16 +254,21 @@ def skyline(cal):
                  f'<polygon points="{x + CELL},{y - h:.1f} {x + CELL + CELL_D},{y - CELL_D - h:.1f} '
                  f'{x + CELL + CELL_D},{y - CELL_D} {x + CELL},{y}" fill="{SKY_SIDE[lv]}"/>'
                  f'<polygon points="{face}" fill="{SKY_TOP[lv]}"{now}/></g>')
-        if d == busiest:
-            bx, by = x + CELL / 2 + 2, y - CELL_D - h - 6
-            anchor = "end" if bx > SKY_W / 2 else "start"
-            label = (f'<g class="lab"><line x1="{bx}" y1="{by:.1f}" x2="{bx}" y2="{by - 10:.1f}" stroke="{A}"/>'
-                     f'<text x="{bx + (2 if anchor == "start" else -2)}" y="{by - 14:.1f}" class="xs a" text-anchor="{anchor}">'
-                     f'busiest: {v} on {d:%d %b}</text></g>')
-    b.append(label)  # last, so no bar covers it
     if not total:
         b.append(f'<text x="{SKY_W / 2}" y="{oy - 50}" class="s d" text-anchor="middle">no contributions in the last year</text>')
+    month_total = {}
+    for d, v in days:
+        month_total[d.year, d.month] = month_total.get((d.year, d.month), 0) + v
     for d, _ in days:
         if d.day == 1:
-            b.append(f'<text x="{ox + (d - first).days // 7 * STEP}" y="{oy + 18}" class="xs f">{d:%b}</text>')
-    return _svg(SKY_W, oy + 34, "".join(b), css)
+            x, n = ox + (d - first).days // 7 * STEP, month_total[d.year, d.month]
+            b.append(f'<text x="{x}" y="{oy + 18}" class="xs f">{d:%b}</text>'
+                     f'<text x="{x}" y="{oy + 33}" class="xs {"li" if n else "f"}">{n if n else "·"}</text>')
+    run = current_run(days)
+    if run >= 2:
+        text = f"{run} days in a row"
+        right = ox + (today - first).days // 7 * STEP + CELL + CELL_D
+        left = right - len(text) * 11.5 * CW
+        under = min([t for l, r, t in tops if r > left and l < right], default=oy)
+        b.append(f'<text class="lab xs a" x="{right}" y="{max(50, under - 8):.0f}" text-anchor="end">{esc(text)}</text>')
+    return _svg(SKY_W, oy + 48, "".join(b), css)

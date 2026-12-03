@@ -15,6 +15,8 @@ Only my own commits to public, non-fork repos are counted; this profile repo is 
 - **A year on GitHub**: the same days and counts as the contribution graph on my profile, drawn as a small city:
   one week per column, Sunday at the back, taller = more contributions. Unlike the parts above, this is GitHub's own
   count, so it includes issues, new repos and private work (as bare numbers, nothing more).
+  Under each month's name: that month's total. Above today: the current run of active days in a row (shown from
+  2 days; a still-empty today does not break it, since the nightly run starts the day).
 
 - Code: [`github.py`](github.py) (GitHub API), [`draw.py`](draw.py) (the SVGs).
 - Numbers behind the last drawing: [`data/board.json`](../data/board.json).

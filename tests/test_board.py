@@ -93,12 +93,8 @@ class Skyline(unittest.TestCase):
         svg = draw.skyline(CAL(TODAY, {1: 26, 3: 2, 200: 5}))
         self.assertTrue(parses(svg))
         self.assertIn("33 contributions in the last year · 3 active days", svg)
-        self.assertIn("busiest: 26 on 02 Dec", svg)
+        self.assertNotIn("busiest", svg)
         self.assertEqual(svg.count('class="r"'), 3)  # one rising bar per active day
-
-    def test_busiest_label_turns_at_the_left_edge(self):
-        svg = draw.skyline(CAL(TODAY, {360: 9, 1: 2}))
-        self.assertRegex(svg, r'text-anchor="start">busiest: 9 on ')
 
     def test_today_is_marked_even_when_empty(self):
         svg = draw.skyline(CAL(TODAY, {5: 1}))
@@ -117,6 +113,33 @@ class Skyline(unittest.TestCase):
         self.assertTrue(parses(svg))
         self.assertIn("no contributions in the last year", svg)
         self.assertNotIn("busiest", svg)
+
+    def test_month_totals_under_month_names(self):
+        # 03 Dec 2026 is today: 1 Nov is 32 days ago, 1 Dec 2 days ago
+        svg = draw.skyline(CAL(TODAY, {2: 4, 0: 1, 32: 7, 40: 9}))
+        self.assertIn('class="xs li">5</text>', svg)  # Dec 2026: 4 + 1
+        self.assertIn('class="xs li">7</text>', svg)  # Nov: 7 (the 9 on 24 Oct is October's)
+        self.assertIn('class="xs li">9</text>', svg)
+        self.assertIn('class="xs f">·</text>', svg)  # an empty month shows a dot
+
+    def test_current_run_counts_up_to_today(self):
+        svg = draw.skyline(CAL(TODAY, {0: 1, 1: 2, 2: 1, 4: 3}))
+        self.assertIn(">3 days in a row</text>", svg)
+
+    def test_empty_today_does_not_break_the_run(self):
+        # the nightly run starts the day, so today is usually still empty
+        svg = draw.skyline(CAL(TODAY, {1: 2, 2: 1, 3: 5, 4: 1}))
+        self.assertIn(">4 days in a row</text>", svg)
+
+    def test_no_run_label_for_a_single_day_or_a_gap(self):
+        self.assertNotIn("in a row", draw.skyline(CAL(TODAY, {1: 2, 3: 1})))  # yesterday alone
+        self.assertNotIn("in a row", draw.skyline(CAL(TODAY, {2: 2, 3: 1})))  # yesterday and today empty
+
+    def test_run_label_stays_above_the_bars_under_it(self):
+        svg = draw.skyline(CAL(TODAY, {0: 30, 1: 30, 2: 30}))
+        y = float(__import__("re").search(r'y="([\d.]+)" text-anchor="end">3 days in a row', svg).group(1))
+        tops = [float(v) for v in __import__("re").findall(r'points="[\d.]+,([\d.]+)', svg)]
+        self.assertLess(y, min(tops))
 
     def test_longest_calendar_fits(self):
         # 54 week columns (GitHub starts on a Sunday up to 6 days before one year ago)
