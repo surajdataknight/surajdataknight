@@ -1,50 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="516" viewBox="0 0 840 516" role="img" aria-label="This week's changes in my public repos, written by a writer agent and checked by a judge agent">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="422" viewBox="0 0 840 422" role="img" aria-label="This week's changes in my public repos, written by a writer agent and checked by a judge agent">
 <style>text{font-family:ui-monospace,'Cascadia Code','JetBrains Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:14px;fill:#ddd7ea}
 .d{fill:#827a96}.f{fill:#4a4260}.v{fill:#a78bfa}.li{fill:#c4b5fd}.p{fill:#f1ecff}.a{fill:#fbbf24}.g{fill:#86efac}
 .b{font-weight:700}.s{font-size:12.5px}.m{font-size:13.5px}
 .xl{font-size:32px;font-weight:700;letter-spacing:-.5px;fill:#f1ecff}
-@keyframes k1{0%,1.72%{opacity:0}3.02%,9.48%{opacity:1}12.07%,100%{opacity:0}}@keyframes k2{0%,5.17%{opacity:0}6.47%,12.93%{opacity:1}15.52%,100%{opacity:0}}@keyframes k3{0%,8.62%{opacity:0}9.91%,16.38%{opacity:1}18.97%,100%{opacity:0}}@keyframes k4{0%,24.14%{opacity:0}25.43%,31.9%{opacity:1}34.48%,100%{opacity:0}}@keyframes k5{0%,3.45%{opacity:0}4.74%,94.83%{opacity:1}100%{opacity:0}}@keyframes k6{0%,6.47%{opacity:0}7.76%,94.83%{opacity:1}100%{opacity:0}}@keyframes k7{0%,9.48%{opacity:0}10.78%,94.83%{opacity:1}100%{opacity:0}}@keyframes k8{0%,23.28%{transform:scaleX(0);animation-timing-function:cubic-bezier(.3,.7,.3,1)}25.86%,94.83%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}@keyframes k9{0%,29.31%{opacity:0}32.76%,94.83%{opacity:1}100%{opacity:0}}@keyframes k10{0%,36.21%{opacity:0}37.5%,94.83%{opacity:1}100%{opacity:0}}@keyframes k11{0%,12.5%{opacity:0}13.79%,94.83%{opacity:1}100%{opacity:0}}@keyframes k12{0%,15.52%{opacity:0}16.81%,94.83%{opacity:1}100%{opacity:0}}@keyframes k13{0%,18.53%{opacity:0}19.83%,94.83%{opacity:1}100%{opacity:0}}@keyframes k14{0%,21.55%{opacity:0}22.84%,94.83%{opacity:1}100%{opacity:0}}
+@keyframes k1{0%,1.72%{opacity:0}3.02%,9.48%{opacity:1}12.07%,100%{opacity:0}}@keyframes k2{0%,5.17%{opacity:0}6.47%,12.93%{opacity:1}15.52%,100%{opacity:0}}@keyframes k3{0%,8.62%{opacity:0}9.91%,16.38%{opacity:1}18.97%,100%{opacity:0}}@keyframes k4{0%,24.14%{opacity:0}25.43%,31.9%{opacity:1}34.48%,100%{opacity:0}}@keyframes k5{0%,3.45%{opacity:0}4.74%,94.83%{opacity:1}100%{opacity:0}}@keyframes k6{0%,6.47%{opacity:0}7.76%,94.83%{opacity:1}100%{opacity:0}}@keyframes k7{0%,9.48%{opacity:0}10.78%,94.83%{opacity:1}100%{opacity:0}}@keyframes k8{0%,12.5%{opacity:0}13.79%,94.83%{opacity:1}100%{opacity:0}}@keyframes k9{0%,15.52%{opacity:0}16.81%,94.83%{opacity:1}100%{opacity:0}}@keyframes k10{0%,18.53%{opacity:0}19.83%,94.83%{opacity:1}100%{opacity:0}}@keyframes k11{0%,21.55%{opacity:0}22.84%,94.83%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <defs><radialGradient id="vig" cx="85%" cy="0%" r="90%"><stop offset="0" stop-color="#6d28d9" stop-opacity=".18"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/></radialGradient></defs>
-<rect x=".5" y=".5" width="839" height="515" rx="12" fill="#0b0911" stroke="#272038"/><rect x="1" y="1" width="838" height="514" rx="12" fill="url(#vig)"/>
+<rect x=".5" y=".5" width="839" height="421" rx="12" fill="#0b0911" stroke="#272038"/><rect x="1" y="1" width="838" height="420" rx="12" fill="url(#vig)"/>
 <text x="36" y="56" class="xl">Suraj Das</text><text x="223" y="56" class="li" style="font-size:16px">AI engineer</text>
 <text x="36" y="80" class="m d">every night one agent drafts my week and another strikes what no commit backs</text>
-<text x="804" y="48" text-anchor="end" class="s d">2026-12-03 04:56 UTC · 132.3s</text>
+<text x="804" y="48" text-anchor="end" class="s d">2026-12-04 13:40 UTC · 11.5s</text>
 <text x="804" y="66" text-anchor="end" class="s f">public commits only</text>
 <line x1="36" y1="98" x2="804" y2="98" stroke="#272038"/>
 <rect x="36" y="114" width="141.0" height="26" rx="13" fill="#110e1a" stroke="#272038"/>
 <rect x="36" y="114" width="141.0" height="26" rx="13" fill="none" stroke="#a78bfa" style="opacity:0;animation:k1 11.6s linear infinite"/>
 <circle cx="49" cy="127" r="3.5" fill="#a78bfa"/>
-<text x="59" y="131" class="s"><tspan class="p">planner</tspan><tspan class="d"> 3 repos</tspan></text>
+<text x="59" y="131" class="s"><tspan class="p">planner</tspan><tspan class="d"> 4 repos</tspan></text>
 <line x1="181.0" y1="127" x2="197.0" y2="127" stroke="#4a4260" stroke-width="1.3"/><path d="M194.0,123.5 L198.0,127 L194.0,130.5" fill="none" stroke="#4a4260" stroke-width="1.3"/>
 <rect x="203.0" y="114" width="223.5" height="26" rx="13" fill="#110e1a" stroke="#272038"/>
 <rect x="203.0" y="114" width="223.5" height="26" rx="13" fill="none" stroke="#a78bfa" style="opacity:0;animation:k2 11.6s linear infinite"/>
 <circle cx="216.0" cy="127" r="3.5" fill="#a78bfa"/>
-<text x="226.0" y="131" class="s"><tspan class="p">retriever</tspan><tspan class="d"> 12 of 29 commits</tspan></text>
+<text x="226.0" y="131" class="s"><tspan class="p">retriever</tspan><tspan class="d"> 15 of 32 commits</tspan></text>
 <line x1="430.5" y1="127" x2="446.5" y2="127" stroke="#4a4260" stroke-width="1.3"/><path d="M443.5,123.5 L447.5,127 L443.5,130.5" fill="none" stroke="#4a4260" stroke-width="1.3"/>
 <rect x="452.5" y="114" width="141.0" height="26" rx="13" fill="#110e1a" stroke="#272038"/>
 <rect x="452.5" y="114" width="141.0" height="26" rx="13" fill="none" stroke="#a78bfa" style="opacity:0;animation:k3 11.6s linear infinite"/>
 <circle cx="465.5" cy="127" r="3.5" fill="#a78bfa"/>
 <text x="475.5" y="131" class="s"><tspan class="p">writer</tspan><tspan class="d"> 6 claims</tspan></text>
 <line x1="597.5" y1="127" x2="613.5" y2="127" stroke="#4a4260" stroke-width="1.3"/><path d="M610.5,123.5 L614.5,127 L610.5,130.5" fill="none" stroke="#4a4260" stroke-width="1.3"/>
-<rect x="619.5" y="114" width="133.5" height="26" rx="13" fill="#110e1a" stroke="#272038"/>
-<rect x="619.5" y="114" width="133.5" height="26" rx="13" fill="none" stroke="#fbbf24" style="opacity:0;animation:k4 11.6s linear infinite"/>
-<circle cx="632.5" cy="127" r="3.5" fill="#fbbf24"/>
-<text x="642.5" y="131" class="s"><tspan class="p">judge</tspan><tspan class="d"> 1 change</tspan></text>
-<rect x="36" y="194" width="768" height="276" fill="#0e0b16"/>
+<rect x="619.5" y="114" width="141.0" height="26" rx="13" fill="#110e1a" stroke="#272038"/>
+<rect x="619.5" y="114" width="141.0" height="26" rx="13" fill="none" stroke="#86efac" style="opacity:0;animation:k4 11.6s linear infinite"/>
+<circle cx="632.5" cy="127" r="3.5" fill="#86efac"/>
+<text x="642.5" y="131" class="s"><tspan class="p">judge</tspan><tspan class="d"> 0 changes</tspan></text>
+<rect x="36" y="194" width="768" height="182" fill="#0e0b16"/>
 <rect x="36" y="158" width="768" height="36" rx="8" fill="#151022" stroke="#272038"/>
-<text x="52" y="181" class="m"><tspan class="p b">this-week.md</tspan><tspan class="v">  +6</tspan><tspan class="a"> −1</tspan></text>
-<text x="788" y="181" text-anchor="end" class="s d">judge requested 1 change · <tspan class="g">resolved</tspan></text>
-<g style="animation:k5 11.6s linear infinite"><rect x="36" y="194" width="768" height="26" fill="none"/><text x="66" y="211" text-anchor="end" class="s f">1</text><text x="80" y="211" class="m f"> </text><text x="100" y="211" class="m v">## this week · 2026-11-26 → 12-03</text></g>
-<g style="animation:k6 11.6s linear infinite"><rect x="36" y="220" width="768" height="26" fill="#a78bfa14"/><text x="66" y="237" text-anchor="end" class="s f">2</text><text x="80" y="237" class="m v">+</text><text x="100" y="237" class="m">Switched UI to Electron, launched via python second_shooter.</text><text x="788" y="237" text-anchor="end" class="s d">second-shooter +1</text></g>
-<g style="animation:k7 11.6s linear infinite"><rect x="36" y="246" width="768" height="26" fill="#fbbf241c"/><rect x="36" y="246" width="3" height="26" fill="#fbbf24"/><text x="66" y="263" text-anchor="end" class="s f">3</text><text x="80" y="263" class="m a">−</text><text x="100" y="263" class="m">Loaded first 50 thumbnails and hashed images in background.</text><text x="788" y="263" text-anchor="end" class="s a">no source</text><rect x="98" y="258.5" width="481.9" height="1.6" fill="#fbbf24" style="transform-box:fill-box;transform-origin:left;animation:k8 11.6s linear infinite"/></g>
-<g style="animation:k9 11.6s linear infinite"><rect x="100" y="280" width="688" height="52" rx="7" fill="#17121f" stroke="#5c4a1e"/><circle cx="124" cy="299" r="10" fill="#2a2210" stroke="#fbbf24"/><text x="124" y="303" text-anchor="middle" class="s a b">J</text><text x="142" y="303" class="s"><tspan class="p b">judge</tspan><tspan class="d">  agent · grounding check</tspan></text><text x="142" y="323" class="m">No commit says images are hashed in background.</text></g>
-<g style="animation:k10 11.6s linear infinite"><rect x="36" y="340" width="768" height="26" fill="#a78bfa14"/><text x="66" y="357" text-anchor="end" class="s f">4</text><text x="80" y="357" class="m v">+</text><text x="100" y="357" class="m">Loaded first 50 thumbnails and preloaded hash library.</text><text x="788" y="357" text-anchor="end" class="s d">second-shooter</text></g>
-<g style="animation:k11 11.6s linear infinite"><rect x="36" y="366" width="768" height="26" fill="#a78bfa14"/><text x="66" y="383" text-anchor="end" class="s f">5</text><text x="80" y="383" class="m v">+</text><text x="100" y="383" class="m">Added camera folder rules, project lock, and joined lanes.</text><text x="788" y="383" text-anchor="end" class="s d">second-shooter</text></g>
-<g style="animation:k12 11.6s linear infinite"><rect x="36" y="392" width="768" height="26" fill="#a78bfa14"/><text x="66" y="409" text-anchor="end" class="s f">6</text><text x="80" y="409" class="m v">+</text><text x="100" y="409" class="m">Implemented rival MCP seat with ten remote-play tools.</text><text x="788" y="409" text-anchor="end" class="s d">last-ferry</text></g>
-<g style="animation:k13 11.6s linear infinite"><rect x="36" y="418" width="768" height="26" fill="#a78bfa14"/><text x="66" y="435" text-anchor="end" class="s f">7</text><text x="80" y="435" class="m v">+</text><text x="100" y="435" class="m">Added browser page visualizing town map and player actions.</text><text x="788" y="435" text-anchor="end" class="s d">last-ferry</text></g>
-<g style="animation:k14 11.6s linear infinite"><rect x="36" y="444" width="768" height="26" fill="#a78bfa14"/><text x="66" y="461" text-anchor="end" class="s f">8</text><text x="80" y="461" class="m v">+</text><text x="100" y="461" class="m">Fixed client write deadlines and added Docker stop grace.</text><text x="788" y="461" text-anchor="end" class="s d">modelmesh +3</text></g>
-<rect x="36" y="158" width="768" height="320" rx="8" fill="none" stroke="#272038"/>
+<text x="52" y="181" class="m"><tspan class="p b">this-week.md</tspan><tspan class="v">  +6</tspan><tspan class="f"> −0</tspan></text>
+<text x="788" y="181" text-anchor="end" class="s d"><tspan class="g">judge passed every line</tspan></text>
+<g style="animation:k5 11.6s linear infinite"><rect x="36" y="194" width="768" height="26" fill="none"/><text x="66" y="211" text-anchor="end" class="s f">1</text><text x="80" y="211" class="m f"> </text><text x="100" y="211" class="m v">## this week · 2026-11-27 → 12-04</text></g>
+<g style="animation:k6 11.6s linear infinite"><rect x="36" y="220" width="768" height="26" fill="#a78bfa14"/><text x="66" y="237" text-anchor="end" class="s f">2</text><text x="80" y="237" class="m v">+</text><text x="100" y="237" class="m">Added automatic retries and crash recovery for failed jobs.</text><text x="788" y="237" text-anchor="end" class="s d">hivemind +1</text></g>
+<g style="animation:k7 11.6s linear infinite"><rect x="36" y="246" width="768" height="26" fill="#a78bfa14"/><text x="66" y="263" text-anchor="end" class="s f">3</text><text x="80" y="263" class="m v">+</text><text x="100" y="263" class="m">Ignored breaker results from requests that changed state.</text><text x="788" y="263" text-anchor="end" class="s d">modelmesh</text></g>
+<g style="animation:k8 11.6s linear infinite"><rect x="36" y="272" width="768" height="26" fill="#a78bfa14"/><text x="66" y="289" text-anchor="end" class="s f">4</text><text x="80" y="289" class="m v">+</text><text x="100" y="289" class="m">Re-armed write deadline after reading the request body.</text><text x="788" y="289" text-anchor="end" class="s d">modelmesh</text></g>
+<g style="animation:k9 11.6s linear infinite"><rect x="36" y="298" width="768" height="26" fill="#a78bfa14"/><text x="66" y="315" text-anchor="end" class="s f">5</text><text x="80" y="315" class="m v">+</text><text x="100" y="315" class="m">Moved UI from Tkinter to an Electron window in TypeScript.</text><text x="788" y="315" text-anchor="end" class="s d">second-shooter +1</text></g>
+<g style="animation:k10 11.6s linear infinite"><rect x="36" y="324" width="768" height="26" fill="#a78bfa14"/><text x="66" y="341" text-anchor="end" class="s f">6</text><text x="80" y="341" class="m v">+</text><text x="100" y="341" class="m">Showed thumbnails sooner by loading files individually.</text><text x="788" y="341" text-anchor="end" class="s d">second-shooter</text></g>
+<g style="animation:k11 11.6s linear infinite"><rect x="36" y="350" width="768" height="26" fill="#a78bfa14"/><text x="66" y="367" text-anchor="end" class="s f">7</text><text x="80" y="367" class="m v">+</text><text x="100" y="367" class="m">Added a browser page for players to view the match map.</text><text x="788" y="367" text-anchor="end" class="s d">last-ferry</text></g>
+<rect x="36" y="158" width="768" height="226" rx="8" fill="none" stroke="#272038"/>
 <line x1="36" y1="194" x2="804" y2="194" stroke="#272038"/>
-<text x="36" y="502" class="s f">writer drafted 6 claims · 6 published · model gpt-oss-120b on Groq · runs nightly in GitHub Actions</text>
+<text x="36" y="408" class="s f">writer drafted 6 claims · 6 published · model gpt-oss-120b on Groq · runs nightly in GitHub Actions</text>
 </svg>

@@ -1,102 +1,82 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-11-26",
-  "until": "2026-12-03",
-  "commits": 29
+  "since": "2026-11-27",
+  "until": "2026-12-04",
+  "commits": 32
  },
- "ran_at": "2026-12-03 04:56 UTC",
+ "ran_at": "2026-12-04 13:40 UTC",
  "plan": {
   "tasks": [
    {
-    "repo": "second-shooter",
-    "query": "move the window to electron and typescript"
-   },
-   {
-    "repo": "last-ferry",
-    "query": "play vs rival: a rival seat over mcp"
+    "repo": "hivemind",
+    "query": "model fallbacks backend retries"
    },
    {
     "repo": "modelmesh",
-    "query": "Give the gateway time to drain streams"
+    "query": "Ignore breaker results state change"
+   },
+   {
+    "repo": "second-shooter",
+    "query": "move window to electron typescript"
+   },
+   {
+    "repo": "last-ferry",
+    "query": "play vs rival rival seat"
    }
   ],
   "fallback": false
  },
  "pool": {
   "c1": {
-   "repo": "second-shooter",
-   "sha": "fa2e95c",
-   "subject": "move the window to electron and typescript",
-   "body": "the window is now an electron app in app/ that runs the python engine (second_shooter/engine.py) as its child and talks to it with json lines over stdin/stdout. python -m second_shooter starts it as before. tests drive the real window with key and mouse input. the tkinter window stays for now.",
-   "date": "2026-12-02T14:05:39Z",
+   "repo": "hivemind",
+   "sha": "7311137",
+   "subject": "add model fallbacks, backend retries, crash recovery and fault tests",
+   "body": "- a model that is busy, full for the minute, resting or out of its daily quota hands the job down its chain; a\n  message no model can read goes to a person on a ticket\n- calls to the business are tried again when they are safe to repeat\n- a sweep at start and every 30 s picks up what a dead process left: the message, a missing ticket, and a refund\n  or cancel the business did not confirm, sent again under the same key\n- fault switches in the business for tests, off unless HM_FAULTS=on; pytest --l7 runs the fault-injection suite",
+   "date": "2026-12-04T05:16:12Z",
    "repo_description": ""
   },
   "c2": {
-   "repo": "second-shooter",
-   "sha": "3440c5f",
-   "subject": "remove the tkinter window",
-   "body": "the electron window replaces it; python -m second_shooter already starts electron.",
-   "date": "2026-12-02T14:14:20Z",
+   "repo": "hivemind",
+   "sha": "9b31f52",
+   "subject": "keep a refund or cancel for the sweep when the case cannot be moved after it",
+   "body": "",
+   "date": "2026-12-04T07:18:32Z",
    "repo_description": ""
   },
   "c3": {
-   "repo": "second-shooter",
-   "sha": "cdd16f7",
-   "subject": "show the first thumbnails sooner on import",
-   "body": "commit the first 50 files of a run one at a time, then in 0.5 s / 50-file batches as before. load the hash library on a background thread when the window opens, since imagehash imports scipy on its first hash.",
-   "date": "2026-12-02T08:54:11Z",
+   "repo": "hivemind",
+   "sha": "ac1a0e8",
+   "subject": "add apache 2.0 license",
+   "body": "",
+   "date": "2026-12-02T06:22:34Z",
    "repo_description": ""
   },
   "c4": {
-   "repo": "second-shooter",
-   "sha": "d668566",
-   "subject": "camera folders, project lock, joined cameras, undated photo placement",
-   "body": "- a camera without a serial number takes its deepest folder, skipping DCIM and numbered camera folders\n- a project opens in one window at a time (project.lock)\n- cameras can be joined into one lane with a shared clock fix (tables v2, older projects updated on open)\n- a photo with no capture time sits after the nearest lower file number of its camera and folder, as a close call",
-   "date": "2026-12-02T06:16:19Z",
+   "repo": "modelmesh",
+   "sha": "0249587",
+   "subject": "Ignore breaker results from attempts admitted before a state change",
+   "body": "A request admitted while the breaker was closed could finish after it\nhad opened and gone half-open. Its result then closed or reopened the\nbreaker, or freed a probe slot it never took, while the real probe was\nstill running.\n\nAllow now returns a ticket for the current round, and Done and Fail\ndrop results whose round has passed.",
+   "date": "2026-12-03T10:18:36Z",
    "repo_description": ""
   },
   "c5": {
-   "repo": "last-ferry",
-   "sha": "d2c3cac",
-   "subject": "play vs rival: a rival seat over mcp",
-   "body": "-rival mcp opens the rival's seat on http://127.0.0.1:7777/mcp (-port to\nchange it) for an mcp client in another terminal. the seat goes through\nthe same host requests and observations as the terminal, so the rival\nfollows the same rules and sees the same things.\n\n- ten tools: ready, observe, move, talk, search, take, intercept, board,\n  stop, wait_for_event. each answers done or refused with a reason, plus\n  the rival's view: room, exits with walk times, people, carrying, clock,\n  legal actions, journal and news\n- observe and wait_for_event are marked read-only; the rest change only\n[...]",
-   "date": "2026-12-01T11:29:33Z",
+   "repo": "modelmesh",
+   "sha": "cb24647",
+   "subject": "Re-arm the client write deadline after reading the request body",
+   "body": "A slow body that hit body_read after client_write had passed got no 408: the write deadline armed at request start had already expired.",
+   "date": "2026-11-29T08:13:54Z",
    "repo_description": ""
   },
   "c6": {
-   "repo": "last-ferry",
-   "sha": "5c4590e",
-   "subject": "race and intercept: a practice rival and watches on the entrances",
-   "body": "a second player in the match. by default a practice rival plays against\nyou (-rival none gives the solo game). it goes through the same host\nrequests and observations as the terminal.\n\n- watch one entrance of the room you stand in: 10s to get ready, then\n  60s (cut short at departure). it catches only someone who comes in by\n  that entrance with the relic, from the moment it is set to the moment\n  it ends, both included. the relic moves once and the watch ends\n- at one instant watches end after arrivals, and a watch counts as set\n  from its set time whatever order the requests came in\n[...]",
-   "date": "2026-11-30T07:25:44Z",
+   "repo": "modelmesh",
+   "sha": "ec22877",
+   "subject": "Link the configuration guide and add a Compose quick start to the README",
+   "body": "Also say what make and the demo need beyond Go, explain the fast alias,\nand update the test count and coverage.",
+   "date": "2026-11-29T05:07:23Z",
    "repo_description": ""
   },
   "c7": {
-   "repo": "last-ferry",
-   "sha": "35d3b2d",
-   "subject": "document the browser page in the readme and rival sheet",
-   "body": "",
-   "date": "2026-12-01T23:23:18Z",
-   "repo_description": ""
-  },
-  "c8": {
-   "repo": "last-ferry",
-   "sha": "c185aa3",
-   "subject": "add a browser page to play in",
-   "body": "-ui browser serves the match on 127.0.0.1 with a key in the link. the page\ndraws the part of the town you have found, with people walking the lanes,\nspeech bubbles and the ferry bell. the engine now keeps the map each player\nhas found and says who comes, goes or speaks and by which passage.\n\nthe page is svelte and typescript in web/, built into internal/web/dist and\nembedded, so players need only go. a test fails when the build is behind\nthe source.",
-   "date": "2026-12-01T23:04:20Z",
-   "repo_description": ""
-  },
-  "c9": {
-   "repo": "modelmesh",
-   "sha": "3ae1ebd",
-   "subject": "Give the gateway time to drain streams on compose stop",
-   "body": "Docker's default stop wait is shorter than the gateway's 30s shutdown grace, so docker compose stop killed long streams mid-answer. A 40s stop_grace_period covers the grace plus the final shutdown event.",
-   "date": "2026-11-29T01:01:58Z",
-   "repo_description": ""
-  },
-  "c10": {
    "repo": "modelmesh",
    "sha": "48c2c8a",
    "subject": "Update the validated table and document the docker run stop wait",
@@ -104,126 +84,162 @@
    "date": "2026-11-29T05:07:13Z",
    "repo_description": ""
   },
+  "c8": {
+   "repo": "second-shooter",
+   "sha": "fa2e95c",
+   "subject": "move the window to electron and typescript",
+   "body": "the window is now an electron app in app/ that runs the python engine (second_shooter/engine.py) as its child and talks to it with json lines over stdin/stdout. python -m second_shooter starts it as before. tests drive the real window with key and mouse input. the tkinter window stays for now.",
+   "date": "2026-12-02T14:05:39Z",
+   "repo_description": ""
+  },
+  "c9": {
+   "repo": "second-shooter",
+   "sha": "3440c5f",
+   "subject": "remove the tkinter window",
+   "body": "the electron window replaces it; python -m second_shooter already starts electron.",
+   "date": "2026-12-02T14:14:20Z",
+   "repo_description": ""
+  },
+  "c10": {
+   "repo": "second-shooter",
+   "sha": "cdd16f7",
+   "subject": "show the first thumbnails sooner on import",
+   "body": "commit the first 50 files of a run one at a time, then in 0.5 s / 50-file batches as before. load the hash library on a background thread when the window opens, since imagehash imports scipy on its first hash.",
+   "date": "2026-12-02T08:54:11Z",
+   "repo_description": ""
+  },
   "c11": {
-   "repo": "modelmesh",
-   "sha": "5268f28",
-   "subject": "Re-arm the client write deadline before non-streamed replies",
-   "body": "The deadline was set once when the request started, so a plain answer\nor an error that arrived after client_write (10s by default) was\ndropped and the client got an empty reply. Set it again just before\nwriting, as the stream path already does.",
-   "date": "2026-11-29T00:06:18Z",
+   "repo": "second-shooter",
+   "sha": "d668566",
+   "subject": "camera folders, project lock, joined cameras, undated photo placement",
+   "body": "- a camera without a serial number takes its deepest folder, skipping DCIM and numbered camera folders\n- a project opens in one window at a time (project.lock)\n- cameras can be joined into one lane with a shared clock fix (tables v2, older projects updated on open)\n- a photo with no capture time sits after the nearest lower file number of its camera and folder, as a close call",
+   "date": "2026-12-02T06:16:19Z",
    "repo_description": ""
   },
   "c12": {
-   "repo": "modelmesh",
-   "sha": "cb24647",
-   "subject": "Re-arm the client write deadline after reading the request body",
-   "body": "A slow body that hit body_read after client_write had passed got no 408: the write deadline armed at request start had already expired.",
-   "date": "2026-11-29T08:13:54Z",
+   "repo": "last-ferry",
+   "sha": "d2c3cac",
+   "subject": "play vs rival: a rival seat over mcp",
+   "body": "-rival mcp opens the rival's seat on http://127.0.0.1:7777/mcp (-port to\nchange it) for an mcp client in another terminal. the seat goes through\nthe same host requests and observations as the terminal, so the rival\nfollows the same rules and sees the same things.\n\n- ten tools: ready, observe, move, talk, search, take, intercept, board,\n  stop, wait_for_event. each answers done or refused with a reason, plus\n  the rival's view: room, exits with walk times, people, carrying, clock,\n  legal actions, journal and news\n- observe and wait_for_event are marked read-only; the rest change only\n[...]",
+   "date": "2026-12-01T11:29:33Z",
+   "repo_description": ""
+  },
+  "c13": {
+   "repo": "last-ferry",
+   "sha": "5c4590e",
+   "subject": "race and intercept: a practice rival and watches on the entrances",
+   "body": "a second player in the match. by default a practice rival plays against\nyou (-rival none gives the solo game). it goes through the same host\nrequests and observations as the terminal.\n\n- watch one entrance of the room you stand in: 10s to get ready, then\n  60s (cut short at departure). it catches only someone who comes in by\n  that entrance with the relic, from the moment it is set to the moment\n  it ends, both included. the relic moves once and the watch ends\n- at one instant watches end after arrivals, and a watch counts as set\n  from its set time whatever order the requests came in\n[...]",
+   "date": "2026-11-30T07:25:44Z",
+   "repo_description": ""
+  },
+  "c14": {
+   "repo": "last-ferry",
+   "sha": "35d3b2d",
+   "subject": "document the browser page in the readme and rival sheet",
+   "body": "",
+   "date": "2026-12-01T23:23:18Z",
+   "repo_description": ""
+  },
+  "c15": {
+   "repo": "last-ferry",
+   "sha": "c185aa3",
+   "subject": "add a browser page to play in",
+   "body": "-ui browser serves the match on 127.0.0.1 with a key in the link. the page\ndraws the part of the town you have found, with people walking the lanes,\nspeech bubbles and the ferry bell. the engine now keeps the map each player\nhas found and says who comes, goes or speaks and by which passage.\n\nthe page is svelte and typescript in web/, built into internal/web/dist and\nembedded, so players need only go. a test fails when the build is behind\nthe source.",
+   "date": "2026-12-01T23:04:20Z",
    "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Switched UI to Electron, launched via python second_shooter.",
+   "text": "Added automatic retries and crash recovery for failed jobs.",
    "cites": [
     "c1",
     "c2"
    ]
   },
   {
-   "text": "Loaded first 50 thumbnails and hashed images in background.",
-   "cites": [
-    "c3"
-   ]
-  },
-  {
-   "text": "Added camera folder rules, project lock, and joined lanes.",
+   "text": "Ignored breaker results from requests that changed state.",
    "cites": [
     "c4"
    ]
   },
   {
-   "text": "Implemented rival MCP seat with ten remote-play tools.",
+   "text": "Re-armed write deadline after reading the request body.",
    "cites": [
     "c5"
    ]
   },
   {
-   "text": "Added browser page visualizing town map and player actions.",
+   "text": "Moved UI from Tkinter to an Electron window in TypeScript.",
    "cites": [
-    "c8"
+    "c8",
+    "c9"
    ]
   },
   {
-   "text": "Fixed client write deadlines and added Docker stop grace.",
+   "text": "Showed thumbnails sooner by loading files individually.",
    "cites": [
-    "c9",
-    "c10",
-    "c11",
-    "c12"
+    "c10"
+   ]
+  },
+  {
+   "text": "Added a browser page for players to view the match map.",
+   "cites": [
+    "c15"
    ]
   }
  ],
- "struck": {
-  "1": "No commit says images are hashed in background."
- },
+ "struck": {},
  "rows": [
   {
    "kind": "add",
-   "text": "Switched UI to Electron, launched via python second_shooter.",
+   "text": "Added automatic retries and crash recovery for failed jobs.",
+   "cites": [
+    "hivemind@7311137",
+    "hivemind@9b31f52"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Ignored breaker results from requests that changed state.",
+   "cites": [
+    "modelmesh@0249587"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Re-armed write deadline after reading the request body.",
+   "cites": [
+    "modelmesh@cb24647"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Moved UI from Tkinter to an Electron window in TypeScript.",
    "cites": [
     "second-shooter@fa2e95c",
     "second-shooter@3440c5f"
    ]
   },
   {
-   "kind": "del",
-   "text": "Loaded first 50 thumbnails and hashed images in background.",
-   "reason": "No commit says images are hashed in background."
-  },
-  {
    "kind": "add",
-   "text": "Loaded first 50 thumbnails and preloaded hash library.",
+   "text": "Showed thumbnails sooner by loading files individually.",
    "cites": [
     "second-shooter@cdd16f7"
-   ],
-   "fix": true
-  },
-  {
-   "kind": "add",
-   "text": "Added camera folder rules, project lock, and joined lanes.",
-   "cites": [
-    "second-shooter@d668566"
    ]
   },
   {
    "kind": "add",
-   "text": "Implemented rival MCP seat with ten remote-play tools.",
-   "cites": [
-    "last-ferry@d2c3cac"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Added browser page visualizing town map and player actions.",
+   "text": "Added a browser page for players to view the match map.",
    "cites": [
     "last-ferry@c185aa3"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Fixed client write deadlines and added Docker stop grace.",
-   "cites": [
-    "modelmesh@3ae1ebd",
-    "modelmesh@48c2c8a",
-    "modelmesh@5268f28",
-    "modelmesh@cb24647"
    ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 2.2
+   "secs": 1.38
   },
   {
    "name": "retriever",
@@ -231,23 +247,11 @@
   },
   {
    "name": "writer",
-   "secs": 78.11
+   "secs": 7.68
   },
   {
    "name": "judge",
-   "secs": 28.1
-  },
-  {
-   "name": "writer",
-   "secs": 15.38
-  },
-  {
-   "name": "writer",
-   "secs": 0.0
-  },
-  {
-   "name": "judge",
-   "secs": 8.47
+   "secs": 2.47
   }
  ]
 }
