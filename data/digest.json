@@ -1,90 +1,34 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-11-27",
-  "until": "2026-12-04",
-  "commits": 32
+  "since": "2026-11-28",
+  "until": "2026-12-05",
+  "commits": 37
  },
- "ran_at": "2026-12-04 13:40 UTC",
+ "ran_at": "2026-12-05 10:24 UTC",
  "plan": {
   "tasks": [
-   {
-    "repo": "hivemind",
-    "query": "model fallbacks backend retries"
-   },
-   {
-    "repo": "modelmesh",
-    "query": "Ignore breaker results state change"
-   },
    {
     "repo": "second-shooter",
     "query": "move window to electron typescript"
    },
    {
+    "repo": "modelmesh",
+    "query": "comparison with LiteLLM Bifrost"
+   },
+   {
+    "repo": "hivemind",
+    "query": "model fallbacks backend retries crash recovery"
+   },
+   {
     "repo": "last-ferry",
-    "query": "play vs rival rival seat"
+    "query": "add browser page to play"
    }
   ],
   "fallback": false
  },
  "pool": {
   "c1": {
-   "repo": "hivemind",
-   "sha": "7311137",
-   "subject": "add model fallbacks, backend retries, crash recovery and fault tests",
-   "body": "- a model that is busy, full for the minute, resting or out of its daily quota hands the job down its chain; a\n  message no model can read goes to a person on a ticket\n- calls to the business are tried again when they are safe to repeat\n- a sweep at start and every 30 s picks up what a dead process left: the message, a missing ticket, and a refund\n  or cancel the business did not confirm, sent again under the same key\n- fault switches in the business for tests, off unless HM_FAULTS=on; pytest --l7 runs the fault-injection suite",
-   "date": "2026-12-04T05:16:12Z",
-   "repo_description": ""
-  },
-  "c2": {
-   "repo": "hivemind",
-   "sha": "9b31f52",
-   "subject": "keep a refund or cancel for the sweep when the case cannot be moved after it",
-   "body": "",
-   "date": "2026-12-04T07:18:32Z",
-   "repo_description": ""
-  },
-  "c3": {
-   "repo": "hivemind",
-   "sha": "ac1a0e8",
-   "subject": "add apache 2.0 license",
-   "body": "",
-   "date": "2026-12-02T06:22:34Z",
-   "repo_description": ""
-  },
-  "c4": {
-   "repo": "modelmesh",
-   "sha": "0249587",
-   "subject": "Ignore breaker results from attempts admitted before a state change",
-   "body": "A request admitted while the breaker was closed could finish after it\nhad opened and gone half-open. Its result then closed or reopened the\nbreaker, or freed a probe slot it never took, while the real probe was\nstill running.\n\nAllow now returns a ticket for the current round, and Done and Fail\ndrop results whose round has passed.",
-   "date": "2026-12-03T10:18:36Z",
-   "repo_description": ""
-  },
-  "c5": {
-   "repo": "modelmesh",
-   "sha": "cb24647",
-   "subject": "Re-arm the client write deadline after reading the request body",
-   "body": "A slow body that hit body_read after client_write had passed got no 408: the write deadline armed at request start had already expired.",
-   "date": "2026-11-29T08:13:54Z",
-   "repo_description": ""
-  },
-  "c6": {
-   "repo": "modelmesh",
-   "sha": "ec22877",
-   "subject": "Link the configuration guide and add a Compose quick start to the README",
-   "body": "Also say what make and the demo need beyond Go, explain the fast alias,\nand update the test count and coverage.",
-   "date": "2026-11-29T05:07:23Z",
-   "repo_description": ""
-  },
-  "c7": {
-   "repo": "modelmesh",
-   "sha": "48c2c8a",
-   "subject": "Update the validated table and document the docker run stop wait",
-   "body": "Ollama, llama.cpp server, vLLM and the Docker image have now been run\nagainst the gateway, so the table lists what was checked with each.\n\nA plain docker run kills the gateway after Docker's short default wait,\ncutting long streams. Document --stop-timeout next to the Compose\nstop_grace_period.",
-   "date": "2026-11-29T05:07:13Z",
-   "repo_description": ""
-  },
-  "c8": {
    "repo": "second-shooter",
    "sha": "fa2e95c",
    "subject": "move the window to electron and typescript",
@@ -92,7 +36,7 @@
    "date": "2026-12-02T14:05:39Z",
    "repo_description": ""
   },
-  "c9": {
+  "c2": {
    "repo": "second-shooter",
    "sha": "3440c5f",
    "subject": "remove the tkinter window",
@@ -100,7 +44,7 @@
    "date": "2026-12-02T14:14:20Z",
    "repo_description": ""
   },
-  "c10": {
+  "c3": {
    "repo": "second-shooter",
    "sha": "cdd16f7",
    "subject": "show the first thumbnails sooner on import",
@@ -108,7 +52,7 @@
    "date": "2026-12-02T08:54:11Z",
    "repo_description": ""
   },
-  "c11": {
+  "c4": {
    "repo": "second-shooter",
    "sha": "d668566",
    "subject": "camera folders, project lock, joined cameras, undated photo placement",
@@ -116,23 +60,71 @@
    "date": "2026-12-02T06:16:19Z",
    "repo_description": ""
   },
+  "c5": {
+   "repo": "modelmesh",
+   "sha": "4928fb3",
+   "subject": "Add a comparison with LiteLLM and Bifrost",
+   "body": "docs/comparison.md reports ModelMesh, LiteLLM and Bifrost measured on one\nmachine, against the same mock providers and load, each gateway on one CPU.\nThe raw results and their summary are in\ndocs/benchmark-results/2026-12-05-compare/, the gateway configs in\nconfigs/compare/, and scripts/compare.sh reruns the comparison.\ncmd/benchrig measures the gateway container's CPU and memory for the script.\n\nThe README gets a short summary and benchmarks.md links to the page. The\nbuild target's help now lists benchrig too.",
+   "date": "2026-12-05T07:14:54Z",
+   "repo_description": ""
+  },
+  "c6": {
+   "repo": "modelmesh",
+   "sha": "48c2c8a",
+   "subject": "Update the validated table and document the docker run stop wait",
+   "body": "Ollama, llama.cpp server, vLLM and the Docker image have now been run\nagainst the gateway, so the table lists what was checked with each.\n\nA plain docker run kills the gateway after Docker's short default wait,\ncutting long streams. Document --stop-timeout next to the Compose\nstop_grace_period.",
+   "date": "2026-11-29T05:07:13Z",
+   "repo_description": ""
+  },
+  "c7": {
+   "repo": "modelmesh",
+   "sha": "5a7a34a",
+   "subject": "Make compare.sh executable",
+   "body": "",
+   "date": "2026-12-05T07:15:09Z",
+   "repo_description": ""
+  },
+  "c8": {
+   "repo": "modelmesh",
+   "sha": "0249587",
+   "subject": "Ignore breaker results from attempts admitted before a state change",
+   "body": "A request admitted while the breaker was closed could finish after it\nhad opened and gone half-open. Its result then closed or reopened the\nbreaker, or freed a probe slot it never took, while the real probe was\nstill running.\n\nAllow now returns a ticket for the current round, and Done and Fail\ndrop results whose round has passed.",
+   "date": "2026-12-03T10:18:36Z",
+   "repo_description": ""
+  },
+  "c9": {
+   "repo": "hivemind",
+   "sha": "7311137",
+   "subject": "add model fallbacks, backend retries, crash recovery and fault tests",
+   "body": "- a model that is busy, full for the minute, resting or out of its daily quota hands the job down its chain; a\n  message no model can read goes to a person on a ticket\n- calls to the business are tried again when they are safe to repeat\n- a sweep at start and every 30 s picks up what a dead process left: the message, a missing ticket, and a refund\n  or cancel the business did not confirm, sent again under the same key\n- fault switches in the business for tests, off unless HM_FAULTS=on; pytest --l7 runs the fault-injection suite",
+   "date": "2026-12-04T05:16:12Z",
+   "repo_description": ""
+  },
+  "c10": {
+   "repo": "hivemind",
+   "sha": "9b31f52",
+   "subject": "keep a refund or cancel for the sweep when the case cannot be moved after it",
+   "body": "",
+   "date": "2026-12-04T07:18:32Z",
+   "repo_description": ""
+  },
+  "c11": {
+   "repo": "hivemind",
+   "sha": "ac1a0e8",
+   "subject": "add apache 2.0 license",
+   "body": "",
+   "date": "2026-12-02T06:22:34Z",
+   "repo_description": ""
+  },
   "c12": {
    "repo": "last-ferry",
-   "sha": "d2c3cac",
-   "subject": "play vs rival: a rival seat over mcp",
-   "body": "-rival mcp opens the rival's seat on http://127.0.0.1:7777/mcp (-port to\nchange it) for an mcp client in another terminal. the seat goes through\nthe same host requests and observations as the terminal, so the rival\nfollows the same rules and sees the same things.\n\n- ten tools: ready, observe, move, talk, search, take, intercept, board,\n  stop, wait_for_event. each answers done or refused with a reason, plus\n  the rival's view: room, exits with walk times, people, carrying, clock,\n  legal actions, journal and news\n- observe and wait_for_event are marked read-only; the rest change only\n[...]",
-   "date": "2026-12-01T11:29:33Z",
+   "sha": "c185aa3",
+   "subject": "add a browser page to play in",
+   "body": "-ui browser serves the match on 127.0.0.1 with a key in the link. the page\ndraws the part of the town you have found, with people walking the lanes,\nspeech bubbles and the ferry bell. the engine now keeps the map each player\nhas found and says who comes, goes or speaks and by which passage.\n\nthe page is svelte and typescript in web/, built into internal/web/dist and\nembedded, so players need only go. a test fails when the build is behind\nthe source.",
+   "date": "2026-12-01T23:04:20Z",
    "repo_description": ""
   },
   "c13": {
-   "repo": "last-ferry",
-   "sha": "5c4590e",
-   "subject": "race and intercept: a practice rival and watches on the entrances",
-   "body": "a second player in the match. by default a practice rival plays against\nyou (-rival none gives the solo game). it goes through the same host\nrequests and observations as the terminal.\n\n- watch one entrance of the room you stand in: 10s to get ready, then\n  60s (cut short at departure). it catches only someone who comes in by\n  that entrance with the relic, from the moment it is set to the moment\n  it ends, both included. the relic moves once and the watch ends\n- at one instant watches end after arrivals, and a watch counts as set\n  from its set time whatever order the requests came in\n[...]",
-   "date": "2026-11-30T07:25:44Z",
-   "repo_description": ""
-  },
-  "c14": {
    "repo": "last-ferry",
    "sha": "35d3b2d",
    "subject": "document the browser page in the readme and rival sheet",
@@ -140,97 +132,114 @@
    "date": "2026-12-01T23:23:18Z",
    "repo_description": ""
   },
+  "c14": {
+   "repo": "last-ferry",
+   "sha": "d40de25",
+   "subject": "add readme",
+   "body": "",
+   "date": "2026-11-29T12:24:32Z",
+   "repo_description": ""
+  },
   "c15": {
    "repo": "last-ferry",
-   "sha": "c185aa3",
-   "subject": "add a browser page to play in",
-   "body": "-ui browser serves the match on 127.0.0.1 with a key in the link. the page\ndraws the part of the town you have found, with people walking the lanes,\nspeech bubbles and the ferry bell. the engine now keeps the map each player\nhas found and says who comes, goes or speaks and by which passage.\n\nthe page is svelte and typescript in web/, built into internal/web/dist and\nembedded, so players need only go. a test fails when the build is behind\nthe source.",
-   "date": "2026-12-01T23:04:20Z",
+   "sha": "4354e0a",
+   "subject": "add mit license",
+   "body": "",
+   "date": "2026-12-01T11:50:58Z",
    "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Added automatic retries and crash recovery for failed jobs.",
+   "text": "Moved UI to Electron, dropped Tkinter, sped up thumbnails.",
    "cites": [
     "c1",
-    "c2"
+    "c2",
+    "c3"
    ]
   },
   {
-   "text": "Ignored breaker results from requests that changed state.",
-   "cites": [
-    "c4"
-   ]
-  },
-  {
-   "text": "Re-armed write deadline after reading the request body.",
+   "text": "Added benchmark comparing ModelMesh, LiteLLM and Bifrost.",
    "cites": [
     "c5"
    ]
   },
   {
-   "text": "Moved UI from Tkinter to an Electron window in TypeScript.",
+   "text": "Updated validation table and added Docker stop-timeout note.",
    "cites": [
-    "c8",
+    "c6"
+   ]
+  },
+  {
+   "text": "Added model fallback chain and safe retry logic.",
+   "cites": [
     "c9"
    ]
   },
   {
-   "text": "Showed thumbnails sooner by loading files individually.",
+   "text": "Added crash-recovery sweep that keeps refunds on moves.",
    "cites": [
     "c10"
    ]
   },
   {
-   "text": "Added a browser page for players to view the match map.",
+   "text": "Added a browser page showing the town map and actions.",
    "cites": [
-    "c15"
+    "c12"
    ]
   }
  ],
- "struck": {},
+ "struck": {
+  "4": "The commit never mentions crash-recovery, only refund handling on failed moves."
+ },
  "rows": [
   {
    "kind": "add",
-   "text": "Added automatic retries and crash recovery for failed jobs.",
-   "cites": [
-    "hivemind@7311137",
-    "hivemind@9b31f52"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Ignored breaker results from requests that changed state.",
-   "cites": [
-    "modelmesh@0249587"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Re-armed write deadline after reading the request body.",
-   "cites": [
-    "modelmesh@cb24647"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Moved UI from Tkinter to an Electron window in TypeScript.",
+   "text": "Moved UI to Electron, dropped Tkinter, sped up thumbnails.",
    "cites": [
     "second-shooter@fa2e95c",
-    "second-shooter@3440c5f"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Showed thumbnails sooner by loading files individually.",
-   "cites": [
+    "second-shooter@3440c5f",
     "second-shooter@cdd16f7"
    ]
   },
   {
    "kind": "add",
-   "text": "Added a browser page for players to view the match map.",
+   "text": "Added benchmark comparing ModelMesh, LiteLLM and Bifrost.",
+   "cites": [
+    "modelmesh@4928fb3"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Updated validation table and added Docker stop-timeout note.",
+   "cites": [
+    "modelmesh@48c2c8a"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Added model fallback chain and safe retry logic.",
+   "cites": [
+    "hivemind@7311137"
+   ]
+  },
+  {
+   "kind": "del",
+   "text": "Added crash-recovery sweep that keeps refunds on moves.",
+   "reason": "The commit never mentions crash-recovery, only refund handling on failed moves."
+  },
+  {
+   "kind": "add",
+   "text": "Added crash-recovery sweep that kept refunds on failed moves.",
+   "cites": [
+    "hivemind@7311137",
+    "hivemind@9b31f52"
+   ],
+   "fix": true
+  },
+  {
+   "kind": "add",
+   "text": "Added a browser page showing the town map and actions.",
    "cites": [
     "last-ferry@c185aa3"
    ]
@@ -239,7 +248,7 @@
  "spans": [
   {
    "name": "planner",
-   "secs": 1.38
+   "secs": 1.55
   },
   {
    "name": "retriever",
@@ -247,11 +256,23 @@
   },
   {
    "name": "writer",
-   "secs": 7.68
+   "secs": 24.16
   },
   {
    "name": "judge",
-   "secs": 2.47
+   "secs": 5.2
+  },
+  {
+   "name": "writer",
+   "secs": 15.0
+  },
+  {
+   "name": "writer",
+   "secs": 0.0
+  },
+  {
+   "name": "judge",
+   "secs": 12.19
   }
  ]
 }
