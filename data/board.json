@@ -4,12 +4,20 @@
  "days": 30,
  "repos": [
   {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "url": "https://github.com/surajdataknight/version-aware-postgresql-documentation-assistant",
+   "description": "",
+   "languages": {},
+   "commits": [],
+   "last_commit": null
+  },
+  {
    "repo": "hivemind",
    "url": "https://github.com/surajdataknight/hivemind",
    "description": "",
    "languages": {
-    "Python": 1448025,
-    "TypeScript": 79534,
+    "Python": 1528490,
+    "TypeScript": 80530,
     "CSS": 9643,
     "PLpgSQL": 923,
     "HTML": 341
@@ -516,6 +524,6 @@
   "2026-12-03": 9,
   "2026-12-04": 5,
   "2026-12-05": 9,
-  "2026-12-06": 16
+  "2026-12-06": 19
  }
 }
