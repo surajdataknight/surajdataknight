@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="396" viewBox="0 0 840 396" role="img" aria-label="This week's changes in my public repos, written by a writer agent and checked by a judge agent">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="386" viewBox="0 0 840 386" role="img" aria-label="This week's changes in my public repos, written by a writer agent and checked by a judge agent">
 <style>text{font-family:ui-monospace,'Cascadia Code','JetBrains Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:14px;fill:#ddd7ea}
 .d{fill:#827a96}.f{fill:#4a4260}.v{fill:#a78bfa}.li{fill:#c4b5fd}.p{fill:#f1ecff}.a{fill:#fbbf24}.g{fill:#86efac}
 .b{font-weight:700}.s{font-size:12.5px}.m{font-size:13.5px}
@@ -6,11 +6,9 @@
 @keyframes k1{0%,1.82%{opacity:0}3.18%,10.0%{opacity:1}12.73%,100%{opacity:0}}@keyframes k2{0%,5.45%{opacity:0}6.82%,13.64%{opacity:1}16.36%,100%{opacity:0}}@keyframes k3{0%,9.09%{opacity:0}10.45%,17.27%{opacity:1}20.0%,100%{opacity:0}}@keyframes k4{0%,22.27%{opacity:0}23.64%,30.45%{opacity:1}33.18%,100%{opacity:0}}@keyframes k5{0%,3.64%{opacity:0}5.0%,94.55%{opacity:1}100%{opacity:0}}@keyframes k6{0%,6.82%{opacity:0}8.18%,94.55%{opacity:1}100%{opacity:0}}@keyframes k7{0%,10.0%{opacity:0}11.36%,94.55%{opacity:1}100%{opacity:0}}@keyframes k8{0%,13.18%{opacity:0}14.55%,94.55%{opacity:1}100%{opacity:0}}@keyframes k9{0%,16.36%{opacity:0}17.73%,94.55%{opacity:1}100%{opacity:0}}@keyframes k10{0%,19.55%{opacity:0}20.91%,94.55%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <defs><radialGradient id="vig" cx="85%" cy="0%" r="90%"><stop offset="0" stop-color="#6d28d9" stop-opacity=".18"/><stop offset="1" stop-color="#6d28d9" stop-opacity="0"/></radialGradient></defs>
-<rect x=".5" y=".5" width="839" height="395" rx="12" fill="#0b0911" stroke="#272038"/><rect x="1" y="1" width="838" height="394" rx="12" fill="url(#vig)"/>
+<rect x=".5" y=".5" width="839" height="385" rx="12" fill="#0b0911" stroke="#272038"/><rect x="1" y="1" width="838" height="384" rx="12" fill="url(#vig)"/>
 <text x="36" y="56" class="xl">Suraj Das</text><text x="223" y="56" class="li" style="font-size:16px">AI engineer</text>
 <text x="36" y="80" class="m d">every night one agent drafts my week and another strikes what no commit backs</text>
-<text x="804" y="48" text-anchor="end" class="s d">2026-12-06 10:05 UTC · 7.2s</text>
-<text x="804" y="66" text-anchor="end" class="s f">public commits only</text>
 <line x1="36" y1="98" x2="804" y2="98" stroke="#272038"/>
 <rect x="36" y="114" width="141.0" height="26" rx="13" fill="#110e1a" stroke="#272038"/>
 <rect x="36" y="114" width="141.0" height="26" rx="13" fill="none" stroke="#a78bfa" style="opacity:0;animation:k1 11.0s linear infinite"/>
@@ -43,5 +41,4 @@
 <g style="animation:k10 11.0s linear infinite"><rect x="36" y="324" width="768" height="26" fill="#a78bfa14"/><text x="66" y="341" text-anchor="end" class="s f">6</text><text x="80" y="341" class="m v">+</text><text x="100" y="341" class="m">Added a CLI and local dashboard for uptime checking.</text><text x="788" y="341" text-anchor="end" class="s d">uptime-checker</text></g>
 <rect x="36" y="158" width="768" height="200" rx="8" fill="none" stroke="#272038"/>
 <line x1="36" y1="194" x2="804" y2="194" stroke="#272038"/>
-<text x="36" y="382" class="s f">writer drafted 5 claims · 5 published · model gpt-oss-120b on Groq · runs nightly in GitHub Actions</text>
 </svg>

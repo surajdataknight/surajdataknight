@@ -128,7 +128,7 @@ class Skyline(unittest.TestCase):
     def test_draws_and_counts(self):
         svg = draw.skyline(CAL(TODAY, {1: 26, 3: 2, 200: 5}))
         self.assertTrue(parses(svg))
-        self.assertIn("33 contributions in the last year · 3 active days", svg)
+        self.assertIn("33 contributions · 3 active days", svg)
         self.assertNotIn("busiest", svg)
         self.assertEqual(svg.count('class="r"'), 3)  # one rising bar per active day
 

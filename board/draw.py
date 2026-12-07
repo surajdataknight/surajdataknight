@@ -53,7 +53,7 @@ def ago(last, today):
 
 
 # Project cards: one SVG per repo, so each can link to its repo ------------------------------------------
-CARD_W, CARD_H, SPARK = 408, 134, 15  # 2 x 408 + a space fits GitHub's 831px README column
+CARD_W, CARD_H, SPARK = 408, 124, 15  # 2 x 408 + a space fits GitHub's 831px README column
 
 
 def card(repo, line, today, delay=0.0, name=None):
@@ -83,7 +83,7 @@ def card(repo, line, today, delay=0.0, name=None):
         h = 2 + 22 * v / mx
         b.append(f'<rect x="{sx + k * 9.6:.1f}" y="{top + 24 - h:.1f}" width="6.5" height="{h:.1f}" rx="1" '
                  f'fill="{V if v else "#2a2140"}"><title>{days[k]:%d %b}: {v}</title></rect>')
-    b.append(f'<text x="{w - 16}" y="126" class="xs d" text-anchor="end">commits, last {SPARK} days</text></g>')
+    b.append('</g>')
     return _svg(w, CARD_H, "".join(b))
 
 
@@ -101,7 +101,7 @@ def lanes(repos, today, days=30):
            ".c{transform-box:fill-box;transform-origin:center;animation:pop .35s ease-out both}"
            "@keyframes sw{from{opacity:.9}to{opacity:.25}}.now{animation:sw 1.2s ease-in-out infinite alternate}")
     b = ['<text x="24" y="30" class="v b">where the work went</text>',
-         f'<text x="816" y="30" class="s d" text-anchor="end">last {days} days · one row per repo · bigger = more commits</text>']
+         f'<text x="816" y="30" class="s d" text-anchor="end">last {days} days</text>']
     if not rows:
         b.append(f'<text x="24" y="66" class="s d">no public commits in the last {days} days</text>')
         return _svg(LANES_W, 90, "".join(b), css)
@@ -187,7 +187,7 @@ def languages(repos):
     css = (".bar{transform-box:fill-box;transform-origin:left;animation:gr 1.2s cubic-bezier(.3,.7,.3,1) both}"
            "@keyframes gr{from{transform:scaleX(0)}to{transform:scaleX(1)}}")
     b = ['<text x="24" y="30" class="v b">what it is written in</text>',
-         f'<text x="816" y="30" class="s d" text-anchor="end">{len(repos)} public repos · each repo counts once</text>']
+         f'<text x="816" y="30" class="s d" text-anchor="end">{len(repos)} public repos</text>']
     for k, (lang, pct) in enumerate(mix):
         y, w = 52 + k * 20, 580 * pct / (mix[0][1] or 1)
         b.append(f'<text x="130" y="{y + 10}" class="s" text-anchor="end">{esc(fit(lang, 106, 12.5))}</text>'
@@ -196,7 +196,8 @@ def languages(repos):
                  f'<title>{esc(lang)} {esc(pct_text(pct))}</title></rect>'
                  f'<text x="{150 + max(w, 2):.1f}" y="{y + 10}" class="s d">{esc(pct_text(pct))}</text>')
     foot = 52 + len(mix) * 20 + 18
-    by_repo = " · ".join(f'<tspan class="li">{esc(l)}</tspan> {len(n)} ({esc(", ".join(n))})' for l, n in main_language_counts(repos))
+    by_repo = " · ".join(f'<tspan class="li">{esc(l)}</tspan> in {len(n)} repo{"s" if len(n) != 1 else ""}'
+                         for l, n in main_language_counts(repos))
     b.append(f'<text x="24" y="{foot}" class="xs d">main language: {by_repo}</text>')
     return _svg(840, foot + 20, "".join(b), css)
 
@@ -248,8 +249,8 @@ def skyline(cal):
            f"@keyframes now{{0%,100%{{fill:{A}}}50%{{fill:#7a5a10}}}}.now{{animation:now 1.6s ease-in-out 2s infinite}}"
            "@keyframes in{from{opacity:0}to{opacity:1}}.lab{animation:in .6s 2s both}")
     b = ['<text x="24" y="30" class="v b">a year on GitHub</text>',
-         f'<text x="816" y="30" class="s d" text-anchor="end">{total} contribution{"s" if total != 1 else ""} in the last year'
-         f' · {active} active day{"s" if active != 1 else ""} · today in amber</text>']
+         f'<text x="816" y="30" class="s d" text-anchor="end">{total} contribution{"s" if total != 1 else ""}'
+         f' · {active} active day{"s" if active != 1 else ""}</text>']
     cells, tops = [], []  # tops: (left x, right x, top y) of every bar, to keep the run label clear of them
     for d, v in days:
         wk, row = (d - first).days // 7, (d.weekday() + 1) % 7  # row 0 = Sunday

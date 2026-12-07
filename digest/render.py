@@ -2,8 +2,6 @@
 with the judge's comment under them. Self-contained SVG; CSS animation only."""
 from xml.sax.saxutils import escape
 
-from .llm import MODEL
-
 W = 840
 MONO = "ui-monospace,'Cascadia Code','JetBrains Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 CW = 0.6  # monospace character width in em
@@ -69,7 +67,7 @@ class Timeline:
 
 
 def svg(run):
-    rows, spans = run["rows"], run["spans"]
+    rows = run["rows"]
     n_del = sum(r["kind"] == "del" for r in rows)
     n_add = sum(r["kind"] == "add" for r in rows)
     label = run["window"]["label"]
@@ -83,8 +81,6 @@ def svg(run):
     name_end = 36 + len(NAME) * 32 * CW
     out.append(f'<text x="36" y="56" class="xl">{NAME}</text><text x="{name_end + 14:.0f}" y="56" class="li" style="font-size:16px">AI engineer</text>')
     out.append(f'<text x="36" y="80" class="m d">every night one agent drafts my {label} and another strikes what no commit backs</text>')
-    out.append(f'<text x="{W - 36}" y="48" text-anchor="end" class="s d">{esc(run["ran_at"])} · {sum(x["secs"] for x in spans):.1f}s</text>')
-    out.append(f'<text x="{W - 36}" y="66" text-anchor="end" class="s f">public commits only</text>')
     out.append(f'<line x1="36" y1="98" x2="{W - 36}" y2="98" stroke="{LINE}"/>')
 
     judge_note = f"{n_del} change{'s' if n_del != 1 else ''}"
@@ -172,11 +168,7 @@ def svg(run):
     out += head + body
     out.append(f'<rect x="{X0}" y="{y0}" width="{X1 - X0}" height="{y - y0 + 8}" rx="8" fill="none" stroke="{LINE}"/>')
     out.append(f'<line x1="{X0}" y1="{y0 + 36}" x2="{X1}" y2="{y0 + 36}" stroke="{LINE}"/>')
-    kept = sum(1 for r in rows if r["kind"] == "add")
-    model = MODEL.split("/")[-1]
-    out.append(f'<text x="36" y="{y + 32}" class="s f">writer drafted {n_draft} claims · {kept} published · '
-               f'model {esc(model)} on Groq · runs nightly in GitHub Actions</text>')
-    H = y + 46
+    H = y + 36
     alt = f"This {label}'s changes in my public repos, written by a writer agent and checked by a judge agent"
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(alt)}">\n'
             f'<style>{CSS}\n{"".join(tl.rules)}\n{REDUCED}</style>\n'
