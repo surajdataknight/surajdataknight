@@ -1,28 +1,28 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-11-29",
-  "until": "2026-12-06",
-  "commits": 45
+  "since": "2026-11-30",
+  "until": "2026-12-07",
+  "commits": 51
  },
- "ran_at": "2026-12-06 10:05 UTC",
+ "ran_at": "2026-12-07 11:12 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "hivemind",
-    "query": "input guard injection check reply filters"
+    "query": "input guard injection check"
    },
    {
     "repo": "modelmesh",
-    "query": "circuit breaker per model provider"
+    "query": "circuit breaker per model"
    },
    {
     "repo": "second-shooter",
-    "query": "move window to electron typescript"
+    "query": "move window to electron"
    },
    {
     "repo": "uptime-checker",
-    "query": "add uptime checker cli local dashboard"
+    "query": "add uptime checker cli"
    }
   ],
   "fallback": false
@@ -150,41 +150,41 @@
   },
   "c16": {
    "repo": "uptime-checker",
-   "sha": "4a658cc",
-   "subject": "fix the readme known gaps",
-   "body": "- move an unusable history file aside and start without it\n- skip a utf-8 byte-order mark at the start of the url list\n- test the dashboard start, shutdown and port-in-use paths\n- encode each status snapshot once and answer unchanged polls with 304\n- measure and document how long a failure takes to reach the page",
-   "date": "2026-12-06T03:35:15Z",
+   "sha": "054c613",
+   "subject": "readme: not every benchmark uses a loopback server",
+   "body": "",
+   "date": "2026-12-06T08:02:44Z",
    "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Added input guard, injection check, filters, and limits.",
+   "text": "Added input guard and message limits to protect data.",
    "cites": [
     "c1"
    ]
   },
   {
-   "text": "Implemented model fallbacks, retries, and crash recovery.",
+   "text": "Added model fallback with retries and crash recovery.",
    "cites": [
     "c2"
    ]
   },
   {
-   "text": "Added per-model circuit breakers, metrics, and admin view.",
+   "text": "Provided circuit breakers per model to isolate hung models.",
    "cites": [
     "c5"
    ]
   },
   {
-   "text": "Replaced Tkinter UI with an Electron window driven via JSON.",
+   "text": "Moved UI to Electron, communicating with the engine via JSON.",
    "cites": [
     "c9",
     "c10"
    ]
   },
   {
-   "text": "Added a CLI and local dashboard for uptime checking.",
+   "text": "Added a CLI and local dashboard for checking service uptime.",
    "cites": [
     "c13"
    ]
@@ -194,28 +194,28 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Added input guard, injection check, filters, and limits.",
+   "text": "Added input guard and message limits to protect data.",
    "cites": [
     "hivemind@f3842e1"
    ]
   },
   {
    "kind": "add",
-   "text": "Implemented model fallbacks, retries, and crash recovery.",
+   "text": "Added model fallback with retries and crash recovery.",
    "cites": [
     "hivemind@7311137"
    ]
   },
   {
    "kind": "add",
-   "text": "Added per-model circuit breakers, metrics, and admin view.",
+   "text": "Provided circuit breakers per model to isolate hung models.",
    "cites": [
     "modelmesh@1d98b4f"
    ]
   },
   {
    "kind": "add",
-   "text": "Replaced Tkinter UI with an Electron window driven via JSON.",
+   "text": "Moved UI to Electron, communicating with the engine via JSON.",
    "cites": [
     "second-shooter@fa2e95c",
     "second-shooter@3440c5f"
@@ -223,7 +223,7 @@
   },
   {
    "kind": "add",
-   "text": "Added a CLI and local dashboard for uptime checking.",
+   "text": "Added a CLI and local dashboard for checking service uptime.",
    "cites": [
     "uptime-checker@a43465d"
    ]
@@ -232,7 +232,7 @@
  "spans": [
   {
    "name": "planner",
-   "secs": 1.83
+   "secs": 1.86
   },
   {
    "name": "retriever",
@@ -240,11 +240,11 @@
   },
   {
    "name": "writer",
-   "secs": 4.0
+   "secs": 5.97
   },
   {
    "name": "judge",
-   "secs": 1.37
+   "secs": 2.23
   }
  ]
 }
