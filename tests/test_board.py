@@ -90,13 +90,23 @@ class Drawings(unittest.TestCase):
 
     def test_languages_one_row_each_biggest_first_and_longest(self):
         svg = draw.languages(REPOS)
-        mix = draw.language_mix(REPOS)
+        mix = draw.shown_languages(REPOS)
         rows = re.findall(r'<rect class="bar"[^>]* width="([\d.]+)"', svg)
         self.assertEqual(len(rows), len(mix))
         self.assertEqual(float(rows[0]), 580.0)
         self.assertEqual(rows, sorted(rows, key=float, reverse=True))
         for lang, pct in mix:
-            self.assertIn(f"{lang} {pct:.0f}%</title>", svg)
+            self.assertIn(f"{lang} {draw.esc(draw.pct_text(pct))}</title>", svg)
+
+    def test_languages_only_the_chosen_four(self):
+        repos = REPOS + [R("db", {"PLpgSQL": 1, "Python": 999})]
+        mix = draw.shown_languages(repos)
+        self.assertEqual(sorted(l for l, _ in mix), sorted(draw.SHOWN))
+        svg = draw.languages(repos)
+        self.assertNotIn("Shell", svg)
+        self.assertNotIn(">other<", svg)
+        self.assertTrue(parses(svg))
+        self.assertIn("SQL &lt;1%</title>", svg)
 
     def test_card_lists_its_languages_one_row_each(self):
         repo = R("a", {"Go": 70, "Svelte": 25, "TypeScript": 5})

@@ -150,6 +150,28 @@ def language_mix(repos, min_pct=2):
     return out
 
 
+SHOWN = ["Go", "Python", "TypeScript", "SQL"]  # the only rows in "what it is written in", my choice
+SAME = {"PLpgSQL": "SQL", "PLSQL": "SQL", "TSQL": "SQL"}  # GitHub's names for SQL dialects
+
+
+def shown_languages(repos):
+    """[(language, percent)] for SHOWN only, biggest first, each repo weighing the same (as in language_mix).
+    The percent is of all code, so the rows need not add up to 100."""
+    weights = dict.fromkeys(SHOWN, 0.0)
+    counted = [r for r in repos if sum(r["languages"].values())]
+    for r in counted:
+        total = sum(r["languages"].values())
+        for lang, v in r["languages"].items():
+            lang = SAME.get(lang, lang)
+            if lang in weights:
+                weights[lang] += v / total / len(counted)
+    return sorted(((k, 100 * w) for k, w in weights.items()), key=lambda kv: -kv[1])
+
+
+def pct_text(p):
+    return f"{p:.0f}%" if p >= 1 or not p else "<1%"
+
+
 def main_language_counts(repos):
     counts = {}
     for r in repos:
@@ -161,18 +183,18 @@ def main_language_counts(repos):
 
 def languages(repos):
     """One row per language: its name, its own bar (the biggest share fills the width) and its %."""
-    mix = language_mix(repos)
+    mix = shown_languages(repos)
     css = (".bar{transform-box:fill-box;transform-origin:left;animation:gr 1.2s cubic-bezier(.3,.7,.3,1) both}"
            "@keyframes gr{from{transform:scaleX(0)}to{transform:scaleX(1)}}")
     b = ['<text x="24" y="30" class="v b">what it is written in</text>',
          f'<text x="816" y="30" class="s d" text-anchor="end">{len(repos)} public repos · each repo counts once</text>']
     for k, (lang, pct) in enumerate(mix):
-        y, w = 52 + k * 20, 580 * pct / mix[0][1]
+        y, w = 52 + k * 20, 580 * pct / (mix[0][1] or 1)
         b.append(f'<text x="130" y="{y + 10}" class="s" text-anchor="end">{esc(fit(lang, 106, 12.5))}</text>'
                  f'<rect class="bar" style="animation-delay:{0.2 + 0.1 * k:.1f}s" x="142" y="{y}" width="{max(w, 2):.1f}" '
                  f'height="12" rx="2" fill="{V if k == 0 else LI}" opacity="{1 if k == 0 else .75}">'
-                 f'<title>{esc(lang)} {pct:.0f}%</title></rect>'
-                 f'<text x="{150 + max(w, 2):.1f}" y="{y + 10}" class="s d">{pct:.0f}%</text>')
+                 f'<title>{esc(lang)} {esc(pct_text(pct))}</title></rect>'
+                 f'<text x="{150 + max(w, 2):.1f}" y="{y + 10}" class="s d">{esc(pct_text(pct))}</text>')
     foot = 52 + len(mix) * 20 + 18
     by_repo = " · ".join(f'<tspan class="li">{esc(l)}</tspan> {len(n)} ({esc(", ".join(n))})' for l, n in main_language_counts(repos))
     b.append(f'<text x="24" y="{foot}" class="xs d">main language: {by_repo}</text>')

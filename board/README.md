@@ -10,7 +10,8 @@ picture changed. No model is involved: it is all counted from the GitHub API.
   the small chart is commits per day over the last 15 days.
 - **Where the work went**: commits per repo per day over the last 30 days (UTC). Bigger and brighter = more commits.
   Only repos with commits in that window get a row.
-- **What it is written in**: one row per language, with its own bar and %. Every public repo counts once, split by its
+- **What it is written in**: one row each for Go, Python, TypeScript and SQL (my choice, `SHOWN` in
+  [`draw.py`](draw.py); PL/pgSQL counts as SQL), with its own bar and % of all code, so the rows need not add up to 100. Every public repo counts once, split by its
   own languages, so one large repo does not drown out the rest. No colour codes: GitHub's pinned repos below use
   their own language colours.
 
