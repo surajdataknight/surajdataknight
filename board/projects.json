@@ -2,7 +2,7 @@
  "cards": [
   {"repo": "modelmesh", "line": "A small LLM gateway in Go whose behavior under failure is specified, tested and measured."},
   {"repo": "last-ferry", "line": "A real-time race through a port town, in a terminal or browser; your rival can join over MCP."},
-  {"repo": "second-shooter", "line": "Offline culling for photo shoots: group bursts, compare frames, export keepers."},
+  {"repo": "version-aware-postgresql-documentation-assistant", "name": "PostgreSQL RAG", "line": "Search the PostgreSQL 16 and 17 manuals by exact version; every answer cites its snapshot."},
   {"repo": "hivemind", "line": "Multi-agent customer support for a simulated quick-commerce grocery business."}
  ]
 }

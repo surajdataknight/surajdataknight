@@ -4,7 +4,8 @@ The cards, the repo lanes, the language rows and the year skyline under the head
 same GitHub Action as the header (which runs once a night, at 02:00 UTC); a new version is saved only when a
 picture changed. No model is involved: it is all counted from the GitHub API.
 
-- **Cards**: one per project listed in [`projects.json`](projects.json), with its one-line description.
+- **Cards**: one per project listed in [`projects.json`](projects.json), with its one-line description
+  (and a short `name` shown in place of the repo name when that is too long for the card).
   Its top languages, one row each, with that repo's share of code by bytes (the biggest share gets the longest bar);
   the small chart is commits per day over the last 15 days.
 - **Where the work went**: commits per repo per day over the last 30 days (UTC). Bigger and brighter = more commits.

@@ -45,7 +45,8 @@ def main():
     out = {}
     for i, c in enumerate(cards):
         r = repos[c["repo"]]
-        out[f"assets/card-{c['repo']}.svg"] = draw.card(r, c.get("line") or r["description"], today, delay=0.12 * i)
+        out[f"assets/card-{c['repo']}.svg"] = draw.card(r, c.get("line") or r["description"], today,
+                                                     delay=0.12 * i, name=c.get("name"))
     out["assets/lanes.svg"] = draw.lanes(data["repos"], today, data["days"])
     out["assets/languages.svg"] = draw.languages(data["repos"])
     if "calendar" in data:  # older saved data has no contribution graph

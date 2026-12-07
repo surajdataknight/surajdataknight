@@ -56,10 +56,10 @@ def ago(last, today):
 CARD_W, CARD_H, SPARK = 408, 134, 15  # 2 x 408 + a space fits GitHub's 831px README column
 
 
-def card(repo, line, today, delay=0.0):
+def card(repo, line, today, delay=0.0, name=None):
     w = CARD_W
     b = [f'<g style="animation:up .5s ease-out {delay:.2f}s both">',
-         f'<text x="16" y="26" class="v b">{esc(repo["repo"])}</text>',
+         f'<text x="16" y="26" class="v b">{esc(name or repo["repo"])}</text>',
          f'<text x="{w - 16}" y="26" class="xs d" text-anchor="end">{ago(repo["last_commit"], today)}</text>']
     lines = wrap(line, 50)
     if len(lines) > 3:

@@ -63,6 +63,11 @@ class Drawings(unittest.TestCase):
         self.assertIn("&amp;", svg)
         self.assertIn("02 Dec: 2", svg)  # two commits yesterday in the spark's tooltip
 
+    def test_card_short_name_replaces_repo_name(self):
+        svg = draw.card(REPOS[0], "short line", TODAY, name="Short Name")
+        self.assertIn("Short Name", svg)
+        self.assertNotIn(f'>{REPOS[0]["repo"]}<', svg)
+
     def test_card_line_too_long_is_refused(self):
         with self.assertRaises(ValueError):
             draw.card(REPOS[0], "word " * 60, TODAY)
