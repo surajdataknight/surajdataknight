@@ -1,28 +1,28 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-01",
-  "until": "2026-12-08",
-  "commits": 47
+  "since": "2026-12-02",
+  "until": "2026-12-09",
+  "commits": 35
  },
- "ran_at": "2026-12-08 12:58 UTC",
+ "ran_at": "2026-12-09 14:31 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "version-aware-postgresql-documentation-assistant",
-    "query": "version scoped PostgreSQL manual retrieval"
+    "query": "Add version-scoped PostgreSQL manual retrieval"
    },
    {
     "repo": "hivemind",
-    "query": "input guard injection check reply filters"
+    "query": "add input guard injection check"
+   },
+   {
+    "repo": "uptime-checker",
+    "query": "add uptime checker cli local dashboard"
    },
    {
     "repo": "modelmesh",
-    "query": "circuit breaker per model provider"
-   },
-   {
-    "repo": "second-shooter",
-    "query": "move window to electron typescript"
+    "query": "Rank providers by speed price quality"
    }
   ],
   "fallback": false
@@ -85,22 +85,38 @@
    "repo_description": ""
   },
   "c8": {
-   "repo": "hivemind",
-   "sha": "ac1a0e8",
-   "subject": "add apache 2.0 license",
+   "repo": "uptime-checker",
+   "sha": "a43465d",
+   "subject": "add uptime checker cli and local dashboard",
    "body": "",
-   "date": "2026-12-02T06:22:34Z",
+   "date": "2026-12-06T02:32:50Z",
    "repo_description": ""
   },
   "c9": {
-   "repo": "modelmesh",
-   "sha": "1d98b4f",
-   "subject": "Keep a circuit breaker per model on each provider",
-   "body": "One hung model opened its provider's breaker and shut out the provider's\nother models, while their successes kept resetting its failure count, so\nit was never cut off. Each provider and model pair now has its own\nbreaker. The breaker metrics and log carry a model label, and\n/admin/providers lists the breakers per model.",
-   "date": "2026-12-06T06:41:23Z",
+   "repo": "uptime-checker",
+   "sha": "40f7620",
+   "subject": "add readme",
+   "body": "",
+   "date": "2026-12-06T02:26:06Z",
    "repo_description": ""
   },
   "c10": {
+   "repo": "uptime-checker",
+   "sha": "101de18",
+   "subject": "add mit license and tidy readme",
+   "body": "",
+   "date": "2026-12-06T03:03:58Z",
+   "repo_description": ""
+  },
+  "c11": {
+   "repo": "uptime-checker",
+   "sha": "4a658cc",
+   "subject": "fix the readme known gaps",
+   "body": "- move an unusable history file aside and start without it\n- skip a utf-8 byte-order mark at the start of the url list\n- test the dashboard start, shutdown and port-in-use paths\n- encode each status snapshot once and answer unchanged polls with 304\n- measure and document how long a failure takes to reach the page",
+   "date": "2026-12-06T03:35:15Z",
+   "repo_description": ""
+  },
+  "c12": {
    "repo": "modelmesh",
    "sha": "fe7f473",
    "subject": "Rank providers by speed, price or quality per model",
@@ -108,15 +124,15 @@
    "date": "2026-12-06T01:52:16Z",
    "repo_description": ""
   },
-  "c11": {
+  "c13": {
    "repo": "modelmesh",
-   "sha": "0249587",
-   "subject": "Ignore breaker results from attempts admitted before a state change",
-   "body": "A request admitted while the breaker was closed could finish after it\nhad opened and gone half-open. Its result then closed or reopened the\nbreaker, or freed a probe slot it never took, while the real probe was\nstill running.\n\nAllow now returns a ticket for the current round, and Done and Fail\ndrop results whose round has passed.",
-   "date": "2026-12-03T10:18:36Z",
+   "sha": "1d98b4f",
+   "subject": "Keep a circuit breaker per model on each provider",
+   "body": "One hung model opened its provider's breaker and shut out the provider's\nother models, while their successes kept resetting its failure count, so\nit was never cut off. Each provider and model pair now has its own\nbreaker. The breaker metrics and log carry a model label, and\n/admin/providers lists the breakers per model.",
+   "date": "2026-12-06T06:41:23Z",
    "repo_description": ""
   },
-  "c12": {
+  "c14": {
    "repo": "modelmesh",
    "sha": "4928fb3",
    "subject": "Add a comparison with LiteLLM and Bifrost",
@@ -124,75 +140,51 @@
    "date": "2026-12-05T07:14:54Z",
    "repo_description": ""
   },
-  "c13": {
-   "repo": "second-shooter",
-   "sha": "fa2e95c",
-   "subject": "move the window to electron and typescript",
-   "body": "the window is now an electron app in app/ that runs the python engine (second_shooter/engine.py) as its child and talks to it with json lines over stdin/stdout. python -m second_shooter starts it as before. tests drive the real window with key and mouse input. the tkinter window stays for now.",
-   "date": "2026-12-02T14:05:39Z",
-   "repo_description": ""
-  },
-  "c14": {
-   "repo": "second-shooter",
-   "sha": "3440c5f",
-   "subject": "remove the tkinter window",
-   "body": "the electron window replaces it; python -m second_shooter already starts electron.",
-   "date": "2026-12-02T14:14:20Z",
-   "repo_description": ""
-  },
   "c15": {
-   "repo": "second-shooter",
-   "sha": "c42b075",
-   "subject": "check the demo from import to export in one run, offline",
-   "body": "two sittings through the window driver: split, merge, compare, keep,\nclose and reopen, export; the csv matches the picks, the originals are\nunchanged, and neither the window nor the engine opens a connection.\nalso starts the real --demo command and closes its window.",
-   "date": "2026-12-05T14:13:53Z",
-   "repo_description": ""
-  },
-  "c16": {
-   "repo": "second-shooter",
-   "sha": "cdd16f7",
-   "subject": "show the first thumbnails sooner on import",
-   "body": "commit the first 50 files of a run one at a time, then in 0.5 s / 50-file batches as before. load the hash library on a background thread when the window opens, since imagehash imports scipy on its first hash.",
-   "date": "2026-12-02T08:54:11Z",
+   "repo": "modelmesh",
+   "sha": "a0165db",
+   "subject": "Name the copyright holder as surajdataknight",
+   "body": "",
+   "date": "2026-12-06T07:27:57Z",
    "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Added version-scoped PostgreSQL retrieval with citations.",
+   "text": "Added version-scoped PostgreSQL manual retrieval.",
    "cites": [
     "c1"
    ]
   },
   {
-   "text": "Added input guards, reply filters, and message limits.",
+   "text": "Evaluated retrieval ranking, evidence coverage, answer quality.",
+   "cites": [
+    "c2"
+   ]
+  },
+  {
+   "text": "Added input guard, injection checks and reply filters.",
    "cites": [
     "c5"
    ]
   },
   {
-   "text": "Added model fallback with retries and crash recovery.",
+   "text": "Added model fallback chain, backend retries and crash recovery.",
    "cites": [
     "c6"
    ]
   },
   {
-   "text": "Implemented per-model circuit breakers for each provider.",
+   "text": "Added a CLI tool and local dashboard for uptime checking.",
    "cites": [
-    "c9"
+    "c8"
    ]
   },
   {
-   "text": "Replaced Tkinter with an Electron window for the UI.",
+   "text": "Added provider ranking and per-model circuit breakers.",
    "cites": [
-    "c13",
-    "c14"
-   ]
-  },
-  {
-   "text": "Accelerated thumbnail loading by pre-loading hash library.",
-   "cites": [
-    "c16"
+    "c12",
+    "c13"
    ]
   }
  ],
@@ -200,52 +192,52 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Added version-scoped PostgreSQL retrieval with citations.",
+   "text": "Added version-scoped PostgreSQL manual retrieval.",
    "cites": [
     "version-aware-postgresql-documentation-assistant@2e97ef9"
    ]
   },
   {
    "kind": "add",
-   "text": "Added input guards, reply filters, and message limits.",
+   "text": "Evaluated retrieval ranking, evidence coverage, answer quality.",
+   "cites": [
+    "version-aware-postgresql-documentation-assistant@986145e"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Added input guard, injection checks and reply filters.",
    "cites": [
     "hivemind@f3842e1"
    ]
   },
   {
    "kind": "add",
-   "text": "Added model fallback with retries and crash recovery.",
+   "text": "Added model fallback chain, backend retries and crash recovery.",
    "cites": [
     "hivemind@7311137"
    ]
   },
   {
    "kind": "add",
-   "text": "Implemented per-model circuit breakers for each provider.",
+   "text": "Added a CLI tool and local dashboard for uptime checking.",
    "cites": [
+    "uptime-checker@a43465d"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Added provider ranking and per-model circuit breakers.",
+   "cites": [
+    "modelmesh@fe7f473",
     "modelmesh@1d98b4f"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Replaced Tkinter with an Electron window for the UI.",
-   "cites": [
-    "second-shooter@fa2e95c",
-    "second-shooter@3440c5f"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Accelerated thumbnail loading by pre-loading hash library.",
-   "cites": [
-    "second-shooter@cdd16f7"
    ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 2.06
+   "secs": 1.86
   },
   {
    "name": "retriever",
@@ -253,11 +245,11 @@
   },
   {
    "name": "writer",
-   "secs": 10.3
+   "secs": 5.64
   },
   {
    "name": "judge",
-   "secs": 5.85
+   "secs": 1.6
   }
  ]
 }
