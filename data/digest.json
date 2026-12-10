@@ -1,28 +1,28 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-02",
-  "until": "2026-12-09",
-  "commits": 35
+  "since": "2026-12-03",
+  "until": "2026-12-10",
+  "commits": 34
  },
- "ran_at": "2026-12-09 14:31 UTC",
+ "ran_at": "2026-12-10 16:37 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "version-aware-postgresql-documentation-assistant",
-    "query": "Add version-scoped PostgreSQL manual retrieval"
+    "query": "end-to-end RAG benchmark"
    },
    {
     "repo": "hivemind",
     "query": "add input guard injection check"
    },
    {
-    "repo": "uptime-checker",
-    "query": "add uptime checker cli local dashboard"
+    "repo": "modelmesh",
+    "query": "rank providers by speed price quality"
    },
    {
-    "repo": "modelmesh",
-    "query": "Rank providers by speed price quality"
+    "repo": "uptime-checker",
+    "query": "add uptime checker cli local dashboard"
    }
   ],
   "fallback": false
@@ -30,34 +30,34 @@
  "pool": {
   "c1": {
    "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "2e97ef9",
-   "subject": "Add version-scoped PostgreSQL manual retrieval and local citations",
-   "body": "",
-   "date": "2026-12-06T14:37:50Z",
-   "repo_description": ""
-  },
-  "c2": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "986145e",
-   "subject": "Evaluate retrieval ranking, evidence coverage, and answer quality",
-   "body": "",
-   "date": "2026-12-07T06:41:59Z",
-   "repo_description": ""
-  },
-  "c3": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "f1d0a9d",
-   "subject": "Restrict bare flag lookups to matching manual entries and include bzip2 in WSL setup",
-   "body": "",
-   "date": "2026-12-06T15:14:15Z",
-   "repo_description": ""
-  },
-  "c4": {
-   "repo": "version-aware-postgresql-documentation-assistant",
    "sha": "24a0154",
    "subject": "Document the end-to-end RAG benchmark",
    "body": "",
    "date": "2026-12-07T07:35:02Z",
+   "repo_description": ""
+  },
+  "c2": {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "c0b3350",
+   "subject": "Record end-to-end memory measurements for offline queries",
+   "body": "",
+   "date": "2026-12-07T00:18:53Z",
+   "repo_description": ""
+  },
+  "c3": {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "015c53e",
+   "subject": "Clarify setup and evaluation in the README",
+   "body": "",
+   "date": "2026-12-07T06:54:23Z",
+   "repo_description": ""
+  },
+  "c4": {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "6bfcdc0",
+   "subject": "Validate citation support and report partial answers",
+   "body": "",
+   "date": "2026-12-07T06:43:02Z",
    "repo_description": ""
   },
   "c5": {
@@ -85,38 +85,6 @@
    "repo_description": ""
   },
   "c8": {
-   "repo": "uptime-checker",
-   "sha": "a43465d",
-   "subject": "add uptime checker cli and local dashboard",
-   "body": "",
-   "date": "2026-12-06T02:32:50Z",
-   "repo_description": ""
-  },
-  "c9": {
-   "repo": "uptime-checker",
-   "sha": "40f7620",
-   "subject": "add readme",
-   "body": "",
-   "date": "2026-12-06T02:26:06Z",
-   "repo_description": ""
-  },
-  "c10": {
-   "repo": "uptime-checker",
-   "sha": "101de18",
-   "subject": "add mit license and tidy readme",
-   "body": "",
-   "date": "2026-12-06T03:03:58Z",
-   "repo_description": ""
-  },
-  "c11": {
-   "repo": "uptime-checker",
-   "sha": "4a658cc",
-   "subject": "fix the readme known gaps",
-   "body": "- move an unusable history file aside and start without it\n- skip a utf-8 byte-order mark at the start of the url list\n- test the dashboard start, shutdown and port-in-use paths\n- encode each status snapshot once and answer unchanged polls with 304\n- measure and document how long a failure takes to reach the page",
-   "date": "2026-12-06T03:35:15Z",
-   "repo_description": ""
-  },
-  "c12": {
    "repo": "modelmesh",
    "sha": "fe7f473",
    "subject": "Rank providers by speed, price or quality per model",
@@ -124,7 +92,7 @@
    "date": "2026-12-06T01:52:16Z",
    "repo_description": ""
   },
-  "c13": {
+  "c9": {
    "repo": "modelmesh",
    "sha": "1d98b4f",
    "subject": "Keep a circuit breaker per model on each provider",
@@ -132,7 +100,7 @@
    "date": "2026-12-06T06:41:23Z",
    "repo_description": ""
   },
-  "c14": {
+  "c10": {
    "repo": "modelmesh",
    "sha": "4928fb3",
    "subject": "Add a comparison with LiteLLM and Bifrost",
@@ -140,51 +108,86 @@
    "date": "2026-12-05T07:14:54Z",
    "repo_description": ""
   },
-  "c15": {
+  "c11": {
    "repo": "modelmesh",
    "sha": "a0165db",
    "subject": "Name the copyright holder as surajdataknight",
    "body": "",
    "date": "2026-12-06T07:27:57Z",
    "repo_description": ""
+  },
+  "c12": {
+   "repo": "uptime-checker",
+   "sha": "a43465d",
+   "subject": "add uptime checker cli and local dashboard",
+   "body": "",
+   "date": "2026-12-06T02:32:50Z",
+   "repo_description": ""
+  },
+  "c13": {
+   "repo": "uptime-checker",
+   "sha": "40f7620",
+   "subject": "add readme",
+   "body": "",
+   "date": "2026-12-06T02:26:06Z",
+   "repo_description": ""
+  },
+  "c14": {
+   "repo": "uptime-checker",
+   "sha": "101de18",
+   "subject": "add mit license and tidy readme",
+   "body": "",
+   "date": "2026-12-06T03:03:58Z",
+   "repo_description": ""
+  },
+  "c15": {
+   "repo": "uptime-checker",
+   "sha": "4a658cc",
+   "subject": "fix the readme known gaps",
+   "body": "- move an unusable history file aside and start without it\n- skip a utf-8 byte-order mark at the start of the url list\n- test the dashboard start, shutdown and port-in-use paths\n- encode each status snapshot once and answer unchanged polls with 304\n- measure and document how long a failure takes to reach the page",
+   "date": "2026-12-06T03:35:15Z",
+   "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Added version-scoped PostgreSQL manual retrieval.",
+   "text": "Added benchmark docs, memory logs, and citation validation.",
    "cites": [
-    "c1"
+    "c1",
+    "c2",
+    "c4"
    ]
   },
   {
-   "text": "Evaluated retrieval ranking, evidence coverage, answer quality.",
-   "cites": [
-    "c2"
-   ]
-  },
-  {
-   "text": "Added input guard, injection checks and reply filters.",
+   "text": "Added input guard, injection checks, reply filters, and limits.",
    "cites": [
     "c5"
    ]
   },
   {
-   "text": "Added model fallback chain, backend retries and crash recovery.",
+   "text": "Added model fallbacks, retry logic, and crash-recovery sweep.",
    "cites": [
-    "c6"
+    "c6",
+    "c7"
    ]
   },
   {
-   "text": "Added a CLI tool and local dashboard for uptime checking.",
+   "text": "Enabled provider ranking by speed, price, or quality.",
    "cites": [
     "c8"
    ]
   },
   {
-   "text": "Added provider ranking and per-model circuit breakers.",
+   "text": "Added per-model circuit breakers for each provider.",
+   "cites": [
+    "c9"
+   ]
+  },
+  {
+   "text": "Added CLI, dashboard, and 304 for unchanged status checks.",
    "cites": [
     "c12",
-    "c13"
+    "c15"
    ]
   }
  ],
@@ -192,52 +195,55 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Added version-scoped PostgreSQL manual retrieval.",
+   "text": "Added benchmark docs, memory logs, and citation validation.",
    "cites": [
-    "version-aware-postgresql-documentation-assistant@2e97ef9"
+    "version-aware-postgresql-documentation-assistant@24a0154",
+    "version-aware-postgresql-documentation-assistant@c0b3350",
+    "version-aware-postgresql-documentation-assistant@6bfcdc0"
    ]
   },
   {
    "kind": "add",
-   "text": "Evaluated retrieval ranking, evidence coverage, answer quality.",
-   "cites": [
-    "version-aware-postgresql-documentation-assistant@986145e"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Added input guard, injection checks and reply filters.",
+   "text": "Added input guard, injection checks, reply filters, and limits.",
    "cites": [
     "hivemind@f3842e1"
    ]
   },
   {
    "kind": "add",
-   "text": "Added model fallback chain, backend retries and crash recovery.",
+   "text": "Added model fallbacks, retry logic, and crash-recovery sweep.",
    "cites": [
-    "hivemind@7311137"
+    "hivemind@7311137",
+    "hivemind@9b31f52"
    ]
   },
   {
    "kind": "add",
-   "text": "Added a CLI tool and local dashboard for uptime checking.",
+   "text": "Enabled provider ranking by speed, price, or quality.",
    "cites": [
-    "uptime-checker@a43465d"
+    "modelmesh@fe7f473"
    ]
   },
   {
    "kind": "add",
-   "text": "Added provider ranking and per-model circuit breakers.",
+   "text": "Added per-model circuit breakers for each provider.",
    "cites": [
-    "modelmesh@fe7f473",
     "modelmesh@1d98b4f"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Added CLI, dashboard, and 304 for unchanged status checks.",
+   "cites": [
+    "uptime-checker@a43465d",
+    "uptime-checker@4a658cc"
    ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 1.86
+   "secs": 1.39
   },
   {
    "name": "retriever",
@@ -245,11 +251,11 @@
   },
   {
    "name": "writer",
-   "secs": 5.64
+   "secs": 8.38
   },
   {
    "name": "judge",
-   "secs": 1.6
+   "secs": 2.24
   }
  ]
 }
