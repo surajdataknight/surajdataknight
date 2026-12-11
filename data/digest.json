@@ -1,66 +1,42 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-03",
-  "until": "2026-12-10",
-  "commits": 34
+  "since": "2026-12-04",
+  "until": "2026-12-11",
+  "commits": 33
  },
- "ran_at": "2026-12-10 16:37 UTC",
+ "ran_at": "2026-12-11 17:52 UTC",
  "plan": {
   "tasks": [
    {
-    "repo": "version-aware-postgresql-documentation-assistant",
-    "query": "end-to-end RAG benchmark"
-   },
-   {
     "repo": "hivemind",
-    "query": "add input guard injection check"
+    "query": "local name address finders retention erasure"
    },
    {
     "repo": "modelmesh",
-    "query": "rank providers by speed price quality"
+    "query": "circuit breaker per model provider"
    },
    {
     "repo": "uptime-checker",
-    "query": "add uptime checker cli local dashboard"
+    "query": "uptime checker cli local dashboard"
+   },
+   {
+    "repo": "second-shooter",
+    "query": "demo import export offline"
    }
   ],
   "fallback": false
  },
  "pool": {
   "c1": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "24a0154",
-   "subject": "Document the end-to-end RAG benchmark",
-   "body": "",
-   "date": "2026-12-07T07:35:02Z",
+   "repo": "hivemind",
+   "sha": "4ea77ab",
+   "subject": "add local name and address finders, retention and erasure of chats, and an item check",
+   "body": "the input guard now also hides names and addresses found by two local models\n(nvidia gliner-pii and chitragupta), fetched once with `hm-agents fetch-pii-models`\nand switched off with HM_PII_MODELS=off. chats are deleted 90 days after their\nlast message unless a case is still being worked, and `hm-agents erase-customer`\ndeletes a customer's chats at once. phoenix traces are kept 90 days. the readme\ndescribes both and the new commands, test flag and layout.",
+   "date": "2026-12-11T09:38:27Z",
    "repo_description": ""
   },
   "c2": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "c0b3350",
-   "subject": "Record end-to-end memory measurements for offline queries",
-   "body": "",
-   "date": "2026-12-07T00:18:53Z",
-   "repo_description": ""
-  },
-  "c3": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "015c53e",
-   "subject": "Clarify setup and evaluation in the README",
-   "body": "",
-   "date": "2026-12-07T06:54:23Z",
-   "repo_description": ""
-  },
-  "c4": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "6bfcdc0",
-   "subject": "Validate citation support and report partial answers",
-   "body": "",
-   "date": "2026-12-07T06:43:02Z",
-   "repo_description": ""
-  },
-  "c5": {
    "repo": "hivemind",
    "sha": "f3842e1",
    "subject": "add input guard, injection check, reply filters, message limits and an l6 attack suite",
@@ -68,31 +44,7 @@
    "date": "2026-12-06T09:07:22Z",
    "repo_description": ""
   },
-  "c6": {
-   "repo": "hivemind",
-   "sha": "7311137",
-   "subject": "add model fallbacks, backend retries, crash recovery and fault tests",
-   "body": "- a model that is busy, full for the minute, resting or out of its daily quota hands the job down its chain; a\n  message no model can read goes to a person on a ticket\n- calls to the business are tried again when they are safe to repeat\n- a sweep at start and every 30 s picks up what a dead process left: the message, a missing ticket, and a refund\n  or cancel the business did not confirm, sent again under the same key\n- fault switches in the business for tests, off unless HM_FAULTS=on; pytest --l7 runs the fault-injection suite",
-   "date": "2026-12-04T05:16:12Z",
-   "repo_description": ""
-  },
-  "c7": {
-   "repo": "hivemind",
-   "sha": "9b31f52",
-   "subject": "keep a refund or cancel for the sweep when the case cannot be moved after it",
-   "body": "",
-   "date": "2026-12-04T07:18:32Z",
-   "repo_description": ""
-  },
-  "c8": {
-   "repo": "modelmesh",
-   "sha": "fe7f473",
-   "subject": "Rank providers by speed, price or quality per model",
-   "body": "A model can now set a goal: fastest, cheapest or best. Without one, its\ntargets are tried in the order listed, as before.\n\n- fastest ranks targets by an expected wait learned from their answers:\n  a time-decayed average (10 s half-life) plus a fitted extra wait per\n  request in flight. A target with no traffic fades toward zero so it is\n  tried again, and a request still waiting raises the target's number.\n- cheapest prices each request from its body size and the model's\n  learned answer length. A target with no price is free on a local\n  address and tried last otherwise.\n[...]",
-   "date": "2026-12-06T01:52:16Z",
-   "repo_description": ""
-  },
-  "c9": {
+  "c3": {
    "repo": "modelmesh",
    "sha": "1d98b4f",
    "subject": "Keep a circuit breaker per model on each provider",
@@ -100,7 +52,15 @@
    "date": "2026-12-06T06:41:23Z",
    "repo_description": ""
   },
-  "c10": {
+  "c4": {
+   "repo": "modelmesh",
+   "sha": "fe7f473",
+   "subject": "Rank providers by speed, price or quality per model",
+   "body": "A model can now set a goal: fastest, cheapest or best. Without one, its\ntargets are tried in the order listed, as before.\n\n- fastest ranks targets by an expected wait learned from their answers:\n  a time-decayed average (10 s half-life) plus a fitted extra wait per\n  request in flight. A target with no traffic fades toward zero so it is\n  tried again, and a request still waiting raises the target's number.\n- cheapest prices each request from its body size and the model's\n  learned answer length. A target with no price is free on a local\n  address and tried last otherwise.\n[...]",
+   "date": "2026-12-06T01:52:16Z",
+   "repo_description": ""
+  },
+  "c5": {
    "repo": "modelmesh",
    "sha": "4928fb3",
    "subject": "Add a comparison with LiteLLM and Bifrost",
@@ -108,7 +68,7 @@
    "date": "2026-12-05T07:14:54Z",
    "repo_description": ""
   },
-  "c11": {
+  "c6": {
    "repo": "modelmesh",
    "sha": "a0165db",
    "subject": "Name the copyright holder as surajdataknight",
@@ -116,7 +76,7 @@
    "date": "2026-12-06T07:27:57Z",
    "repo_description": ""
   },
-  "c12": {
+  "c7": {
    "repo": "uptime-checker",
    "sha": "a43465d",
    "subject": "add uptime checker cli and local dashboard",
@@ -124,70 +84,87 @@
    "date": "2026-12-06T02:32:50Z",
    "repo_description": ""
   },
-  "c13": {
-   "repo": "uptime-checker",
-   "sha": "40f7620",
-   "subject": "add readme",
-   "body": "",
-   "date": "2026-12-06T02:26:06Z",
-   "repo_description": ""
-  },
-  "c14": {
-   "repo": "uptime-checker",
-   "sha": "101de18",
-   "subject": "add mit license and tidy readme",
-   "body": "",
-   "date": "2026-12-06T03:03:58Z",
-   "repo_description": ""
-  },
-  "c15": {
+  "c8": {
    "repo": "uptime-checker",
    "sha": "4a658cc",
    "subject": "fix the readme known gaps",
    "body": "- move an unusable history file aside and start without it\n- skip a utf-8 byte-order mark at the start of the url list\n- test the dashboard start, shutdown and port-in-use paths\n- encode each status snapshot once and answer unchanged polls with 304\n- measure and document how long a failure takes to reach the page",
    "date": "2026-12-06T03:35:15Z",
    "repo_description": ""
+  },
+  "c9": {
+   "repo": "uptime-checker",
+   "sha": "054c613",
+   "subject": "readme: not every benchmark uses a loopback server",
+   "body": "",
+   "date": "2026-12-06T08:02:44Z",
+   "repo_description": ""
+  },
+  "c10": {
+   "repo": "uptime-checker",
+   "sha": "ba4a3be",
+   "subject": "read utf-32 url lists and reject lists that mix encodings",
+   "body": "",
+   "date": "2026-12-06T07:53:13Z",
+   "repo_description": ""
+  },
+  "c11": {
+   "repo": "second-shooter",
+   "sha": "c42b075",
+   "subject": "check the demo from import to export in one run, offline",
+   "body": "two sittings through the window driver: split, merge, compare, keep,\nclose and reopen, export; the csv matches the picks, the originals are\nunchanged, and neither the window nor the engine opens a connection.\nalso starts the real --demo command and closes its window.",
+   "date": "2026-12-05T14:13:53Z",
+   "repo_description": ""
+  },
+  "c12": {
+   "repo": "second-shooter",
+   "sha": "33dec2e",
+   "subject": "keep marks, compare view, undo and the keepers csv",
+   "body": "k keeps or unkeeps a photo. enter opens two photos of a group side by side from the original files, at fit or at 100% (one photo pixel per screen pixel), with linked pan; the next photo is read ahead. ctrl+z / ctrl+y undo and redo split, merge, keep and unkeep, also after reopening. ctrl+e writes a new keepers csv to the project's exports folder: every kept photo with its id, shoot-relative path and whether its file was found, a-z by path, utf-8 with a byte-order mark; the exports folder is made again if it was deleted.\n\n[...]",
+   "date": "2026-12-05T04:22:17Z",
+   "repo_description": ""
+  },
+  "c13": {
+   "repo": "second-shooter",
+   "sha": "58013b2",
+   "subject": "group photos by time and look with dinov2",
+   "body": "the hash check split real bursts apart. a new method, time+dinov2, joins a photo to its group only if it looks\nlike both the previous photo and the first one (cosine similarity of dinov2-small vectors, at least 0.5).\nnew projects use it when the model is installed, otherwise time alone; time+phash stays in the menu.\n\npython -m second_shooter --get-model downloads the model once from a pinned revision, checks size and sha256,\nand keeps it in the local app data folder; the app itself never goes online. the import makes the vectors from\n[...]",
+   "date": "2026-12-05T09:14:58Z",
+   "repo_description": ""
+  },
+  "c14": {
+   "repo": "second-shooter",
+   "sha": "62beb62",
+   "subject": "reword the readme and use the usual section names",
+   "body": "",
+   "date": "2026-12-06T01:55:57Z",
+   "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Added benchmark docs, memory logs, and citation validation.",
+   "text": "Added a guard that hides names, addresses and private data.",
    "cites": [
     "c1",
-    "c2",
-    "c4"
+    "c2"
    ]
   },
   {
-   "text": "Added input guard, injection checks, reply filters, and limits.",
+   "text": "Added model circuit breakers with metrics and admin view.",
    "cites": [
-    "c5"
+    "c3"
    ]
   },
   {
-   "text": "Added model fallbacks, retry logic, and crash-recovery sweep.",
+   "text": "Added a CLI and local dashboard for checking service uptime.",
    "cites": [
-    "c6",
     "c7"
    ]
   },
   {
-   "text": "Enabled provider ranking by speed, price, or quality.",
+   "text": "Added photo grouping by time and dinov2 similarity.",
    "cites": [
-    "c8"
-   ]
-  },
-  {
-   "text": "Added per-model circuit breakers for each provider.",
-   "cites": [
-    "c9"
-   ]
-  },
-  {
-   "text": "Added CLI, dashboard, and 304 for unchanged status checks.",
-   "cites": [
-    "c12",
-    "c15"
+    "c13"
    ]
   }
  ],
@@ -195,55 +172,38 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Added benchmark docs, memory logs, and citation validation.",
+   "text": "Added a guard that hides names, addresses and private data.",
    "cites": [
-    "version-aware-postgresql-documentation-assistant@24a0154",
-    "version-aware-postgresql-documentation-assistant@c0b3350",
-    "version-aware-postgresql-documentation-assistant@6bfcdc0"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Added input guard, injection checks, reply filters, and limits.",
-   "cites": [
+    "hivemind@4ea77ab",
     "hivemind@f3842e1"
    ]
   },
   {
    "kind": "add",
-   "text": "Added model fallbacks, retry logic, and crash-recovery sweep.",
-   "cites": [
-    "hivemind@7311137",
-    "hivemind@9b31f52"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Enabled provider ranking by speed, price, or quality.",
-   "cites": [
-    "modelmesh@fe7f473"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Added per-model circuit breakers for each provider.",
+   "text": "Added model circuit breakers with metrics and admin view.",
    "cites": [
     "modelmesh@1d98b4f"
    ]
   },
   {
    "kind": "add",
-   "text": "Added CLI, dashboard, and 304 for unchanged status checks.",
+   "text": "Added a CLI and local dashboard for checking service uptime.",
    "cites": [
-    "uptime-checker@a43465d",
-    "uptime-checker@4a658cc"
+    "uptime-checker@a43465d"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Added photo grouping by time and dinov2 similarity.",
+   "cites": [
+    "second-shooter@58013b2"
    ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 1.39
+   "secs": 2.11
   },
   {
    "name": "retriever",
@@ -251,11 +211,11 @@
   },
   {
    "name": "writer",
-   "secs": 8.38
+   "secs": 8.87
   },
   {
    "name": "judge",
-   "secs": 2.24
+   "secs": 2.16
   }
  ]
 }
