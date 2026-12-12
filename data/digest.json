@@ -1,28 +1,28 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-04",
-  "until": "2026-12-11",
-  "commits": 33
+  "since": "2026-12-05",
+  "until": "2026-12-12",
+  "commits": 26
  },
- "ran_at": "2026-12-11 17:52 UTC",
+ "ran_at": "2026-12-12 16:42 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "hivemind",
-    "query": "local name address finders retention erasure"
+    "query": "local name address finders"
    },
    {
     "repo": "modelmesh",
-    "query": "circuit breaker per model provider"
+    "query": "circuit breaker per model"
    },
    {
     "repo": "uptime-checker",
     "query": "uptime checker cli local dashboard"
    },
    {
-    "repo": "second-shooter",
-    "query": "demo import export offline"
+    "repo": "version-aware-postgresql-documentation-assistant",
+    "query": "version scoped PostgreSQL manual retrieval"
    }
   ],
   "fallback": false
@@ -62,18 +62,18 @@
   },
   "c5": {
    "repo": "modelmesh",
-   "sha": "4928fb3",
-   "subject": "Add a comparison with LiteLLM and Bifrost",
-   "body": "docs/comparison.md reports ModelMesh, LiteLLM and Bifrost measured on one\nmachine, against the same mock providers and load, each gateway on one CPU.\nThe raw results and their summary are in\ndocs/benchmark-results/2026-12-05-compare/, the gateway configs in\nconfigs/compare/, and scripts/compare.sh reruns the comparison.\ncmd/benchrig measures the gateway container's CPU and memory for the script.\n\nThe README gets a short summary and benchmarks.md links to the page. The\nbuild target's help now lists benchrig too.",
-   "date": "2026-12-05T07:14:54Z",
-   "repo_description": ""
-  },
-  "c6": {
-   "repo": "modelmesh",
    "sha": "a0165db",
    "subject": "Name the copyright holder as surajdataknight",
    "body": "",
    "date": "2026-12-06T07:27:57Z",
+   "repo_description": ""
+  },
+  "c6": {
+   "repo": "modelmesh",
+   "sha": "6ac4437",
+   "subject": "List the newer tests in failure-semantics and fix the 503 wording",
+   "body": "The 503 at max_concurrent_requests waits up to admission_wait first, so\nit is immediate only at the default of 0s. Name the 408, 503 and slow\nplain answer tests added since the doc was written, add a row for slow\nplain answers and errors, and mark the rows that have no test yet.",
+   "date": "2026-12-06T03:04:52Z",
    "repo_description": ""
   },
   "c7": {
@@ -109,62 +109,75 @@
    "repo_description": ""
   },
   "c11": {
-   "repo": "second-shooter",
-   "sha": "c42b075",
-   "subject": "check the demo from import to export in one run, offline",
-   "body": "two sittings through the window driver: split, merge, compare, keep,\nclose and reopen, export; the csv matches the picks, the originals are\nunchanged, and neither the window nor the engine opens a connection.\nalso starts the real --demo command and closes its window.",
-   "date": "2026-12-05T14:13:53Z",
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "2e97ef9",
+   "subject": "Add version-scoped PostgreSQL manual retrieval and local citations",
+   "body": "",
+   "date": "2026-12-06T14:37:50Z",
    "repo_description": ""
   },
   "c12": {
-   "repo": "second-shooter",
-   "sha": "33dec2e",
-   "subject": "keep marks, compare view, undo and the keepers csv",
-   "body": "k keeps or unkeeps a photo. enter opens two photos of a group side by side from the original files, at fit or at 100% (one photo pixel per screen pixel), with linked pan; the next photo is read ahead. ctrl+z / ctrl+y undo and redo split, merge, keep and unkeep, also after reopening. ctrl+e writes a new keepers csv to the project's exports folder: every kept photo with its id, shoot-relative path and whether its file was found, a-z by path, utf-8 with a byte-order mark; the exports folder is made again if it was deleted.\n\n[...]",
-   "date": "2026-12-05T04:22:17Z",
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "986145e",
+   "subject": "Evaluate retrieval ranking, evidence coverage, and answer quality",
+   "body": "",
+   "date": "2026-12-07T06:41:59Z",
    "repo_description": ""
   },
   "c13": {
-   "repo": "second-shooter",
-   "sha": "58013b2",
-   "subject": "group photos by time and look with dinov2",
-   "body": "the hash check split real bursts apart. a new method, time+dinov2, joins a photo to its group only if it looks\nlike both the previous photo and the first one (cosine similarity of dinov2-small vectors, at least 0.5).\nnew projects use it when the model is installed, otherwise time alone; time+phash stays in the menu.\n\npython -m second_shooter --get-model downloads the model once from a pinned revision, checks size and sha256,\nand keeps it in the local app data folder; the app itself never goes online. the import makes the vectors from\n[...]",
-   "date": "2026-12-05T09:14:58Z",
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "f1d0a9d",
+   "subject": "Restrict bare flag lookups to matching manual entries and include bzip2 in WSL setup",
+   "body": "",
+   "date": "2026-12-06T15:14:15Z",
    "repo_description": ""
   },
   "c14": {
-   "repo": "second-shooter",
-   "sha": "62beb62",
-   "subject": "reword the readme and use the usual section names",
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "24a0154",
+   "subject": "Document the end-to-end RAG benchmark",
    "body": "",
-   "date": "2026-12-06T01:55:57Z",
+   "date": "2026-12-07T07:35:02Z",
    "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Added a guard that hides names, addresses and private data.",
+   "text": "Added guard that hides names/addresses and caps messages.",
    "cites": [
     "c1",
     "c2"
    ]
   },
   {
-   "text": "Added model circuit breakers with metrics and admin view.",
+   "text": "Added per-model circuit breakers to isolate hung providers.",
    "cites": [
     "c3"
    ]
   },
   {
-   "text": "Added a CLI and local dashboard for checking service uptime.",
+   "text": "Enabled models to rank providers by speed, cost or quality.",
+   "cites": [
+    "c4"
+   ]
+  },
+  {
+   "text": "Added CLI and local dashboard for uptime monitoring.",
    "cites": [
     "c7"
    ]
   },
   {
-   "text": "Added photo grouping by time and dinov2 similarity.",
+   "text": "Improved URL parsing to skip BOMs and read UTF-32 lists.",
    "cites": [
-    "c13"
+    "c8",
+    "c10"
+   ]
+  },
+  {
+   "text": "Added version-scoped PostgreSQL manual retrieval.",
+   "cites": [
+    "c11"
    ]
   }
  ],
@@ -172,7 +185,7 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Added a guard that hides names, addresses and private data.",
+   "text": "Added guard that hides names/addresses and caps messages.",
    "cites": [
     "hivemind@4ea77ab",
     "hivemind@f3842e1"
@@ -180,30 +193,45 @@
   },
   {
    "kind": "add",
-   "text": "Added model circuit breakers with metrics and admin view.",
+   "text": "Added per-model circuit breakers to isolate hung providers.",
    "cites": [
     "modelmesh@1d98b4f"
    ]
   },
   {
    "kind": "add",
-   "text": "Added a CLI and local dashboard for checking service uptime.",
+   "text": "Enabled models to rank providers by speed, cost or quality.",
+   "cites": [
+    "modelmesh@fe7f473"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Added CLI and local dashboard for uptime monitoring.",
    "cites": [
     "uptime-checker@a43465d"
    ]
   },
   {
    "kind": "add",
-   "text": "Added photo grouping by time and dinov2 similarity.",
+   "text": "Improved URL parsing to skip BOMs and read UTF-32 lists.",
    "cites": [
-    "second-shooter@58013b2"
+    "uptime-checker@4a658cc",
+    "uptime-checker@ba4a3be"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Added version-scoped PostgreSQL manual retrieval.",
+   "cites": [
+    "version-aware-postgresql-documentation-assistant@2e97ef9"
    ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 2.11
+   "secs": 1.69
   },
   {
    "name": "retriever",
@@ -211,11 +239,11 @@
   },
   {
    "name": "writer",
-   "secs": 8.87
+   "secs": 7.38
   },
   {
    "name": "judge",
-   "secs": 2.16
+   "secs": 2.87
   }
  ]
 }
