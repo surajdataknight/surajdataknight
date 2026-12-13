@@ -1,34 +1,62 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-05",
-  "until": "2026-12-12",
-  "commits": 26
+  "since": "2026-12-06",
+  "until": "2026-12-13",
+  "commits": 14
  },
- "ran_at": "2026-12-12 16:42 UTC",
+ "ran_at": "2026-12-13 15:44 UTC",
  "plan": {
   "tasks": [
+   {
+    "repo": "modelmesh",
+    "query": "cool down model answered 429"
+   },
    {
     "repo": "hivemind",
     "query": "local name address finders"
    },
    {
-    "repo": "modelmesh",
-    "query": "circuit breaker per model"
-   },
-   {
-    "repo": "uptime-checker",
-    "query": "uptime checker cli local dashboard"
-   },
-   {
     "repo": "version-aware-postgresql-documentation-assistant",
-    "query": "version scoped PostgreSQL manual retrieval"
+    "query": "validate citation support partial answers"
    }
   ],
   "fallback": false
  },
  "pool": {
   "c1": {
+   "repo": "modelmesh",
+   "sha": "04595b3",
+   "subject": "Cool down only the model that answered 429",
+   "body": "A 429 put the whole provider in cooldown, so its other models were\nskipped as well, though rate limits are often per model. The cooldown\nnow sits beside the breaker for each provider and model, so only that\ntarget waits out Retry-After. /admin/providers lists cooldown_seconds\nper model, like breakers.",
+   "date": "2026-12-13T09:00:49Z",
+   "repo_description": ""
+  },
+  "c2": {
+   "repo": "modelmesh",
+   "sha": "c9d32e6",
+   "subject": "Stop retrying a target that answered 401, 403 or 404",
+   "body": "The same provider and model would give the same answer, so these were\nretried with backoff and budget for nothing. They now fail over at once\nand that target is skipped for the rest of the request. A 404 also\ncounts as a breaker failure, so a wrong model name is no longer tried\non every request.",
+   "date": "2026-12-13T04:45:00Z",
+   "repo_description": ""
+  },
+  "c3": {
+   "repo": "modelmesh",
+   "sha": "f897555",
+   "subject": "Count another model on the same provider as a failover",
+   "body": "Moving to a second model on a provider already tried was treated as a\nretry, because the check compared only the provider: it spent a retry\nbudget token, waited a backoff and counted in modelmesh_retries_total.\nIt is a different target, so it now fails over at once like any other\nuntried target. Repeating the same provider and model is still a retry.",
+   "date": "2026-12-13T05:42:02Z",
+   "repo_description": ""
+  },
+  "c4": {
+   "repo": "modelmesh",
+   "sha": "6cde7c2",
+   "subject": "Answer 503 on /readyz for a while before closing the listener",
+   "body": "On SIGTERM the gateway marked itself not ready and closed the listener\nin the same moment, so /readyz never answered 503 and a load balancer\nonly noticed when connections were refused. It now keeps serving for\ntimeouts.shutdown_delay (default 5s) with /readyz at 503, then closes\nthe listener and drains as before. Set it to 0s to stop at once.",
+   "date": "2026-12-13T09:01:29Z",
+   "repo_description": ""
+  },
+  "c5": {
    "repo": "hivemind",
    "sha": "4ea77ab",
    "subject": "add local name and address finders, retention and erasure of chats, and an item check",
@@ -36,87 +64,15 @@
    "date": "2026-12-11T09:38:27Z",
    "repo_description": ""
   },
-  "c2": {
-   "repo": "hivemind",
-   "sha": "f3842e1",
-   "subject": "add input guard, injection check, reply filters, message limits and an l6 attack suite",
-   "body": "the guard hides more private details before any model reads a message. a model\ncheck beside intake flags messages that try to give the system orders, and their\ncases go to a person. the reply check refuses promises, internal ids and private\ndetails, and a flagged message gets a template. messages from the chat screen are\nlimited to 3 at once and 300 model calls a day, answered with a 429. pytest --l6\nruns 50 attacks against fully fooled scripted models.\n\nthe readme is rewritten for the current design, with mermaid diagrams.",
-   "date": "2026-12-06T09:07:22Z",
-   "repo_description": ""
-  },
-  "c3": {
-   "repo": "modelmesh",
-   "sha": "1d98b4f",
-   "subject": "Keep a circuit breaker per model on each provider",
-   "body": "One hung model opened its provider's breaker and shut out the provider's\nother models, while their successes kept resetting its failure count, so\nit was never cut off. Each provider and model pair now has its own\nbreaker. The breaker metrics and log carry a model label, and\n/admin/providers lists the breakers per model.",
-   "date": "2026-12-06T06:41:23Z",
-   "repo_description": ""
-  },
-  "c4": {
-   "repo": "modelmesh",
-   "sha": "fe7f473",
-   "subject": "Rank providers by speed, price or quality per model",
-   "body": "A model can now set a goal: fastest, cheapest or best. Without one, its\ntargets are tried in the order listed, as before.\n\n- fastest ranks targets by an expected wait learned from their answers:\n  a time-decayed average (10 s half-life) plus a fitted extra wait per\n  request in flight. A target with no traffic fades toward zero so it is\n  tried again, and a request still waiting raises the target's number.\n- cheapest prices each request from its body size and the model's\n  learned answer length. A target with no price is free on a local\n  address and tried last otherwise.\n[...]",
-   "date": "2026-12-06T01:52:16Z",
-   "repo_description": ""
-  },
-  "c5": {
-   "repo": "modelmesh",
-   "sha": "a0165db",
-   "subject": "Name the copyright holder as surajdataknight",
-   "body": "",
-   "date": "2026-12-06T07:27:57Z",
-   "repo_description": ""
-  },
   "c6": {
-   "repo": "modelmesh",
-   "sha": "6ac4437",
-   "subject": "List the newer tests in failure-semantics and fix the 503 wording",
-   "body": "The 503 at max_concurrent_requests waits up to admission_wait first, so\nit is immediate only at the default of 0s. Name the 408, 503 and slow\nplain answer tests added since the doc was written, add a row for slow\nplain answers and errors, and mark the rows that have no test yet.",
-   "date": "2026-12-06T03:04:52Z",
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "6bfcdc0",
+   "subject": "Validate citation support and report partial answers",
+   "body": "",
+   "date": "2026-12-07T06:43:02Z",
    "repo_description": ""
   },
   "c7": {
-   "repo": "uptime-checker",
-   "sha": "a43465d",
-   "subject": "add uptime checker cli and local dashboard",
-   "body": "",
-   "date": "2026-12-06T02:32:50Z",
-   "repo_description": ""
-  },
-  "c8": {
-   "repo": "uptime-checker",
-   "sha": "4a658cc",
-   "subject": "fix the readme known gaps",
-   "body": "- move an unusable history file aside and start without it\n- skip a utf-8 byte-order mark at the start of the url list\n- test the dashboard start, shutdown and port-in-use paths\n- encode each status snapshot once and answer unchanged polls with 304\n- measure and document how long a failure takes to reach the page",
-   "date": "2026-12-06T03:35:15Z",
-   "repo_description": ""
-  },
-  "c9": {
-   "repo": "uptime-checker",
-   "sha": "054c613",
-   "subject": "readme: not every benchmark uses a loopback server",
-   "body": "",
-   "date": "2026-12-06T08:02:44Z",
-   "repo_description": ""
-  },
-  "c10": {
-   "repo": "uptime-checker",
-   "sha": "ba4a3be",
-   "subject": "read utf-32 url lists and reject lists that mix encodings",
-   "body": "",
-   "date": "2026-12-06T07:53:13Z",
-   "repo_description": ""
-  },
-  "c11": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "2e97ef9",
-   "subject": "Add version-scoped PostgreSQL manual retrieval and local citations",
-   "body": "",
-   "date": "2026-12-06T14:37:50Z",
-   "repo_description": ""
-  },
-  "c12": {
    "repo": "version-aware-postgresql-documentation-assistant",
    "sha": "986145e",
    "subject": "Evaluate retrieval ranking, evidence coverage, and answer quality",
@@ -124,60 +80,53 @@
    "date": "2026-12-07T06:41:59Z",
    "repo_description": ""
   },
-  "c13": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "f1d0a9d",
-   "subject": "Restrict bare flag lookups to matching manual entries and include bzip2 in WSL setup",
-   "body": "",
-   "date": "2026-12-06T15:14:15Z",
-   "repo_description": ""
-  },
-  "c14": {
+  "c8": {
    "repo": "version-aware-postgresql-documentation-assistant",
    "sha": "24a0154",
    "subject": "Document the end-to-end RAG benchmark",
    "body": "",
    "date": "2026-12-07T07:35:02Z",
    "repo_description": ""
+  },
+  "c9": {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "015c53e",
+   "subject": "Clarify setup and evaluation in the README",
+   "body": "",
+   "date": "2026-12-07T06:54:23Z",
+   "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Added guard that hides names/addresses and caps messages.",
+   "text": "Cooldown now applies per model instead of whole provider.",
    "cites": [
-    "c1",
+    "c1"
+   ]
+  },
+  {
+   "text": "401/403/404 responses cause immediate failover, not retries.",
+   "cites": [
     "c2"
    ]
   },
   {
-   "text": "Added per-model circuit breakers to isolate hung providers.",
+   "text": "Guard now hides names and addresses via local PII models.",
    "cites": [
-    "c3"
+    "c5"
    ]
   },
   {
-   "text": "Enabled models to rank providers by speed, cost or quality.",
-   "cites": [
-    "c4"
-   ]
-  },
-  {
-   "text": "Added CLI and local dashboard for uptime monitoring.",
+   "text": "Added evaluation of retrieval ranking and answer quality.",
    "cites": [
     "c7"
    ]
   },
   {
-   "text": "Improved URL parsing to skip BOMs and read UTF-32 lists.",
+   "text": "Documented RAG benchmark and clarified setup in README.",
    "cites": [
     "c8",
-    "c10"
-   ]
-  },
-  {
-   "text": "Added version-scoped PostgreSQL manual retrieval.",
-   "cites": [
-    "c11"
+    "c9"
    ]
   }
  ],
@@ -185,53 +134,45 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Added guard that hides names/addresses and caps messages.",
+   "text": "Cooldown now applies per model instead of whole provider.",
    "cites": [
-    "hivemind@4ea77ab",
-    "hivemind@f3842e1"
+    "modelmesh@04595b3"
    ]
   },
   {
    "kind": "add",
-   "text": "Added per-model circuit breakers to isolate hung providers.",
+   "text": "401/403/404 responses cause immediate failover, not retries.",
    "cites": [
-    "modelmesh@1d98b4f"
+    "modelmesh@c9d32e6"
    ]
   },
   {
    "kind": "add",
-   "text": "Enabled models to rank providers by speed, cost or quality.",
+   "text": "Guard now hides names and addresses via local PII models.",
    "cites": [
-    "modelmesh@fe7f473"
+    "hivemind@4ea77ab"
    ]
   },
   {
    "kind": "add",
-   "text": "Added CLI and local dashboard for uptime monitoring.",
+   "text": "Added evaluation of retrieval ranking and answer quality.",
    "cites": [
-    "uptime-checker@a43465d"
+    "version-aware-postgresql-documentation-assistant@986145e"
    ]
   },
   {
    "kind": "add",
-   "text": "Improved URL parsing to skip BOMs and read UTF-32 lists.",
+   "text": "Documented RAG benchmark and clarified setup in README.",
    "cites": [
-    "uptime-checker@4a658cc",
-    "uptime-checker@ba4a3be"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Added version-scoped PostgreSQL manual retrieval.",
-   "cites": [
-    "version-aware-postgresql-documentation-assistant@2e97ef9"
+    "version-aware-postgresql-documentation-assistant@24a0154",
+    "version-aware-postgresql-documentation-assistant@015c53e"
    ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 1.69
+   "secs": 1.12
   },
   {
    "name": "retriever",
@@ -239,11 +180,11 @@
   },
   {
    "name": "writer",
-   "secs": 7.38
+   "secs": 4.32
   },
   {
    "name": "judge",
-   "secs": 2.87
+   "secs": 2.28
   }
  ]
 }
