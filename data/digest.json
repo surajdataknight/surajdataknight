@@ -1,24 +1,20 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-06",
-  "until": "2026-12-13",
-  "commits": 14
+  "since": "2026-12-07",
+  "until": "2026-12-14",
+  "commits": 15
  },
- "ran_at": "2026-12-13 15:44 UTC",
+ "ran_at": "2026-12-14 17:02 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "modelmesh",
-    "query": "cool down model answered 429"
+    "query": "simplify chunk inspection stream watchdog"
    },
    {
     "repo": "hivemind",
-    "query": "local name address finders"
-   },
-   {
-    "repo": "version-aware-postgresql-documentation-assistant",
-    "query": "validate citation support partial answers"
+    "query": "add local name address finders"
    }
   ],
   "fallback": false
@@ -26,34 +22,34 @@
  "pool": {
   "c1": {
    "repo": "modelmesh",
-   "sha": "04595b3",
-   "subject": "Cool down only the model that answered 429",
-   "body": "A 429 put the whole provider in cooldown, so its other models were\nskipped as well, though rate limits are often per model. The cooldown\nnow sits beside the breaker for each provider and model, so only that\ntarget waits out Retry-After. /admin/providers lists cooldown_seconds\nper model, like breakers.",
-   "date": "2026-12-13T09:00:49Z",
+   "sha": "227c2d6",
+   "subject": "Simplify chunk inspection and the stream watchdog",
+   "body": "InspectChunk decodes the chunk with encoding/json instead of scanning\nthe bytes by hand. The watchdog resets its timer on each event instead\nof re-arming itself from a recorded time.",
+   "date": "2026-12-14T07:56:25Z",
    "repo_description": ""
   },
   "c2": {
    "repo": "modelmesh",
-   "sha": "c9d32e6",
-   "subject": "Stop retrying a target that answered 401, 403 or 404",
-   "body": "The same provider and model would give the same answer, so these were\nretried with backoff and budget for nothing. They now fail over at once\nand that target is skipped for the rest of the request. A 404 also\ncounts as a breaker failure, so a wrong model name is no longer tried\non every request.",
-   "date": "2026-12-13T04:45:00Z",
+   "sha": "1c37295",
+   "subject": "Estimate tokens from text, add hide_upstream, slim the image",
+   "body": "Token estimate: the fallback counted the raw JSON body and, for\nstreams, each chunk, so escapes, base64 images and the envelope\ninflated it. It now counts the text of each message, its name and tool\ncalls, and the tool definitions, at about 4 bytes per token, plus 3 per\nmessage and 3 for the reply. Images, audio and files are not counted.\n\nFailure handling: each way an attempt can fail is one row in a table\nin failure.go that sets the result label, the next step, the breaker,\nand the client's status and error. An attempt's state is passed as one\n[...]",
+   "date": "2026-12-14T05:42:12Z",
    "repo_description": ""
   },
   "c3": {
    "repo": "modelmesh",
-   "sha": "f897555",
-   "subject": "Count another model on the same provider as a failover",
-   "body": "Moving to a second model on a provider already tried was treated as a\nretry, because the check compared only the provider: it spent a retry\nbudget token, waited a backoff and counted in modelmesh_retries_total.\nIt is a different target, so it now fails over at once like any other\nuntried target. Repeating the same provider and model is still a retry.",
-   "date": "2026-12-13T05:42:02Z",
+   "sha": "f2bae35",
+   "subject": "Let a target set its own first_token, idle and attempt timeouts",
+   "body": "The watchdog and attempt deadline used the global timeouts for every\ntarget, so a slow model such as a reasoning model was cut off unless\nthe limits were raised for all of them. A target can now set\ntimeouts.first_token, timeouts.idle and timeouts.attempt; any it leaves\nout fall back to the global ones. timeouts.request stays global.",
+   "date": "2026-12-13T09:01:35Z",
    "repo_description": ""
   },
   "c4": {
    "repo": "modelmesh",
-   "sha": "6cde7c2",
-   "subject": "Answer 503 on /readyz for a while before closing the listener",
-   "body": "On SIGTERM the gateway marked itself not ready and closed the listener\nin the same moment, so /readyz never answered 503 and a load balancer\nonly noticed when connections were refused. It now keeps serving for\ntimeouts.shutdown_delay (default 5s) with /readyz at 503, then closes\nthe listener and drains as before. Set it to 0s to stop at once.",
-   "date": "2026-12-13T09:01:29Z",
+   "sha": "c9ef18e",
+   "subject": "Make the README and docs match the code",
+   "body": "Fix wrong statements in the README, api.md, benchmarks.md,\nconfiguration.md, failure-semantics.md and operations.md. Keep one set\nof speed numbers in the README, use the realistic-stream capacity run,\nand drop the zero-cost wording. Add tests for a non-stream answer that\nis too large and a stream answered without text/event-stream, and list\nboth in failure-semantics.md.",
+   "date": "2026-12-14T07:04:41Z",
    "repo_description": ""
   },
   "c5": {
@@ -63,70 +59,25 @@
    "body": "the input guard now also hides names and addresses found by two local models\n(nvidia gliner-pii and chitragupta), fetched once with `hm-agents fetch-pii-models`\nand switched off with HM_PII_MODELS=off. chats are deleted 90 days after their\nlast message unless a case is still being worked, and `hm-agents erase-customer`\ndeletes a customer's chats at once. phoenix traces are kept 90 days. the readme\ndescribes both and the new commands, test flag and layout.",
    "date": "2026-12-11T09:38:27Z",
    "repo_description": ""
-  },
-  "c6": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "6bfcdc0",
-   "subject": "Validate citation support and report partial answers",
-   "body": "",
-   "date": "2026-12-07T06:43:02Z",
-   "repo_description": ""
-  },
-  "c7": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "986145e",
-   "subject": "Evaluate retrieval ranking, evidence coverage, and answer quality",
-   "body": "",
-   "date": "2026-12-07T06:41:59Z",
-   "repo_description": ""
-  },
-  "c8": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "24a0154",
-   "subject": "Document the end-to-end RAG benchmark",
-   "body": "",
-   "date": "2026-12-07T07:35:02Z",
-   "repo_description": ""
-  },
-  "c9": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "015c53e",
-   "subject": "Clarify setup and evaluation in the README",
-   "body": "",
-   "date": "2026-12-07T06:54:23Z",
-   "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Cooldown now applies per model instead of whole provider.",
+   "text": "InspectChunk parses JSON; watchdog timer resets each event.",
    "cites": [
     "c1"
    ]
   },
   {
-   "text": "401/403/404 responses cause immediate failover, not retries.",
+   "text": "Token counting excludes images and uses 4 bytes per token.",
    "cites": [
     "c2"
    ]
   },
   {
-   "text": "Guard now hides names and addresses via local PII models.",
+   "text": "Added local PII finders and auto-deletes chats after 90 days.",
    "cites": [
     "c5"
-   ]
-  },
-  {
-   "text": "Added evaluation of retrieval ranking and answer quality.",
-   "cites": [
-    "c7"
-   ]
-  },
-  {
-   "text": "Documented RAG benchmark and clarified setup in README.",
-   "cites": [
-    "c8",
-    "c9"
    ]
   }
  ],
@@ -134,45 +85,30 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Cooldown now applies per model instead of whole provider.",
+   "text": "InspectChunk parses JSON; watchdog timer resets each event.",
    "cites": [
-    "modelmesh@04595b3"
+    "modelmesh@227c2d6"
    ]
   },
   {
    "kind": "add",
-   "text": "401/403/404 responses cause immediate failover, not retries.",
+   "text": "Token counting excludes images and uses 4 bytes per token.",
    "cites": [
-    "modelmesh@c9d32e6"
+    "modelmesh@1c37295"
    ]
   },
   {
    "kind": "add",
-   "text": "Guard now hides names and addresses via local PII models.",
+   "text": "Added local PII finders and auto-deletes chats after 90 days.",
    "cites": [
     "hivemind@4ea77ab"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Added evaluation of retrieval ranking and answer quality.",
-   "cites": [
-    "version-aware-postgresql-documentation-assistant@986145e"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Documented RAG benchmark and clarified setup in README.",
-   "cites": [
-    "version-aware-postgresql-documentation-assistant@24a0154",
-    "version-aware-postgresql-documentation-assistant@015c53e"
    ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 1.12
+   "secs": 1.03
   },
   {
    "name": "retriever",
@@ -180,11 +116,11 @@
   },
   {
    "name": "writer",
-   "secs": 4.32
+   "secs": 5.14
   },
   {
    "name": "judge",
-   "secs": 2.28
+   "secs": 1.11
   }
  ]
 }
