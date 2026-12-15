@@ -1,16 +1,16 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-07",
-  "until": "2026-12-14",
+  "since": "2026-12-08",
+  "until": "2026-12-15",
   "commits": 15
  },
- "ran_at": "2026-12-14 17:02 UTC",
+ "ran_at": "2026-12-15 21:25 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "modelmesh",
-    "query": "simplify chunk inspection stream watchdog"
+    "query": "fail over when plain answer body error"
    },
    {
     "repo": "hivemind",
@@ -22,10 +22,10 @@
  "pool": {
   "c1": {
    "repo": "modelmesh",
-   "sha": "227c2d6",
-   "subject": "Simplify chunk inspection and the stream watchdog",
-   "body": "InspectChunk decodes the chunk with encoding/json instead of scanning\nthe bytes by hand. The watchdog resets its timer on each event instead\nof re-arming itself from a recorded time.",
-   "date": "2026-12-14T07:56:25Z",
+   "sha": "e7fef79",
+   "subject": "Fail over when a plain answer's body is an error",
+   "body": "A non-streaming 2xx was accepted as long as its body was valid JSON, so\na provider that answered 200 with {\"error\":...} had its error sent to\nthe client as a success, with no failover and a success counted on its\nbreaker. The body now gets the same check as a stream's first event: an\nerror, or anything other than a non-empty JSON object, fails over and\ncounts as a breaker failure. Usage is read in the same pass, so\nResponseUsage is gone.",
+   "date": "2026-12-13T04:25:53Z",
    "repo_description": ""
   },
   "c2": {
@@ -38,18 +38,18 @@
   },
   "c3": {
    "repo": "modelmesh",
-   "sha": "f2bae35",
-   "subject": "Let a target set its own first_token, idle and attempt timeouts",
-   "body": "The watchdog and attempt deadline used the global timeouts for every\ntarget, so a slow model such as a reasoning model was cut off unless\nthe limits were raised for all of them. A target can now set\ntimeouts.first_token, timeouts.idle and timeouts.attempt; any it leaves\nout fall back to the global ones. timeouts.request stays global.",
-   "date": "2026-12-13T09:01:35Z",
+   "sha": "c9d32e6",
+   "subject": "Stop retrying a target that answered 401, 403 or 404",
+   "body": "The same provider and model would give the same answer, so these were\nretried with backoff and budget for nothing. They now fail over at once\nand that target is skipped for the rest of the request. A 404 also\ncounts as a breaker failure, so a wrong model name is no longer tried\non every request.",
+   "date": "2026-12-13T04:45:00Z",
    "repo_description": ""
   },
   "c4": {
    "repo": "modelmesh",
-   "sha": "c9ef18e",
-   "subject": "Make the README and docs match the code",
-   "body": "Fix wrong statements in the README, api.md, benchmarks.md,\nconfiguration.md, failure-semantics.md and operations.md. Keep one set\nof speed numbers in the README, use the realistic-stream capacity run,\nand drop the zero-cost wording. Add tests for a non-stream answer that\nis too large and a stream answered without text/event-stream, and list\nboth in failure-semantics.md.",
-   "date": "2026-12-14T07:04:41Z",
+   "sha": "6dc0e76",
+   "subject": "Add a status page to the admin listener",
+   "body": "The admin listener now serves a page at / that refreshes every second:\neach provider's breaker state, request and failover counts per model,\na chart of the last minute (answers per second by provider, failed\nrequests per second) and the last 50 requests. The page reads two\nendpoints: /admin/providers and the new /admin/requests.\n\nThe page is plain HTML and JavaScript embedded in the binary, with no\nbuild step; status.js is type checked through jsconfig.json.",
+   "date": "2026-12-14T13:05:32Z",
    "repo_description": ""
   },
   "c5": {
@@ -63,19 +63,19 @@
  },
  "draft": [
   {
-   "text": "InspectChunk parses JSON; watchdog timer resets each event.",
+   "text": "Error JSON responses now cause failover and breaker failure.",
    "cites": [
     "c1"
    ]
   },
   {
-   "text": "Token counting excludes images and uses 4 bytes per token.",
+   "text": "Added admin page showing breaker states and request counts.",
    "cites": [
-    "c2"
+    "c4"
    ]
   },
   {
-   "text": "Added local PII finders and auto-deletes chats after 90 days.",
+   "text": "Added local PII detection and chat auto-retention/erasure.",
    "cites": [
     "c5"
    ]
@@ -85,21 +85,21 @@
  "rows": [
   {
    "kind": "add",
-   "text": "InspectChunk parses JSON; watchdog timer resets each event.",
+   "text": "Error JSON responses now cause failover and breaker failure.",
    "cites": [
-    "modelmesh@227c2d6"
+    "modelmesh@e7fef79"
    ]
   },
   {
    "kind": "add",
-   "text": "Token counting excludes images and uses 4 bytes per token.",
+   "text": "Added admin page showing breaker states and request counts.",
    "cites": [
-    "modelmesh@1c37295"
+    "modelmesh@6dc0e76"
    ]
   },
   {
    "kind": "add",
-   "text": "Added local PII finders and auto-deletes chats after 90 days.",
+   "text": "Added local PII detection and chat auto-retention/erasure.",
    "cites": [
     "hivemind@4ea77ab"
    ]
@@ -108,7 +108,7 @@
  "spans": [
   {
    "name": "planner",
-   "secs": 1.03
+   "secs": 1.2
   },
   {
    "name": "retriever",
@@ -116,11 +116,11 @@
   },
   {
    "name": "writer",
-   "secs": 5.14
+   "secs": 4.77
   },
   {
    "name": "judge",
-   "secs": 1.11
+   "secs": 1.32
   }
  ]
 }
