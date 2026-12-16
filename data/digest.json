@@ -1,20 +1,20 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-08",
-  "until": "2026-12-15",
+  "since": "2026-12-09",
+  "until": "2026-12-16",
   "commits": 15
  },
- "ran_at": "2026-12-15 21:25 UTC",
+ "ran_at": "2026-12-16 13:18 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "modelmesh",
-    "query": "fail over when plain answer body error"
+    "query": "simplify chunk inspection stream watchdog"
    },
    {
     "repo": "hivemind",
-    "query": "add local name address finders"
+    "query": "local name address finders retention erasure"
    }
   ],
   "fallback": false
@@ -22,10 +22,10 @@
  "pool": {
   "c1": {
    "repo": "modelmesh",
-   "sha": "e7fef79",
-   "subject": "Fail over when a plain answer's body is an error",
-   "body": "A non-streaming 2xx was accepted as long as its body was valid JSON, so\na provider that answered 200 with {\"error\":...} had its error sent to\nthe client as a success, with no failover and a success counted on its\nbreaker. The body now gets the same check as a stream's first event: an\nerror, or anything other than a non-empty JSON object, fails over and\ncounts as a breaker failure. Usage is read in the same pass, so\nResponseUsage is gone.",
-   "date": "2026-12-13T04:25:53Z",
+   "sha": "227c2d6",
+   "subject": "Simplify chunk inspection and the stream watchdog",
+   "body": "InspectChunk decodes the chunk with encoding/json instead of scanning\nthe bytes by hand. The watchdog resets its timer on each event instead\nof re-arming itself from a recorded time.",
+   "date": "2026-12-14T07:56:25Z",
    "repo_description": ""
   },
   "c2": {
@@ -38,18 +38,18 @@
   },
   "c3": {
    "repo": "modelmesh",
-   "sha": "c9d32e6",
-   "subject": "Stop retrying a target that answered 401, 403 or 404",
-   "body": "The same provider and model would give the same answer, so these were\nretried with backoff and budget for nothing. They now fail over at once\nand that target is skipped for the rest of the request. A 404 also\ncounts as a breaker failure, so a wrong model name is no longer tried\non every request.",
-   "date": "2026-12-13T04:45:00Z",
+   "sha": "f2bae35",
+   "subject": "Let a target set its own first_token, idle and attempt timeouts",
+   "body": "The watchdog and attempt deadline used the global timeouts for every\ntarget, so a slow model such as a reasoning model was cut off unless\nthe limits were raised for all of them. A target can now set\ntimeouts.first_token, timeouts.idle and timeouts.attempt; any it leaves\nout fall back to the global ones. timeouts.request stays global.",
+   "date": "2026-12-13T09:01:35Z",
    "repo_description": ""
   },
   "c4": {
    "repo": "modelmesh",
-   "sha": "6dc0e76",
-   "subject": "Add a status page to the admin listener",
-   "body": "The admin listener now serves a page at / that refreshes every second:\neach provider's breaker state, request and failover counts per model,\na chart of the last minute (answers per second by provider, failed\nrequests per second) and the last 50 requests. The page reads two\nendpoints: /admin/providers and the new /admin/requests.\n\nThe page is plain HTML and JavaScript embedded in the binary, with no\nbuild step; status.js is type checked through jsconfig.json.",
-   "date": "2026-12-14T13:05:32Z",
+   "sha": "c9ef18e",
+   "subject": "Make the README and docs match the code",
+   "body": "Fix wrong statements in the README, api.md, benchmarks.md,\nconfiguration.md, failure-semantics.md and operations.md. Keep one set\nof speed numbers in the README, use the realistic-stream capacity run,\nand drop the zero-cost wording. Add tests for a non-stream answer that\nis too large and a stream answered without text/event-stream, and list\nboth in failure-semantics.md.",
+   "date": "2026-12-14T07:04:41Z",
    "repo_description": ""
   },
   "c5": {
@@ -63,19 +63,20 @@
  },
  "draft": [
   {
-   "text": "Error JSON responses now cause failover and breaker failure.",
+   "text": "Improved chunk handling and added per-target timeouts.",
    "cites": [
-    "c1"
+    "c1",
+    "c3"
    ]
   },
   {
-   "text": "Added admin page showing breaker states and request counts.",
+   "text": "Added local models to hide names and addresses in inputs.",
    "cites": [
-    "c4"
+    "c5"
    ]
   },
   {
-   "text": "Added local PII detection and chat auto-retention/erasure.",
+   "text": "Chats auto-delete after 90 days and can be erased.",
    "cites": [
     "c5"
    ]
@@ -85,21 +86,22 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Error JSON responses now cause failover and breaker failure.",
+   "text": "Improved chunk handling and added per-target timeouts.",
    "cites": [
-    "modelmesh@e7fef79"
+    "modelmesh@227c2d6",
+    "modelmesh@f2bae35"
    ]
   },
   {
    "kind": "add",
-   "text": "Added admin page showing breaker states and request counts.",
+   "text": "Added local models to hide names and addresses in inputs.",
    "cites": [
-    "modelmesh@6dc0e76"
+    "hivemind@4ea77ab"
    ]
   },
   {
    "kind": "add",
-   "text": "Added local PII detection and chat auto-retention/erasure.",
+   "text": "Chats auto-delete after 90 days and can be erased.",
    "cites": [
     "hivemind@4ea77ab"
    ]
@@ -108,7 +110,7 @@
  "spans": [
   {
    "name": "planner",
-   "secs": 1.2
+   "secs": 1.13
   },
   {
    "name": "retriever",
@@ -116,11 +118,11 @@
   },
   {
    "name": "writer",
-   "secs": 4.77
+   "secs": 10.28
   },
   {
    "name": "judge",
-   "secs": 1.32
+   "secs": 1.61
   }
  ]
 }
