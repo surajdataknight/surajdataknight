@@ -1,11 +1,11 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-09",
-  "until": "2026-12-16",
+  "since": "2026-12-10",
+  "until": "2026-12-17",
   "commits": 15
  },
- "ran_at": "2026-12-16 13:18 UTC",
+ "ran_at": "2026-12-17 08:13 UTC",
  "plan": {
   "tasks": [
    {
@@ -63,20 +63,19 @@
  },
  "draft": [
   {
-   "text": "Improved chunk handling and added per-target timeouts.",
+   "text": "Added token counting that skips images, uses text length.",
    "cites": [
-    "c1",
+    "c2"
+   ]
+  },
+  {
+   "text": "Targets can set first-token, idle and attempt timeouts.",
+   "cites": [
     "c3"
    ]
   },
   {
-   "text": "Added local models to hide names and addresses in inputs.",
-   "cites": [
-    "c5"
-   ]
-  },
-  {
-   "text": "Chats auto-delete after 90 days and can be erased.",
+   "text": "Added local PII detection and 90-day chat auto-deletion.",
    "cites": [
     "c5"
    ]
@@ -86,22 +85,21 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Improved chunk handling and added per-target timeouts.",
+   "text": "Added token counting that skips images, uses text length.",
    "cites": [
-    "modelmesh@227c2d6",
+    "modelmesh@1c37295"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Targets can set first-token, idle and attempt timeouts.",
+   "cites": [
     "modelmesh@f2bae35"
    ]
   },
   {
    "kind": "add",
-   "text": "Added local models to hide names and addresses in inputs.",
-   "cites": [
-    "hivemind@4ea77ab"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Chats auto-delete after 90 days and can be erased.",
+   "text": "Added local PII detection and 90-day chat auto-deletion.",
    "cites": [
     "hivemind@4ea77ab"
    ]
@@ -110,7 +108,7 @@
  "spans": [
   {
    "name": "planner",
-   "secs": 1.13
+   "secs": 1.59
   },
   {
    "name": "retriever",
@@ -118,11 +116,11 @@
   },
   {
    "name": "writer",
-   "secs": 10.28
+   "secs": 6.56
   },
   {
    "name": "judge",
-   "secs": 1.61
+   "secs": 1.3
   }
  ]
 }
