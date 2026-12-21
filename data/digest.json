@@ -1,20 +1,20 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-13",
-  "until": "2026-12-20",
-  "commits": 12
+  "since": "2026-12-14",
+  "until": "2026-12-21",
+  "commits": 9
  },
- "ran_at": "2026-12-20 07:46 UTC",
+ "ran_at": "2026-12-21 08:37 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "hivemind",
-    "query": "add conversation state evaluation suite"
+    "query": "show chat beside live map"
    },
    {
     "repo": "modelmesh",
-    "query": "simplify chunk inspection stream watchdog"
+    "query": "add status page admin listener"
    }
   ],
   "fallback": false
@@ -22,102 +22,122 @@
  "pool": {
   "c1": {
    "repo": "hivemind",
+   "sha": "8bb8408",
+   "subject": "show the chat beside a live map of how each message is handled",
+   "body": "on a window at least 1000 px wide the chat page draws the parts that ran\nfor a message, step by step, from the service's own traces. the map asks\nfor the panel key, runs are kept in memory only, and three saved example\nruns can be watched without sending anything. narrower windows and\nbrowsers without webgl keep the plain chat.\n\nsigning out as a customer now keeps the panel key until the tab closes.",
+   "date": "2026-12-21T06:34:29Z",
+   "repo_description": ""
+  },
+  "c2": {
+   "repo": "hivemind",
    "sha": "683517f",
    "subject": "add conversation state, the full evaluation suite and an nvidia fallback",
    "body": "hivemind now keeps what each chat is about (conversation.py): its problems, each with its order, items, case and\nopen question, so \"why?\", \"any update?\" or \"leave it\" goes to the right case. an order is cancelled only when the\ncustomer's own words ask for it. a person's question is never lost, comes first and follows the customer to a new\nchat, and what a person decides goes to the chat the case was last raised in. a late delivery is told how late it\nwas and why, when the records show it.\n\n[...]",
    "date": "2026-12-19T18:17:50Z",
    "repo_description": ""
   },
-  "c2": {
-   "repo": "modelmesh",
-   "sha": "227c2d6",
-   "subject": "Simplify chunk inspection and the stream watchdog",
-   "body": "InspectChunk decodes the chunk with encoding/json instead of scanning\nthe bytes by hand. The watchdog resets its timer on each event instead\nof re-arming itself from a recorded time.",
-   "date": "2026-12-14T07:56:25Z",
-   "repo_description": ""
-  },
   "c3": {
-   "repo": "modelmesh",
-   "sha": "1c37295",
-   "subject": "Estimate tokens from text, add hide_upstream, slim the image",
-   "body": "Token estimate: the fallback counted the raw JSON body and, for\nstreams, each chunk, so escapes, base64 images and the envelope\ninflated it. It now counts the text of each message, its name and tool\ncalls, and the tool definitions, at about 4 bytes per token, plus 3 per\nmessage and 3 for the reply. Images, audio and files are not counted.\n\nFailure handling: each way an attempt can fail is one row in a table\nin failure.go that sets the result label, the next step, the breaker,\nand the client's status and error. An attempt's state is passed as one\n[...]",
-   "date": "2026-12-14T05:42:12Z",
+   "repo": "hivemind",
+   "sha": "a381d7d",
+   "subject": "never lose a customer's photo without a word",
+   "body": "an item or quality problem has its photo looked at and is not asked for it again, also when the photo came with the\nanswer to our question or before the customer said what it is about. any other case that goes to a person keeps it,\nand the ticket says so. when hivemind settles the problem itself, the customer is told the photo was not used. a photo\nsent before its problem is clear waits in the chat's state for the next message.",
+   "date": "2026-12-20T10:10:24Z",
    "repo_description": ""
   },
   "c4": {
-   "repo": "modelmesh",
-   "sha": "c9ef18e",
-   "subject": "Make the README and docs match the code",
-   "body": "Fix wrong statements in the README, api.md, benchmarks.md,\nconfiguration.md, failure-semantics.md and operations.md. Keep one set\nof speed numbers in the README, use the realistic-stream capacity run,\nand drop the zero-cost wording. Add tests for a non-stream answer that\nis too large and a stream answered without text/event-stream, and list\nboth in failure-semantics.md.",
-   "date": "2026-12-14T07:04:41Z",
+   "repo": "hivemind",
+   "sha": "54dd269",
+   "subject": "read the words a customer sends with a photo we asked for",
+   "body": "a message that only hands over the photo, or says there is none, is still read by code alone. with anything more in\nit, the model reads the words and the photo still answers our question: its problem goes on first and the rest is\nworked beside it. another order, a wallet refund or a second problem named with the photo is no longer ignored.\n\na threat, a legal notice or a message we could not read goes to a person, and the photo waits with the open question.\nthe customer is told it was kept.",
+   "date": "2026-12-20T12:06:18Z",
    "repo_description": ""
   },
   "c5": {
    "repo": "modelmesh",
-   "sha": "f2bae35",
-   "subject": "Let a target set its own first_token, idle and attempt timeouts",
-   "body": "The watchdog and attempt deadline used the global timeouts for every\ntarget, so a slow model such as a reasoning model was cut off unless\nthe limits were raised for all of them. A target can now set\ntimeouts.first_token, timeouts.idle and timeouts.attempt; any it leaves\nout fall back to the global ones. timeouts.request stays global.",
-   "date": "2026-12-13T09:01:35Z",
+   "sha": "6dc0e76",
+   "subject": "Add a status page to the admin listener",
+   "body": "The admin listener now serves a page at / that refreshes every second:\neach provider's breaker state, request and failover counts per model,\na chart of the last minute (answers per second by provider, failed\nrequests per second) and the last 50 requests. The page reads two\nendpoints: /admin/providers and the new /admin/requests.\n\nThe page is plain HTML and JavaScript embedded in the binary, with no\nbuild step; status.js is type checked through jsconfig.json.",
+   "date": "2026-12-14T13:05:32Z",
+   "repo_description": ""
+  },
+  "c6": {
+   "repo": "modelmesh",
+   "sha": "2a4faf7",
+   "subject": "Add a failover GIF to the README",
+   "body": "The GIF shows mock-a's fault page above the gateway status page while\nthree clients stream requests: Fail moves every answer to mock-b with\nall requests still succeeding, and Healthy brings mock-a back once its\nbreaker lets a probe through.",
+   "date": "2026-12-14T15:41:03Z",
+   "repo_description": ""
+  },
+  "c7": {
+   "repo": "modelmesh",
+   "sha": "85c568c",
+   "subject": "Add a page to the mock with fault buttons",
+   "body": "mockllm now serves a page at / with four buttons: healthy, fail,\nslow (first token after 3 s) and hang. Each applies to the profile\nthe mock started with, so faults never stack and healthy restores\nit. The same presets are available as PUT /_mock/fault, and the page\nshows the /_mock/stats counters.",
+   "date": "2026-12-14T14:54:47Z",
    "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Added conversation state to route questions correctly.",
-   "cites": [
-    "c1"
-   ]
-  },
-  {
-   "text": "Simplified chunk decoding and reset watchdog on each event.",
+   "text": "Implemented persistent conversation state for chats.",
    "cites": [
     "c2"
    ]
   },
   {
-   "text": "Added token estimate that skips data and target timeouts.",
+   "text": "Ensured customer photos are retained and not re-requested.",
    "cites": [
-    "c3",
+    "c3"
+   ]
+  },
+  {
+   "text": "Added a real-time admin status page for provider health.",
+   "cites": [
     "c5"
+   ]
+  },
+  {
+   "text": "Added an interactive mock UI to trigger fault scenarios.",
+   "cites": [
+    "c7"
    ]
   }
  ],
- "struck": {
-  "2": "Claim merges token estimate and target timeout changes; token estimate does not skip timeouts."
- },
+ "struck": {},
  "rows": [
   {
    "kind": "add",
-   "text": "Added conversation state to route questions correctly.",
+   "text": "Implemented persistent conversation state for chats.",
    "cites": [
     "hivemind@683517f"
    ]
   },
   {
    "kind": "add",
-   "text": "Simplified chunk decoding and reset watchdog on each event.",
+   "text": "Ensured customer photos are retained and not re-requested.",
    "cites": [
-    "modelmesh@227c2d6"
+    "hivemind@a381d7d"
    ]
   },
   {
-   "kind": "del",
-   "text": "Added token estimate that skips data and target timeouts.",
-   "reason": "Claim merges token estimate and target timeout changes; token estimate does not skip timeouts."
+   "kind": "add",
+   "text": "Added a real-time admin status page for provider health.",
+   "cites": [
+    "modelmesh@6dc0e76"
+   ]
   },
   {
    "kind": "add",
-   "text": "Added token estimate that counts text and ignores media.",
+   "text": "Added an interactive mock UI to trigger fault scenarios.",
    "cites": [
-    "modelmesh@1c37295"
-   ],
-   "fix": true
+    "modelmesh@85c568c"
+   ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 0.98
+   "secs": 0.66
   },
   {
    "name": "retriever",
@@ -125,23 +145,11 @@
   },
   {
    "name": "writer",
-   "secs": 2.9
+   "secs": 2.46
   },
   {
    "name": "judge",
-   "secs": 1.65
-  },
-  {
-   "name": "writer",
-   "secs": 1.25
-  },
-  {
-   "name": "writer",
-   "secs": 0.0
-  },
-  {
-   "name": "judge",
-   "secs": 3.98
+   "secs": 1.03
   }
  ]
 }
