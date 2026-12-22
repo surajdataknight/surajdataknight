@@ -1,20 +1,16 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-14",
-  "until": "2026-12-21",
-  "commits": 9
+  "since": "2026-12-15",
+  "until": "2026-12-22",
+  "commits": 11
  },
- "ran_at": "2026-12-21 08:37 UTC",
+ "ran_at": "2026-12-22 08:38 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "hivemind",
-    "query": "show chat beside live map"
-   },
-   {
-    "repo": "modelmesh",
-    "query": "add status page admin listener"
+    "query": "evaluation screen openai-style services"
    }
   ],
   "fallback": false
@@ -22,10 +18,10 @@
  "pool": {
   "c1": {
    "repo": "hivemind",
-   "sha": "8bb8408",
-   "subject": "show the chat beside a live map of how each message is handled",
-   "body": "on a window at least 1000 px wide the chat page draws the parts that ran\nfor a message, step by step, from the service's own traces. the map asks\nfor the panel key, runs are kept in memory only, and three saved example\nruns can be watched without sending anything. narrower windows and\nbrowsers without webgl keep the plain chat.\n\nsigning out as a customer now keeps the panel key until the tab closes.",
-   "date": "2026-12-21T06:34:29Z",
+   "sha": "d276367",
+   "subject": "fix the known own faults, add the evaluation screen and openai-style services",
+   "body": "- items: half of an item's words no longer name it; hindi names on the\n  order are found; unknown words get \"which item?\"\n- answers: a name given to \"which item?\" keeps the items already clear;\n  an answer naming the order asked about answers it, never a second problem\n- replies: an item not on the order gets a word; refund status after a\n  refund is answered; a case decided in one chat reads so in another\n- a second check that \"cancel A, and where is B?\" never cancels B\n- the console no longer offers to cancel an order out for delivery\n[...]",
+   "date": "2026-12-22T08:01:02Z",
    "repo_description": ""
   },
   "c2": {
@@ -38,68 +34,32 @@
   },
   "c3": {
    "repo": "hivemind",
-   "sha": "a381d7d",
-   "subject": "never lose a customer's photo without a word",
-   "body": "an item or quality problem has its photo looked at and is not asked for it again, also when the photo came with the\nanswer to our question or before the customer said what it is about. any other case that goes to a person keeps it,\nand the ticket says so. when hivemind settles the problem itself, the customer is told the photo was not used. a photo\nsent before its problem is clear waits in the chat's state for the next message.",
-   "date": "2026-12-20T10:10:24Z",
+   "sha": "8bb8408",
+   "subject": "show the chat beside a live map of how each message is handled",
+   "body": "on a window at least 1000 px wide the chat page draws the parts that ran\nfor a message, step by step, from the service's own traces. the map asks\nfor the panel key, runs are kept in memory only, and three saved example\nruns can be watched without sending anything. narrower windows and\nbrowsers without webgl keep the plain chat.\n\nsigning out as a customer now keeps the panel key until the tab closes.",
+   "date": "2026-12-21T06:34:29Z",
    "repo_description": ""
   },
   "c4": {
    "repo": "hivemind",
-   "sha": "54dd269",
-   "subject": "read the words a customer sends with a photo we asked for",
-   "body": "a message that only hands over the photo, or says there is none, is still read by code alone. with anything more in\nit, the model reads the words and the photo still answers our question: its problem goes on first and the rest is\nworked beside it. another order, a wallet refund or a second problem named with the photo is no longer ignored.\n\na threat, a legal notice or a message we could not read goes to a person, and the photo waits with the open question.\nthe customer is told it was kept.",
-   "date": "2026-12-20T12:06:18Z",
-   "repo_description": ""
-  },
-  "c5": {
-   "repo": "modelmesh",
-   "sha": "6dc0e76",
-   "subject": "Add a status page to the admin listener",
-   "body": "The admin listener now serves a page at / that refreshes every second:\neach provider's breaker state, request and failover counts per model,\na chart of the last minute (answers per second by provider, failed\nrequests per second) and the last 50 requests. The page reads two\nendpoints: /admin/providers and the new /admin/requests.\n\nThe page is plain HTML and JavaScript embedded in the binary, with no\nbuild step; status.js is type checked through jsconfig.json.",
-   "date": "2026-12-14T13:05:32Z",
-   "repo_description": ""
-  },
-  "c6": {
-   "repo": "modelmesh",
-   "sha": "2a4faf7",
-   "subject": "Add a failover GIF to the README",
-   "body": "The GIF shows mock-a's fault page above the gateway status page while\nthree clients stream requests: Fail moves every answer to mock-b with\nall requests still succeeding, and Healthy brings mock-a back once its\nbreaker lets a probe through.",
-   "date": "2026-12-14T15:41:03Z",
-   "repo_description": ""
-  },
-  "c7": {
-   "repo": "modelmesh",
-   "sha": "85c568c",
-   "subject": "Add a page to the mock with fault buttons",
-   "body": "mockllm now serves a page at / with four buttons: healthy, fail,\nslow (first token after 3 s) and hang. Each applies to the profile\nthe mock started with, so faults never stack and healthy restores\nit. The same presets are available as PUT /_mock/fault, and the page\nshows the /_mock/stats counters.",
-   "date": "2026-12-14T14:54:47Z",
+   "sha": "705da73",
+   "subject": "name an item by its product, never by its brand",
+   "body": "\"the green valley bananas never came\" was taken as the green valley coriander on the order, and the coriander was\nrefunded. the brand's words no longer count for the product, so an item that is not on the order goes to a person and\nnothing is paid. the brand still tells two lines apart whose product fits alike, and names the one line of that brand\nwhen it is all the customer says.\n\nhivemind asks \"which item?\" when the brand is right but too few of the product's words are, and when a name fits only\n[...]",
+   "date": "2026-12-20T16:10:13Z",
    "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Implemented persistent conversation state for chats.",
+   "text": "Fixed item naming and added an evaluation screen with AI.",
+   "cites": [
+    "c1"
+   ]
+  },
+  {
+   "text": "Added conversation state so questions persist across chats.",
    "cites": [
     "c2"
-   ]
-  },
-  {
-   "text": "Ensured customer photos are retained and not re-requested.",
-   "cites": [
-    "c3"
-   ]
-  },
-  {
-   "text": "Added a real-time admin status page for provider health.",
-   "cites": [
-    "c5"
-   ]
-  },
-  {
-   "text": "Added an interactive mock UI to trigger fault scenarios.",
-   "cites": [
-    "c7"
    ]
   }
  ],
@@ -107,37 +67,23 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Implemented persistent conversation state for chats.",
+   "text": "Fixed item naming and added an evaluation screen with AI.",
+   "cites": [
+    "hivemind@d276367"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Added conversation state so questions persist across chats.",
    "cites": [
     "hivemind@683517f"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Ensured customer photos are retained and not re-requested.",
-   "cites": [
-    "hivemind@a381d7d"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Added a real-time admin status page for provider health.",
-   "cites": [
-    "modelmesh@6dc0e76"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Added an interactive mock UI to trigger fault scenarios.",
-   "cites": [
-    "modelmesh@85c568c"
    ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 0.66
+   "secs": 0.54
   },
   {
    "name": "retriever",
@@ -145,11 +91,11 @@
   },
   {
    "name": "writer",
-   "secs": 2.46
+   "secs": 2.3
   },
   {
    "name": "judge",
-   "secs": 1.03
+   "secs": 0.71
   }
  ]
 }
