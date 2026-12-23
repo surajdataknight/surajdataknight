@@ -1,16 +1,24 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-15",
-  "until": "2026-12-22",
-  "commits": 11
+  "since": "2026-12-16",
+  "until": "2026-12-23",
+  "commits": 19
  },
- "ran_at": "2026-12-22 08:38 UTC",
+ "ran_at": "2026-12-23 08:32 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "hivemind",
-    "query": "evaluation screen openai-style services"
+    "query": "show the chat beside a live map"
+   },
+   {
+    "repo": "version-aware-postgresql-documentation-assistant",
+    "query": "Extend the benchmark to 21 graded questions"
+   },
+   {
+    "repo": "modelmesh",
+    "query": "Publish the image from a version tag"
    }
   ],
   "fallback": false
@@ -18,10 +26,10 @@
  "pool": {
   "c1": {
    "repo": "hivemind",
-   "sha": "d276367",
-   "subject": "fix the known own faults, add the evaluation screen and openai-style services",
-   "body": "- items: half of an item's words no longer name it; hindi names on the\n  order are found; unknown words get \"which item?\"\n- answers: a name given to \"which item?\" keeps the items already clear;\n  an answer naming the order asked about answers it, never a second problem\n- replies: an item not on the order gets a word; refund status after a\n  refund is answered; a case decided in one chat reads so in another\n- a second check that \"cancel A, and where is B?\" never cancels B\n- the console no longer offers to cancel an order out for delivery\n[...]",
-   "date": "2026-12-22T08:01:02Z",
+   "sha": "8bb8408",
+   "subject": "show the chat beside a live map of how each message is handled",
+   "body": "on a window at least 1000 px wide the chat page draws the parts that ran\nfor a message, step by step, from the service's own traces. the map asks\nfor the panel key, runs are kept in memory only, and three saved example\nruns can be watched without sending anything. narrower windows and\nbrowsers without webgl keep the plain chat.\n\nsigning out as a customer now keeps the panel key until the tab closes.",
+   "date": "2026-12-21T06:34:29Z",
    "repo_description": ""
   },
   "c2": {
@@ -34,32 +42,115 @@
   },
   "c3": {
    "repo": "hivemind",
-   "sha": "8bb8408",
-   "subject": "show the chat beside a live map of how each message is handled",
-   "body": "on a window at least 1000 px wide the chat page draws the parts that ran\nfor a message, step by step, from the service's own traces. the map asks\nfor the panel key, runs are kept in memory only, and three saved example\nruns can be watched without sending anything. narrower windows and\nbrowsers without webgl keep the plain chat.\n\nsigning out as a customer now keeps the panel key until the tab closes.",
-   "date": "2026-12-21T06:34:29Z",
+   "sha": "d26937b",
+   "subject": "fix faults the live run found, play the customer on nemotron 3 ultra",
+   "body": "- a second dispute handed to a person carries what the case found before\n- a dispute looked at again keeps the photos the customer sent\n- a refund and the charge it is for are read as one claim, either way round\n- a model request stops at our own time limit\n- the grader reads a case's answer, not a later reply on how it stands\n- the harness sends a first message even when the customer marks it done\n- the simulated customer runs on nvidia's nemotron 3 ultra, groq gpt-oss-20b behind it",
+   "date": "2026-12-22T11:19:44Z",
    "repo_description": ""
   },
   "c4": {
    "repo": "hivemind",
-   "sha": "705da73",
-   "subject": "name an item by its product, never by its brand",
-   "body": "\"the green valley bananas never came\" was taken as the green valley coriander on the order, and the coriander was\nrefunded. the brand's words no longer count for the product, so an item that is not on the order goes to a person and\nnothing is paid. the brand still tells two lines apart whose product fits alike, and names the one line of that brand\nwhen it is all the customer says.\n\nhivemind asks \"which item?\" when the brand is right but too few of the product's words are, and when a name fits only\n[...]",
-   "date": "2026-12-20T16:10:13Z",
+   "sha": "dfc152a",
+   "subject": "name the bags handed over, settle each claimed item once",
+   "body": "- the proof of delivery names the bags handed over (migration 014), so an item\n  packed into the bag that never reached the door is proven missing, and one in\n  a bag that did arrive is not\n- each claimed item gets exactly one status; entries that disagree leave it\n  unsettled, and the prompt says what the customer says of the items\n- findings reach the reconciler and the reviewer whole, not cut part-way through\n  a long order\n- the order check shows the delivery fee, so the total adds up\n- photos of damaged items are drawn again: food seen through the pack's window,\n[...]",
+   "date": "2026-12-23T06:23:12Z",
+   "repo_description": ""
+  },
+  "c5": {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "9af31a2",
+   "subject": "Extend the benchmark to 21 graded questions",
+   "body": "Cover backup, restore, WAL archiving, recovery and release notes on 16.8, 17.4 and 17.5. Six questions have no answer in the selected manual.",
+   "date": "2026-12-22T09:35:29Z",
+   "repo_description": ""
+  },
+  "c6": {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "235a4b4",
+   "subject": "Review whole quotes twice before citing them",
+   "body": "The old review graded a few extracted words and turned down useful quotes, such as the pg_basebackup tar-to-stdout and reference manifest passages. Two differently worded reviews now grade the whole quote and both must accept it. A passage must also name the command-line option in the question.\n\nHybrid search now gives 12 of 15 complete answers, up from 9. Update the README with scores for all 21 cases.",
+   "date": "2026-12-22T10:44:37Z",
+   "repo_description": ""
+  },
+  "c7": {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "0b062d6",
+   "subject": "Index whole manuals and review quotes with their entry",
+   "body": "Search every page of a manual, not only the backup, WAL and release-note pages. Take the release and role from the passage id, and show the reviewer the entry that a quote belongs to. Add the everyday and administration question sets to the benchmark.",
+   "date": "2026-12-22T21:51:00Z",
+   "repo_description": ""
+  },
+  "c8": {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "ad1c8e6",
+   "subject": "Shorten the README and move the benchmark details to docs",
+   "body": "State which version of the program each result measured.",
+   "date": "2026-12-22T21:51:01Z",
+   "repo_description": ""
+  },
+  "c9": {
+   "repo": "modelmesh",
+   "sha": "32d80a3",
+   "subject": "Publish the image from a version tag, built with Go 1.27",
+   "body": "Go 1.24 no longer gets security fixes. The image is built for Intel/AMD\nand ARM; starting the workflow by hand uploads it as modelmesh-test.",
+   "date": "2026-12-21T22:47:23Z",
+   "repo_description": ""
+  },
+  "c10": {
+   "repo": "modelmesh",
+   "sha": "85c48d9",
+   "subject": "Describe how to run the published image",
+   "body": "",
+   "date": "2026-12-21T22:53:25Z",
+   "repo_description": ""
+  },
+  "c11": {
+   "repo": "modelmesh",
+   "sha": "ab42473",
+   "subject": "Bring the README up to date with v1.0.0",
+   "body": "A request the provider rejects as invalid is not retried, the mock's\nfirst token takes 200 to 300 ms, and OpenAI SDKs work for Chat\nCompletions with a ModelMesh key. Also list hide_upstream, the status\npage and the published image, and drop an unused note from the\nfailure table's intro.",
+   "date": "2026-12-21T23:57:25Z",
+   "repo_description": ""
+  },
+  "c12": {
+   "repo": "modelmesh",
+   "sha": "57856f1",
+   "subject": "Correct the test count in the README",
+   "body": "",
+   "date": "2026-12-21T22:21:22Z",
    "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Fixed item naming and added an evaluation screen with AI.",
+   "text": "Displayed chat alongside a live message handling map.",
    "cites": [
     "c1"
    ]
   },
   {
-   "text": "Added conversation state so questions persist across chats.",
+   "text": "Added bag naming and single status per claimed item.",
    "cites": [
-    "c2"
+    "c4"
+   ]
+  },
+  {
+   "text": "Added 21 graded PostgreSQL documentation benchmark questions.",
+   "cites": [
+    "c5"
+   ]
+  },
+  {
+   "text": "Indexed entire manuals and linked quotes to their entries.",
+   "cites": [
+    "c7"
+   ]
+  },
+  {
+   "text": "Published new modelmesh image and added run instructions.",
+   "cites": [
+    "c9",
+    "c10"
    ]
   }
  ],
@@ -67,23 +158,45 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Fixed item naming and added an evaluation screen with AI.",
+   "text": "Displayed chat alongside a live message handling map.",
    "cites": [
-    "hivemind@d276367"
+    "hivemind@8bb8408"
    ]
   },
   {
    "kind": "add",
-   "text": "Added conversation state so questions persist across chats.",
+   "text": "Added bag naming and single status per claimed item.",
    "cites": [
-    "hivemind@683517f"
+    "hivemind@dfc152a"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Added 21 graded PostgreSQL documentation benchmark questions.",
+   "cites": [
+    "version-aware-postgresql-documentation-assistant@9af31a2"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Indexed entire manuals and linked quotes to their entries.",
+   "cites": [
+    "version-aware-postgresql-documentation-assistant@0b062d6"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Published new modelmesh image and added run instructions.",
+   "cites": [
+    "modelmesh@32d80a3",
+    "modelmesh@85c48d9"
    ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 0.54
+   "secs": 1.03
   },
   {
    "name": "retriever",
@@ -91,11 +204,11 @@
   },
   {
    "name": "writer",
-   "secs": 2.3
+   "secs": 1.8
   },
   {
    "name": "judge",
-   "secs": 0.71
+   "secs": 1.38
   }
  ]
 }

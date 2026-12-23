@@ -4,6 +4,37 @@
  "days": 30,
  "repos": [
   {
+   "repo": "hivemind",
+   "url": "https://github.com/surajdataknight/hivemind",
+   "description": "",
+   "languages": {
+    "Python": 2198860,
+    "TypeScript": 351034,
+    "CSS": 53510,
+    "GLSL": 11479,
+    "PLpgSQL": 923,
+    "HTML": 341
+   },
+   "commits": [
+    "2026-12-02T06:22:34Z",
+    "2026-12-04T05:16:12Z",
+    "2026-12-04T07:18:32Z",
+    "2026-12-06T09:07:22Z",
+    "2026-12-11T09:38:27Z",
+    "2026-12-19T18:17:50Z",
+    "2026-12-20T10:10:24Z",
+    "2026-12-20T12:06:18Z",
+    "2026-12-20T14:38:41Z",
+    "2026-12-20T16:10:13Z",
+    "2026-12-21T06:34:29Z",
+    "2026-12-22T08:01:02Z",
+    "2026-12-22T11:19:44Z",
+    "2026-12-23T06:23:12Z",
+    "2026-12-23T07:39:10Z"
+   ],
+   "last_commit": "2026-12-23T07:39:10Z"
+  },
+  {
    "repo": "version-aware-postgresql-documentation-assistant",
    "url": "https://github.com/surajdataknight/version-aware-postgresql-documentation-assistant",
    "description": "",
@@ -32,34 +63,6 @@
     "2026-12-22T21:51:01Z"
    ],
    "last_commit": "2026-12-22T21:51:01Z"
-  },
-  {
-   "repo": "hivemind",
-   "url": "https://github.com/surajdataknight/hivemind",
-   "description": "",
-   "languages": {
-    "Python": 2171353,
-    "TypeScript": 351034,
-    "CSS": 53510,
-    "GLSL": 11479,
-    "PLpgSQL": 923,
-    "HTML": 341
-   },
-   "commits": [
-    "2026-12-02T06:22:34Z",
-    "2026-12-04T05:16:12Z",
-    "2026-12-04T07:18:32Z",
-    "2026-12-06T09:07:22Z",
-    "2026-12-11T09:38:27Z",
-    "2026-12-19T18:17:50Z",
-    "2026-12-20T10:10:24Z",
-    "2026-12-20T12:06:18Z",
-    "2026-12-20T14:38:41Z",
-    "2026-12-20T16:10:13Z",
-    "2026-12-21T06:34:29Z",
-    "2026-12-22T08:01:02Z"
-   ],
-   "last_commit": "2026-12-22T08:01:02Z"
   },
   {
    "repo": "modelmesh",
@@ -567,7 +570,7 @@
   "2026-12-19": 6,
   "2026-12-20": 4,
   "2026-12-21": 4,
-  "2026-12-22": 13,
-  "2026-12-23": 2
+  "2026-12-22": 14,
+  "2026-12-23": 4
  }
 }
