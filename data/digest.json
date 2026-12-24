@@ -1,38 +1,62 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-16",
-  "until": "2026-12-23",
-  "commits": 19
+  "since": "2026-12-17",
+  "until": "2026-12-24",
+  "commits": 31
  },
- "ran_at": "2026-12-23 08:32 UTC",
+ "ran_at": "2026-12-24 08:31 UTC",
  "plan": {
   "tasks": [
    {
-    "repo": "hivemind",
-    "query": "show the chat beside a live map"
+    "repo": "version-aware-postgresql-documentation-assistant",
+    "query": "add 40 questions benchmark"
    },
    {
-    "repo": "version-aware-postgresql-documentation-assistant",
-    "query": "Extend the benchmark to 21 graded questions"
+    "repo": "hivemind",
+    "query": "add conversation state full evaluation suite"
    },
    {
     "repo": "modelmesh",
-    "query": "Publish the image from a version tag"
+    "query": "publish image version tag go"
    }
   ],
   "fallback": false
  },
  "pool": {
   "c1": {
-   "repo": "hivemind",
-   "sha": "8bb8408",
-   "subject": "show the chat beside a live map of how each message is handled",
-   "body": "on a window at least 1000 px wide the chat page draws the parts that ran\nfor a message, step by step, from the service's own traces. the map asks\nfor the panel key, runs are kept in memory only, and three saved example\nruns can be watched without sending anything. narrower windows and\nbrowsers without webgl keep the plain chat.\n\nsigning out as a customer now keeps the panel key until the tab closes.",
-   "date": "2026-12-21T06:34:29Z",
-   "repo_description": ""
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "ba7d331",
+   "subject": "Add 40 questions and document how Qwen answers them",
+   "body": "",
+   "date": "2026-12-24T05:54:08Z",
+   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
   },
   "c2": {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "0b062d6",
+   "subject": "Index whole manuals and review quotes with their entry",
+   "body": "Search every page of a manual, not only the backup, WAL and release-note pages. Take the release and role from the passage id, and show the reviewer the entry that a quote belongs to. Add the everyday and administration question sets to the benchmark.",
+   "date": "2026-12-22T21:51:00Z",
+   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
+  },
+  "c3": {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "15e5556",
+   "subject": "Search in the manual's words and split long tables",
+   "body": "Before searching, ask and compare let the LLM write up to three search lines with the terms that the manual uses. A long table now has one passage for each function or row, and the options of every program are found by name.\n\nQuestions about upgrading to the selected version are no longer refused, and neither are questions with an unrelated acronym. A long question gets fewer passages or a clear message instead of an error. Add the wording and comparison question sets to the benchmark.\n\nSnapshots need a new import, because the passages changed.",
+   "date": "2026-12-23T15:45:39Z",
+   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
+  },
+  "c4": {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "9af31a2",
+   "subject": "Extend the benchmark to 21 graded questions",
+   "body": "Cover backup, restore, WAL archiving, recovery and release notes on 16.8, 17.4 and 17.5. Six questions have no answer in the selected manual.",
+   "date": "2026-12-22T09:35:29Z",
+   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
+  },
+  "c5": {
    "repo": "hivemind",
    "sha": "683517f",
    "subject": "add conversation state, the full evaluation suite and an nvidia fallback",
@@ -40,52 +64,28 @@
    "date": "2026-12-19T18:17:50Z",
    "repo_description": ""
   },
-  "c3": {
-   "repo": "hivemind",
-   "sha": "d26937b",
-   "subject": "fix faults the live run found, play the customer on nemotron 3 ultra",
-   "body": "- a second dispute handed to a person carries what the case found before\n- a dispute looked at again keeps the photos the customer sent\n- a refund and the charge it is for are read as one claim, either way round\n- a model request stops at our own time limit\n- the grader reads a case's answer, not a later reply on how it stands\n- the harness sends a first message even when the customer marks it done\n- the simulated customer runs on nvidia's nemotron 3 ultra, groq gpt-oss-20b behind it",
-   "date": "2026-12-22T11:19:44Z",
-   "repo_description": ""
-  },
-  "c4": {
-   "repo": "hivemind",
-   "sha": "dfc152a",
-   "subject": "name the bags handed over, settle each claimed item once",
-   "body": "- the proof of delivery names the bags handed over (migration 014), so an item\n  packed into the bag that never reached the door is proven missing, and one in\n  a bag that did arrive is not\n- each claimed item gets exactly one status; entries that disagree leave it\n  unsettled, and the prompt says what the customer says of the items\n- findings reach the reconciler and the reviewer whole, not cut part-way through\n  a long order\n- the order check shows the delivery fee, so the total adds up\n- photos of damaged items are drawn again: food seen through the pack's window,\n[...]",
-   "date": "2026-12-23T06:23:12Z",
-   "repo_description": ""
-  },
-  "c5": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "9af31a2",
-   "subject": "Extend the benchmark to 21 graded questions",
-   "body": "Cover backup, restore, WAL archiving, recovery and release notes on 16.8, 17.4 and 17.5. Six questions have no answer in the selected manual.",
-   "date": "2026-12-22T09:35:29Z",
-   "repo_description": ""
-  },
   "c6": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "235a4b4",
-   "subject": "Review whole quotes twice before citing them",
-   "body": "The old review graded a few extracted words and turned down useful quotes, such as the pg_basebackup tar-to-stdout and reference manifest passages. Two differently worded reviews now grade the whole quote and both must accept it. A passage must also name the command-line option in the question.\n\nHybrid search now gives 12 of 15 complete answers, up from 9. Update the README with scores for all 21 cases.",
-   "date": "2026-12-22T10:44:37Z",
+   "repo": "hivemind",
+   "sha": "d276367",
+   "subject": "fix the known own faults, add the evaluation screen and openai-style services",
+   "body": "- items: half of an item's words no longer name it; hindi names on the\n  order are found; unknown words get \"which item?\"\n- answers: a name given to \"which item?\" keeps the items already clear;\n  an answer naming the order asked about answers it, never a second problem\n- replies: an item not on the order gets a word; refund status after a\n  refund is answered; a case decided in one chat reads so in another\n- a second check that \"cancel A, and where is B?\" never cancels B\n- the console no longer offers to cancel an order out for delivery\n[...]",
+   "date": "2026-12-22T08:01:02Z",
    "repo_description": ""
   },
   "c7": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "0b062d6",
-   "subject": "Index whole manuals and review quotes with their entry",
-   "body": "Search every page of a manual, not only the backup, WAL and release-note pages. Take the release and role from the passage id, and show the reviewer the entry that a quote belongs to. Add the everyday and administration question sets to the benchmark.",
-   "date": "2026-12-22T21:51:00Z",
+   "repo": "hivemind",
+   "sha": "96847bc",
+   "subject": "show the evaluation results and the evaluation screen in the readme",
+   "body": "- a results section lists every metric with its pass mark and result, the\n  misses too: 223 of 231 chats right on a paid model\n- two recordings show the evaluation screen, its tests side and its live side\n- the readme no longer says a false claim is never paid (the benefit of doubt\n  allows it within a cap) or that some red-team tests are expected to fail\n- on the live side, the words at a fall stay clear of the line's last percent",
+   "date": "2026-12-23T15:31:56Z",
    "repo_description": ""
   },
   "c8": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "ad1c8e6",
-   "subject": "Shorten the README and move the benchmark details to docs",
-   "body": "State which version of the program each result measured.",
-   "date": "2026-12-22T21:51:01Z",
+   "repo": "hivemind",
+   "sha": "3f0a8a0",
+   "subject": "remove the tunnel, bring the readme up to date",
+   "body": "- the optional tunnel is gone from docker compose, example.env and the readme:\n  its email sign-in ends seconds after the code is entered, so a visitor cannot\n  use the chat\n- the readme names the evaluation screen's code and two evaluation commands it\n  left out, and the right number of api paths",
+   "date": "2026-12-23T13:35:22Z",
    "repo_description": ""
   },
   "c9": {
@@ -123,80 +123,107 @@
  },
  "draft": [
   {
-   "text": "Displayed chat alongside a live message handling map.",
+   "text": "Indexed every page of the manuals for comprehensive search.",
    "cites": [
-    "c1"
+    "c2"
    ]
   },
   {
-   "text": "Added bag naming and single status per claimed item.",
+   "text": "Split long tables into per-function passages for lookup.",
    "cites": [
-    "c4"
+    "c3"
    ]
   },
   {
-   "text": "Added 21 graded PostgreSQL documentation benchmark questions.",
+   "text": "Added conversation state to retain chat context across cases.",
    "cites": [
     "c5"
    ]
   },
   {
-   "text": "Indexed entire manuals and linked quotes to their entries.",
+   "text": "Added evaluation screen reporting metrics per chat.",
    "cites": [
-    "c7"
+    "c6"
    ]
   },
   {
-   "text": "Published new modelmesh image and added run instructions.",
+   "text": "Released a multi-architecture Docker image built with Go 1.27.",
    "cites": [
-    "c9",
-    "c10"
+    "c9"
+   ]
+  },
+  {
+   "text": "Updated README with run guide and request handling notes.",
+   "cites": [
+    "c11"
    ]
   }
  ],
- "struck": {},
+ "struck": {
+  "3": "Commit adds evaluation screen but does not state reporting metrics per chat.",
+  "5": "Commit updates README but does not mention a run guide."
+ },
  "rows": [
   {
    "kind": "add",
-   "text": "Displayed chat alongside a live message handling map.",
-   "cites": [
-    "hivemind@8bb8408"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Added bag naming and single status per claimed item.",
-   "cites": [
-    "hivemind@dfc152a"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Added 21 graded PostgreSQL documentation benchmark questions.",
-   "cites": [
-    "version-aware-postgresql-documentation-assistant@9af31a2"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Indexed entire manuals and linked quotes to their entries.",
+   "text": "Indexed every page of the manuals for comprehensive search.",
    "cites": [
     "version-aware-postgresql-documentation-assistant@0b062d6"
    ]
   },
   {
    "kind": "add",
-   "text": "Published new modelmesh image and added run instructions.",
+   "text": "Split long tables into per-function passages for lookup.",
    "cites": [
-    "modelmesh@32d80a3",
-    "modelmesh@85c48d9"
+    "version-aware-postgresql-documentation-assistant@15e5556"
    ]
+  },
+  {
+   "kind": "add",
+   "text": "Added conversation state to retain chat context across cases.",
+   "cites": [
+    "hivemind@683517f"
+   ]
+  },
+  {
+   "kind": "del",
+   "text": "Added evaluation screen reporting metrics per chat.",
+   "reason": "Commit adds evaluation screen but does not state reporting metrics per chat."
+  },
+  {
+   "kind": "add",
+   "text": "Added evaluation screen and listed metrics per chat.",
+   "cites": [
+    "hivemind@96847bc"
+   ],
+   "fix": true
+  },
+  {
+   "kind": "add",
+   "text": "Released a multi-architecture Docker image built with Go 1.27.",
+   "cites": [
+    "modelmesh@32d80a3"
+   ]
+  },
+  {
+   "kind": "del",
+   "text": "Updated README with run guide and request handling notes.",
+   "reason": "Commit updates README but does not mention a run guide."
+  },
+  {
+   "kind": "add",
+   "text": "Updated README with run guide and request handling notes.",
+   "cites": [
+    "modelmesh@85c48d9",
+    "modelmesh@ab42473"
+   ],
+   "fix": true
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 1.03
+   "secs": 1.17
   },
   {
    "name": "retriever",
@@ -204,11 +231,23 @@
   },
   {
    "name": "writer",
-   "secs": 1.8
+   "secs": 4.61
   },
   {
    "name": "judge",
-   "secs": 1.38
+   "secs": 1.89
+  },
+  {
+   "name": "writer",
+   "secs": 40.57
+  },
+  {
+   "name": "writer",
+   "secs": 0.0
+  },
+  {
+   "name": "judge",
+   "secs": 13.24
   }
  ]
 }
