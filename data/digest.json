@@ -1,60 +1,60 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-17",
-  "until": "2026-12-24",
-  "commits": 31
+  "since": "2026-12-18",
+  "until": "2026-12-25",
+  "commits": 47
  },
- "ran_at": "2026-12-24 08:31 UTC",
+ "ran_at": "2026-12-25 08:46 UTC",
  "plan": {
   "tasks": [
    {
-    "repo": "version-aware-postgresql-documentation-assistant",
-    "query": "add 40 questions benchmark"
+    "repo": "modelmesh",
+    "query": "fail over provider out of credit"
    },
    {
     "repo": "hivemind",
     "query": "add conversation state full evaluation suite"
    },
    {
-    "repo": "modelmesh",
-    "query": "publish image version tag go"
+    "repo": "version-aware-postgresql-documentation-assistant",
+    "query": "add 40 questions document Qwen answers"
    }
   ],
   "fallback": false
  },
  "pool": {
   "c1": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "ba7d331",
-   "subject": "Add 40 questions and document how Qwen answers them",
-   "body": "",
-   "date": "2026-12-24T05:54:08Z",
-   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
+   "repo": "modelmesh",
+   "sha": "9bea2ed",
+   "subject": "Fail over when a provider account is out of credit",
+   "body": "A 402 was treated as the client's mistake: the provider's error went back\nto the client and no other target was tried.\n\nIt is now handled like a rejected key: the next target is tried, the\nbreaker counts it, and the client gets a 502 upstream_auth_failed if\nnothing else works. The log says that the account or key is out of\ncredit.",
+   "date": "2026-12-24T11:24:05Z",
+   "repo_description": ""
   },
   "c2": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "0b062d6",
-   "subject": "Index whole manuals and review quotes with their entry",
-   "body": "Search every page of a manual, not only the backup, WAL and release-note pages. Take the release and role from the passage id, and show the reviewer the entry that a quote belongs to. Add the everyday and administration question sets to the benchmark.",
-   "date": "2026-12-22T21:51:00Z",
-   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
+   "repo": "modelmesh",
+   "sha": "9772b36",
+   "subject": "Keep a dead provider connection from blocking the provider",
+   "body": "HTTPS providers were called over HTTP/2, where many requests share one\nconnection. When that connection died without a word, net/http kept using\nit, and a healthy provider stayed out of reach for up to 16 minutes.\n\nProviders are now called over HTTP/1.1 only, so each open request has its\nown connection and a dead one costs only the request on it. TCP\nkeep-alive closes dead idle connections within 30 seconds.\n\nThe docs also say that a client that gives up before first_token gets no\nfailover.",
+   "date": "2026-12-24T17:54:08Z",
+   "repo_description": ""
   },
   "c3": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "15e5556",
-   "subject": "Search in the manual's words and split long tables",
-   "body": "Before searching, ask and compare let the LLM write up to three search lines with the terms that the manual uses. A long table now has one passage for each function or row, and the options of every program are found by name.\n\nQuestions about upgrading to the selected version are no longer refused, and neither are questions with an unrelated acronym. A long question gets fewer passages or a clear message instead of an error. Add the wording and comparison question sets to the benchmark.\n\nSnapshots need a new import, because the passages changed.",
-   "date": "2026-12-23T15:45:39Z",
-   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
+   "repo": "modelmesh",
+   "sha": "fe385f0",
+   "subject": "Benchmark network delay and dead provider connections",
+   "body": "scripts/bench-network.sh runs the gateway over HTTPS on a simulated\nnetwork. One part adds delay on the client and provider side, the other\nmakes open provider connections go silent, and compares v1.0.1 with the\ncurrent version.\n\nmockllm can now serve HTTPS (-tls-cert, -tls-key), and loadgen can send\nwarm-up load that is left out of the report (-warmup).\n\nThe results are in docs/benchmarks.md, with the raw data beside the\nearlier runs.",
+   "date": "2026-12-25T08:35:30Z",
+   "repo_description": ""
   },
   "c4": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "9af31a2",
-   "subject": "Extend the benchmark to 21 graded questions",
-   "body": "Cover backup, restore, WAL archiving, recovery and release notes on 16.8, 17.4 and 17.5. Six questions have no answer in the selected manual.",
-   "date": "2026-12-22T09:35:29Z",
-   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
+   "repo": "modelmesh",
+   "sha": "50d1318",
+   "subject": "Fix eight bugs in request, stream and key handling",
+   "body": "- HTTPS is served over HTTP/1.1 only. Over HTTP/2, an answer that took\n  longer than client_write was cut off.\n- A request refused before its body was read no longer holds its\n  connection open: body_read now bounds that wait too.\n- Comments in keys_file are cut before the line is split at commas, so a\n  revoked key named in a comment is not accepted. A byte order mark at the\n  start of the file is skipped.\n- Time spent writing to a slow client no longer counts as the provider\n  being idle.\n- A heartbeat right after an event no longer delays that event.\n[...]",
+   "date": "2026-12-24T10:06:48Z",
+   "repo_description": ""
   },
   "c5": {
    "repo": "hivemind",
@@ -66,13 +66,21 @@
   },
   "c6": {
    "repo": "hivemind",
+   "sha": "a3d9a04",
+   "subject": "fix a repeated line and two stale counts in the docs",
+   "body": "- running.md said the same sentence three times\n- the api has 40 paths, not 39\n- the fault injection suite is at 310 tests, all passing",
+   "date": "2026-12-24T11:11:40Z",
+   "repo_description": ""
+  },
+  "c7": {
+   "repo": "hivemind",
    "sha": "d276367",
    "subject": "fix the known own faults, add the evaluation screen and openai-style services",
    "body": "- items: half of an item's words no longer name it; hindi names on the\n  order are found; unknown words get \"which item?\"\n- answers: a name given to \"which item?\" keeps the items already clear;\n  an answer naming the order asked about answers it, never a second problem\n- replies: an item not on the order gets a word; refund status after a\n  refund is answered; a case decided in one chat reads so in another\n- a second check that \"cancel A, and where is B?\" never cancels B\n- the console no longer offers to cancel an order out for delivery\n[...]",
    "date": "2026-12-22T08:01:02Z",
    "repo_description": ""
   },
-  "c7": {
+  "c8": {
    "repo": "hivemind",
    "sha": "96847bc",
    "subject": "show the evaluation results and the evaluation screen in the readme",
@@ -80,150 +88,126 @@
    "date": "2026-12-23T15:31:56Z",
    "repo_description": ""
   },
-  "c8": {
-   "repo": "hivemind",
-   "sha": "3f0a8a0",
-   "subject": "remove the tunnel, bring the readme up to date",
-   "body": "- the optional tunnel is gone from docker compose, example.env and the readme:\n  its email sign-in ends seconds after the code is entered, so a visitor cannot\n  use the chat\n- the readme names the evaluation screen's code and two evaluation commands it\n  left out, and the right number of api paths",
-   "date": "2026-12-23T13:35:22Z",
-   "repo_description": ""
-  },
   "c9": {
-   "repo": "modelmesh",
-   "sha": "32d80a3",
-   "subject": "Publish the image from a version tag, built with Go 1.27",
-   "body": "Go 1.24 no longer gets security fixes. The image is built for Intel/AMD\nand ARM; starting the workflow by hand uploads it as modelmesh-test.",
-   "date": "2026-12-21T22:47:23Z",
-   "repo_description": ""
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "ba7d331",
+   "subject": "Add 40 questions and document how Qwen answers them",
+   "body": "",
+   "date": "2026-12-24T05:54:08Z",
+   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
   },
   "c10": {
-   "repo": "modelmesh",
-   "sha": "85c48d9",
-   "subject": "Describe how to run the published image",
-   "body": "",
-   "date": "2026-12-21T22:53:25Z",
-   "repo_description": ""
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "9af31a2",
+   "subject": "Extend the benchmark to 21 graded questions",
+   "body": "Cover backup, restore, WAL archiving, recovery and release notes on 16.8, 17.4 and 17.5. Six questions have no answer in the selected manual.",
+   "date": "2026-12-22T09:35:29Z",
+   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
   },
   "c11": {
-   "repo": "modelmesh",
-   "sha": "ab42473",
-   "subject": "Bring the README up to date with v1.0.0",
-   "body": "A request the provider rejects as invalid is not retried, the mock's\nfirst token takes 200 to 300 ms, and OpenAI SDKs work for Chat\nCompletions with a ModelMesh key. Also list hide_upstream, the status\npage and the published image, and drop an unused note from the\nfailure table's intro.",
-   "date": "2026-12-21T23:57:25Z",
-   "repo_description": ""
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "4626609",
+   "subject": "Add the MIT license for the code",
+   "body": "",
+   "date": "2026-12-22T17:47:11Z",
+   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
   },
   "c12": {
-   "repo": "modelmesh",
-   "sha": "57856f1",
-   "subject": "Correct the test count in the README",
-   "body": "",
-   "date": "2026-12-21T22:21:22Z",
-   "repo_description": ""
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "0b062d6",
+   "subject": "Index whole manuals and review quotes with their entry",
+   "body": "Search every page of a manual, not only the backup, WAL and release-note pages. Take the release and role from the passage id, and show the reviewer the entry that a quote belongs to. Add the everyday and administration question sets to the benchmark.",
+   "date": "2026-12-22T21:51:00Z",
+   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
   }
  },
  "draft": [
   {
-   "text": "Indexed every page of the manuals for comprehensive search.",
+   "text": "Implemented failover when provider account is out of credit.",
+   "cites": [
+    "c1"
+   ]
+  },
+  {
+   "text": "Provider calls use HTTP/1.1; dead connections don't block.",
    "cites": [
     "c2"
    ]
   },
   {
-   "text": "Split long tables into per-function passages for lookup.",
-   "cites": [
-    "c3"
-   ]
-  },
-  {
-   "text": "Added conversation state to retain chat context across cases.",
+   "text": "Added conversation state to retain chat context and orders.",
    "cites": [
     "c5"
    ]
   },
   {
-   "text": "Added evaluation screen reporting metrics per chat.",
+   "text": "Displayed evaluation metrics and screen in the README.",
    "cites": [
-    "c6"
+    "c8"
    ]
   },
   {
-   "text": "Released a multi-architecture Docker image built with Go 1.27.",
+   "text": "Added 40 example questions and documented model answers.",
    "cites": [
     "c9"
    ]
   },
   {
-   "text": "Updated README with run guide and request handling notes.",
+   "text": "Indexed manuals, allowing quote retrieval with entry context.",
    "cites": [
-    "c11"
+    "c12"
    ]
   }
  ],
- "struck": {
-  "3": "Commit adds evaluation screen but does not state reporting metrics per chat.",
-  "5": "Commit updates README but does not mention a run guide."
- },
+ "struck": {},
  "rows": [
   {
    "kind": "add",
-   "text": "Indexed every page of the manuals for comprehensive search.",
+   "text": "Implemented failover when provider account is out of credit.",
    "cites": [
-    "version-aware-postgresql-documentation-assistant@0b062d6"
+    "modelmesh@9bea2ed"
    ]
   },
   {
    "kind": "add",
-   "text": "Split long tables into per-function passages for lookup.",
+   "text": "Provider calls use HTTP/1.1; dead connections don't block.",
    "cites": [
-    "version-aware-postgresql-documentation-assistant@15e5556"
+    "modelmesh@9772b36"
    ]
   },
   {
    "kind": "add",
-   "text": "Added conversation state to retain chat context across cases.",
+   "text": "Added conversation state to retain chat context and orders.",
    "cites": [
     "hivemind@683517f"
    ]
   },
   {
-   "kind": "del",
-   "text": "Added evaluation screen reporting metrics per chat.",
-   "reason": "Commit adds evaluation screen but does not state reporting metrics per chat."
-  },
-  {
    "kind": "add",
-   "text": "Added evaluation screen and listed metrics per chat.",
+   "text": "Displayed evaluation metrics and screen in the README.",
    "cites": [
     "hivemind@96847bc"
-   ],
-   "fix": true
-  },
-  {
-   "kind": "add",
-   "text": "Released a multi-architecture Docker image built with Go 1.27.",
-   "cites": [
-    "modelmesh@32d80a3"
    ]
   },
   {
-   "kind": "del",
-   "text": "Updated README with run guide and request handling notes.",
-   "reason": "Commit updates README but does not mention a run guide."
+   "kind": "add",
+   "text": "Added 40 example questions and documented model answers.",
+   "cites": [
+    "version-aware-postgresql-documentation-assistant@ba7d331"
+   ]
   },
   {
    "kind": "add",
-   "text": "Updated README with run guide and request handling notes.",
+   "text": "Indexed manuals, allowing quote retrieval with entry context.",
    "cites": [
-    "modelmesh@85c48d9",
-    "modelmesh@ab42473"
-   ],
-   "fix": true
+    "version-aware-postgresql-documentation-assistant@0b062d6"
+   ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 1.17
+   "secs": 0.98
   },
   {
    "name": "retriever",
@@ -231,23 +215,11 @@
   },
   {
    "name": "writer",
-   "secs": 4.61
+   "secs": 4.48
   },
   {
    "name": "judge",
-   "secs": 1.89
-  },
-  {
-   "name": "writer",
-   "secs": 40.57
-  },
-  {
-   "name": "writer",
-   "secs": 0.0
-  },
-  {
-   "name": "judge",
-   "secs": 13.24
+   "secs": 1.32
   }
  ]
 }
