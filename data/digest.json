@@ -1,16 +1,16 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-18",
-  "until": "2026-12-25",
-  "commits": 47
+  "since": "2026-12-19",
+  "until": "2026-12-26",
+  "commits": 57
  },
- "ran_at": "2026-12-25 08:46 UTC",
+ "ran_at": "2026-12-26 08:24 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "modelmesh",
-    "query": "fail over provider out of credit"
+    "query": "fail over when provider out of credit"
    },
    {
     "repo": "hivemind",
@@ -18,7 +18,7 @@
    },
    {
     "repo": "version-aware-postgresql-documentation-assistant",
-    "query": "add 40 questions document Qwen answers"
+    "query": "extend benchmark to 21 graded questions"
    }
   ],
   "fallback": false
@@ -34,26 +34,26 @@
   },
   "c2": {
    "repo": "modelmesh",
+   "sha": "7969708",
+   "subject": "Say why other models were passed over",
+   "body": "The client could see which model answered, but not why it was not the\nfirst one of the list. A successful answer now carries\n\n  X-ModelMesh-Moves: <model>|<reason>, ...\n\nwith each model that was passed over and one of six reasons: busy, slow,\nfull, used up, resting or failed. Models that were skipped without being\nasked are listed too. The header is left out with hide_upstream.",
+   "date": "2026-12-25T14:12:11Z",
+   "repo_description": ""
+  },
+  "c3": {
+   "repo": "modelmesh",
    "sha": "9772b36",
    "subject": "Keep a dead provider connection from blocking the provider",
    "body": "HTTPS providers were called over HTTP/2, where many requests share one\nconnection. When that connection died without a word, net/http kept using\nit, and a healthy provider stayed out of reach for up to 16 minutes.\n\nProviders are now called over HTTP/1.1 only, so each open request has its\nown connection and a dead one costs only the request on it. TCP\nkeep-alive closes dead idle connections within 30 seconds.\n\nThe docs also say that a client that gives up before first_token gets no\nfailover.",
    "date": "2026-12-24T17:54:08Z",
    "repo_description": ""
   },
-  "c3": {
+  "c4": {
    "repo": "modelmesh",
    "sha": "fe385f0",
    "subject": "Benchmark network delay and dead provider connections",
    "body": "scripts/bench-network.sh runs the gateway over HTTPS on a simulated\nnetwork. One part adds delay on the client and provider side, the other\nmakes open provider connections go silent, and compares v1.0.1 with the\ncurrent version.\n\nmockllm can now serve HTTPS (-tls-cert, -tls-key), and loadgen can send\nwarm-up load that is left out of the report (-warmup).\n\nThe results are in docs/benchmarks.md, with the raw data beside the\nearlier runs.",
    "date": "2026-12-25T08:35:30Z",
-   "repo_description": ""
-  },
-  "c4": {
-   "repo": "modelmesh",
-   "sha": "50d1318",
-   "subject": "Fix eight bugs in request, stream and key handling",
-   "body": "- HTTPS is served over HTTP/1.1 only. Over HTTP/2, an answer that took\n  longer than client_write was cut off.\n- A request refused before its body was read no longer holds its\n  connection open: body_read now bounds that wait too.\n- Comments in keys_file are cut before the line is split at commas, so a\n  revoked key named in a comment is not accepted. A byte order mark at the\n  start of the file is skipped.\n- Time spent writing to a slow client no longer counts as the provider\n  being idle.\n- A heartbeat right after an event no longer delays that event.\n[...]",
-   "date": "2026-12-24T10:06:48Z",
    "repo_description": ""
   },
   "c5": {
@@ -82,21 +82,13 @@
   },
   "c8": {
    "repo": "hivemind",
-   "sha": "96847bc",
-   "subject": "show the evaluation results and the evaluation screen in the readme",
-   "body": "- a results section lists every metric with its pass mark and result, the\n  misses too: 223 of 231 chats right on a paid model\n- two recordings show the evaluation screen, its tests side and its live side\n- the readme no longer says a false claim is never paid (the benefit of doubt\n  allows it within a cap) or that some red-team tests are expected to fail\n- on the live side, the words at a fall stay clear of the line's last percent",
-   "date": "2026-12-23T15:31:56Z",
+   "sha": "a381d7d",
+   "subject": "never lose a customer's photo without a word",
+   "body": "an item or quality problem has its photo looked at and is not asked for it again, also when the photo came with the\nanswer to our question or before the customer said what it is about. any other case that goes to a person keeps it,\nand the ticket says so. when hivemind settles the problem itself, the customer is told the photo was not used. a photo\nsent before its problem is clear waits in the chat's state for the next message.",
+   "date": "2026-12-20T10:10:24Z",
    "repo_description": ""
   },
   "c9": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "ba7d331",
-   "subject": "Add 40 questions and document how Qwen answers them",
-   "body": "",
-   "date": "2026-12-24T05:54:08Z",
-   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
-  },
-  "c10": {
    "repo": "version-aware-postgresql-documentation-assistant",
    "sha": "9af31a2",
    "subject": "Extend the benchmark to 21 graded questions",
@@ -104,12 +96,20 @@
    "date": "2026-12-22T09:35:29Z",
    "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
   },
+  "c10": {
+   "repo": "version-aware-postgresql-documentation-assistant",
+   "sha": "235a4b4",
+   "subject": "Review whole quotes twice before citing them",
+   "body": "The old review graded a few extracted words and turned down useful quotes, such as the pg_basebackup tar-to-stdout and reference manifest passages. Two differently worded reviews now grade the whole quote and both must accept it. A passage must also name the command-line option in the question.\n\nHybrid search now gives 12 of 15 complete answers, up from 9. Update the README with scores for all 21 cases.",
+   "date": "2026-12-22T10:44:37Z",
+   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
+  },
   "c11": {
    "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "4626609",
-   "subject": "Add the MIT license for the code",
-   "body": "",
-   "date": "2026-12-22T17:47:11Z",
+   "sha": "ad1c8e6",
+   "subject": "Shorten the README and move the benchmark details to docs",
+   "body": "State which version of the program each result measured.",
+   "date": "2026-12-22T21:51:01Z",
    "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
   },
   "c12": {
@@ -123,37 +123,37 @@
  },
  "draft": [
   {
-   "text": "Implemented failover when provider account is out of credit.",
+   "text": "Added failover for out-of-credit providers, returning 502.",
    "cites": [
     "c1"
    ]
   },
   {
-   "text": "Provider calls use HTTP/1.1; dead connections don't block.",
+   "text": "Sent X-ModelMesh-Moves header listing skipped models and reasons.",
    "cites": [
     "c2"
    ]
   },
   {
-   "text": "Added conversation state to retain chat context and orders.",
+   "text": "Added conversation state to keep chat context across cases.",
    "cites": [
     "c5"
    ]
   },
   {
-   "text": "Displayed evaluation metrics and screen in the README.",
+   "text": "Ensured customer photos are retained and not requested.",
    "cites": [
     "c8"
    ]
   },
   {
-   "text": "Added 40 example questions and documented model answers.",
+   "text": "Added 21 PostgreSQL questions on backup and releases.",
    "cites": [
     "c9"
    ]
   },
   {
-   "text": "Indexed manuals, allowing quote retrieval with entry context.",
+   "text": "Indexed PostgreSQL manuals and show entry for each quote.",
    "cites": [
     "c12"
    ]
@@ -163,42 +163,42 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Implemented failover when provider account is out of credit.",
+   "text": "Added failover for out-of-credit providers, returning 502.",
    "cites": [
     "modelmesh@9bea2ed"
    ]
   },
   {
    "kind": "add",
-   "text": "Provider calls use HTTP/1.1; dead connections don't block.",
+   "text": "Sent X-ModelMesh-Moves header listing skipped models and reasons.",
    "cites": [
-    "modelmesh@9772b36"
+    "modelmesh@7969708"
    ]
   },
   {
    "kind": "add",
-   "text": "Added conversation state to retain chat context and orders.",
+   "text": "Added conversation state to keep chat context across cases.",
    "cites": [
     "hivemind@683517f"
    ]
   },
   {
    "kind": "add",
-   "text": "Displayed evaluation metrics and screen in the README.",
+   "text": "Ensured customer photos are retained and not requested.",
    "cites": [
-    "hivemind@96847bc"
+    "hivemind@a381d7d"
    ]
   },
   {
    "kind": "add",
-   "text": "Added 40 example questions and documented model answers.",
+   "text": "Added 21 PostgreSQL questions on backup and releases.",
    "cites": [
-    "version-aware-postgresql-documentation-assistant@ba7d331"
+    "version-aware-postgresql-documentation-assistant@9af31a2"
    ]
   },
   {
    "kind": "add",
-   "text": "Indexed manuals, allowing quote retrieval with entry context.",
+   "text": "Indexed PostgreSQL manuals and show entry for each quote.",
    "cites": [
     "version-aware-postgresql-documentation-assistant@0b062d6"
    ]
@@ -207,7 +207,7 @@
  "spans": [
   {
    "name": "planner",
-   "secs": 0.98
+   "secs": 0.92
   },
   {
    "name": "retriever",
@@ -215,11 +215,11 @@
   },
   {
    "name": "writer",
-   "secs": 4.48
+   "secs": 4.68
   },
   {
    "name": "judge",
-   "secs": 1.32
+   "secs": 1.4
   }
  ]
 }
