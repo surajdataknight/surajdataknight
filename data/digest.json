@@ -1,24 +1,24 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-20",
-  "until": "2026-12-27",
-  "commits": 56
+  "since": "2026-12-21",
+  "until": "2026-12-28",
+  "commits": 51
  },
- "ran_at": "2026-12-27 08:29 UTC",
+ "ran_at": "2026-12-28 09:32 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "modelmesh",
-    "query": "skip model daily limit"
+    "query": "skip model daily limit used up"
    },
    {
     "repo": "hivemind",
-    "query": "drop two agents answer faster"
+    "query": "run whole stack with one docker compose"
    },
    {
     "repo": "version-aware-postgresql-documentation-assistant",
-    "query": "index whole manuals review quotes"
+    "query": "extend benchmark to 21 graded questions"
    }
   ],
   "fallback": false
@@ -42,58 +42,58 @@
   },
   "c3": {
    "repo": "modelmesh",
-   "sha": "7eddd74",
-   "subject": "Let a target set its own request fields",
-   "body": "Models in one list often need different settings, such as a higher\nmax_tokens for a model that thinks first. Until now every target got the\nsame request, with only the model name changed.\n\nA target can now have \"params\", fields that are sent to that target only.\nThey fill in what the client left out: a field the client sends always\nwins, also when it is null. model, messages, stream and stream_options are\nrefused at startup, because the gateway sets them.",
-   "date": "2026-12-25T14:11:54Z",
+   "sha": "624f2f6",
+   "subject": "Fix edge cases in hedging, params and move reasons",
+   "body": "A slow target that lost the race counted as working as soon as it sent\nits first event. A model that sends an empty event and then hangs was\ntherefore never rested. It now has to send text, a tool call or one more\nevent; a timeout or an error before that counts as a failure.\n\nmax_tokens and max_completion_tokens now count as one field, so a target's\nparams no longer add one name when the client sent the other.\n\nIn X-ModelMesh-Moves, a 402 is now \"used up\" and a 504 is \"slow\".",
+   "date": "2026-12-25T14:12:12Z",
    "repo_description": ""
   },
   "c4": {
    "repo": "modelmesh",
-   "sha": "73dea3c",
-   "subject": "Ask a second target when the first is slow to begin",
-   "body": "A slow model kept the client waiting until first_token ran out, and only\nthen was the next one asked. With \"hedge_after\" on a model, a target that\nhas not begun its answer by then gets a second one beside it, and the\nclient gets the answer of the first to begin. It is off by default.\n\nA stream begins with its first text or tool call, not its first event:\nsome models send an empty event at once and the text much later.\n\nThere is at most one extra target per request. It counts toward\nmax_attempts and spends a token of the retry budget, so hedging cannot\n[...]",
-   "date": "2026-12-25T14:12:10Z",
+   "sha": "ab42473",
+   "subject": "Bring the README up to date with v1.0.0",
+   "body": "A request the provider rejects as invalid is not retried, the mock's\nfirst token takes 200 to 300 ms, and OpenAI SDKs work for Chat\nCompletions with a ModelMesh key. Also list hide_upstream, the status\npage and the published image, and drop an unused note from the\nfailure table's intro.",
+   "date": "2026-12-21T23:57:25Z",
    "repo_description": ""
   },
   "c5": {
    "repo": "hivemind",
-   "sha": "edf0b10",
-   "subject": "drop two agents, answer faster, test on unseen chats, one-page readme",
-   "body": "- the case lead is gone: fixed code plans the checks for each kind of case,\n  once. the reconciler is code alone and puts the answers on one fact sheet\n  (migration 015). 24 parts, 8 of them use a model\n- \"reading your message\" shows at once, and a slow model's next free model is\n  asked beside it; the first good answer counts. on the same 20 chats, 95% of\n  replies came within 10 s instead of 34 s\n- graph.py is split into the nodes package, private codes are out of the\n  comments, and ruff and mypy run with the tests on every push\n[...]",
-   "date": "2026-12-24T05:51:48Z",
+   "sha": "4abffd0",
+   "subject": "run the whole stack with one docker compose up, add the demo",
+   "body": "- docker compose builds and starts the database, traces, setup, the simulated\n  business, hivemind and the screens on one port; the made-up data is loaded\n  only into an empty database (hm-seed --if-empty)\n- an optional tunnel gives the screens a temporary public address; only the\n  email addresses named in .env get in\n- the readme starts with a recorded demo and a quick start\n- a reply about something that went wrong says sorry, once\n- the tone judge runs on nvidia's nemotron 3 ultra with sharper questions; a\n  reason longer than asked is cut instead of asked for again\n[...]",
+   "date": "2026-12-23T12:03:17Z",
    "repo_description": ""
   },
   "c6": {
    "repo": "hivemind",
-   "sha": "ef4605f",
-   "subject": "drop the tests badge from the readme",
-   "body": "the tests section already says what github runs on every push.",
-   "date": "2026-12-23T16:37:18Z",
+   "sha": "3f0a8a0",
+   "subject": "remove the tunnel, bring the readme up to date",
+   "body": "- the optional tunnel is gone from docker compose, example.env and the readme:\n  its email sign-in ends seconds after the code is entered, so a visitor cannot\n  use the chat\n- the readme names the evaluation screen's code and two evaluation commands it\n  left out, and the right number of api paths",
+   "date": "2026-12-23T13:35:22Z",
    "repo_description": ""
   },
   "c7": {
    "repo": "hivemind",
-   "sha": "a9ed942",
-   "subject": "name the result columns by agent count",
-   "body": "",
-   "date": "2026-12-24T13:33:18Z",
+   "sha": "dfc152a",
+   "subject": "name the bags handed over, settle each claimed item once",
+   "body": "- the proof of delivery names the bags handed over (migration 014), so an item\n  packed into the bag that never reached the door is proven missing, and one in\n  a bag that did arrive is not\n- each claimed item gets exactly one status; entries that disagree leave it\n  unsettled, and the prompt says what the customer says of the items\n- findings reach the reconciler and the reviewer whole, not cut part-way through\n  a long order\n- the order check shows the delivery fee, so the total adds up\n- photos of damaged items are drawn again: food seen through the pack's window,\n[...]",
+   "date": "2026-12-23T06:23:12Z",
    "repo_description": ""
   },
   "c8": {
    "repo": "hivemind",
-   "sha": "aed61e0",
-   "subject": "call the model parts llm parts, not separate agents",
-   "body": "hivemind is described as one support agent: a workflow of 24 parts, 8 of which\nuse an llm. readme, docs and screens use those words. trace spans for the parts\nare now chain spans with a hivemind.part attribute, and the evaluation reads\nthat. demo video and gifs recorded again.",
-   "date": "2026-12-25T14:06:59Z",
+   "sha": "d26937b",
+   "subject": "fix faults the live run found, play the customer on nemotron 3 ultra",
+   "body": "- a second dispute handed to a person carries what the case found before\n- a dispute looked at again keeps the photos the customer sent\n- a refund and the charge it is for are read as one claim, either way round\n- a model request stops at our own time limit\n- the grader reads a case's answer, not a later reply on how it stands\n- the harness sends a first message even when the customer marks it done\n- the simulated customer runs on nvidia's nemotron 3 ultra, groq gpt-oss-20b behind it",
+   "date": "2026-12-22T11:19:44Z",
    "repo_description": ""
   },
   "c9": {
    "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "0b062d6",
-   "subject": "Index whole manuals and review quotes with their entry",
-   "body": "Search every page of a manual, not only the backup, WAL and release-note pages. Take the release and role from the passage id, and show the reviewer the entry that a quote belongs to. Add the everyday and administration question sets to the benchmark.",
-   "date": "2026-12-22T21:51:00Z",
+   "sha": "9af31a2",
+   "subject": "Extend the benchmark to 21 graded questions",
+   "body": "Cover backup, restore, WAL archiving, recovery and release notes on 16.8, 17.4 and 17.5. Six questions have no answer in the selected manual.",
+   "date": "2026-12-22T09:35:29Z",
    "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
   },
   "c10": {
@@ -106,49 +106,37 @@
   },
   "c11": {
    "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "40ea788",
-   "subject": "Run the tests and a search of the real manuals on GitHub",
-   "body": "Check the Go code, run the Python tests with PostgreSQL on three Python versions, and import, index and search the three manuals. The search fails below 100 of 143 found questions, or with one result from the wrong version.",
-   "date": "2026-12-23T15:45:40Z",
+   "sha": "ad1c8e6",
+   "subject": "Shorten the README and move the benchmark details to docs",
+   "body": "State which version of the program each result measured.",
+   "date": "2026-12-22T21:51:01Z",
    "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
   },
   "c12": {
    "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "4fdab2c",
-   "subject": "Read plain numbers as numbers and review question parts in context",
-   "body": "",
-   "date": "2026-12-24T05:54:06Z",
+   "sha": "0b062d6",
+   "subject": "Index whole manuals and review quotes with their entry",
+   "body": "Search every page of a manual, not only the backup, WAL and release-note pages. Take the release and role from the passage id, and show the reviewer the entry that a quote belongs to. Add the everyday and administration question sets to the benchmark.",
+   "date": "2026-12-22T21:51:00Z",
    "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
   }
  },
  "draft": [
   {
-   "text": "Skipped models that hit daily limits from 429 responses.",
+   "text": "Client skipped models at daily limit and added move headers.",
    "cites": [
-    "c1"
-   ]
-  },
-  {
-   "text": "Added a header indicating why each model was passed over.",
-   "cites": [
+    "c1",
     "c2"
    ]
   },
   {
-   "text": "Named columns by agent count and model parts as llm parts.",
+   "text": "Docker compose started the entire stack and demo together.",
    "cites": [
-    "c7",
-    "c8"
+    "c5"
    ]
   },
   {
-   "text": "Indexed full manuals and displayed each quote's entry.",
-   "cites": [
-    "c9"
-   ]
-  },
-  {
-   "text": "Implemented double review of whole quotes before citation.",
+   "text": "Quote reviews needed two approvals and showed option name.",
    "cites": [
     "c10"
    ]
@@ -158,36 +146,22 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Skipped models that hit daily limits from 429 responses.",
+   "text": "Client skipped models at daily limit and added move headers.",
    "cites": [
-    "modelmesh@4c5978b"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Added a header indicating why each model was passed over.",
-   "cites": [
+    "modelmesh@4c5978b",
     "modelmesh@7969708"
    ]
   },
   {
    "kind": "add",
-   "text": "Named columns by agent count and model parts as llm parts.",
+   "text": "Docker compose started the entire stack and demo together.",
    "cites": [
-    "hivemind@a9ed942",
-    "hivemind@aed61e0"
+    "hivemind@4abffd0"
    ]
   },
   {
    "kind": "add",
-   "text": "Indexed full manuals and displayed each quote's entry.",
-   "cites": [
-    "version-aware-postgresql-documentation-assistant@0b062d6"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Implemented double review of whole quotes before citation.",
+   "text": "Quote reviews needed two approvals and showed option name.",
    "cites": [
     "version-aware-postgresql-documentation-assistant@235a4b4"
    ]
@@ -196,7 +170,7 @@
  "spans": [
   {
    "name": "planner",
-   "secs": 0.86
+   "secs": 0.96
   },
   {
    "name": "retriever",
@@ -204,11 +178,11 @@
   },
   {
    "name": "writer",
-   "secs": 4.02
+   "secs": 4.3
   },
   {
    "name": "judge",
-   "secs": 1.19
+   "secs": 0.75
   }
  ]
 }
