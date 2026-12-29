@@ -1,20 +1,20 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-21",
-  "until": "2026-12-28",
-  "commits": 51
+  "since": "2026-12-22",
+  "until": "2026-12-29",
+  "commits": 46
  },
- "ran_at": "2026-12-28 09:32 UTC",
+ "ran_at": "2026-12-29 09:17 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "modelmesh",
-    "query": "skip model daily limit used up"
+    "query": "benchmark network delay and dead provider connections"
    },
    {
     "repo": "hivemind",
-    "query": "run whole stack with one docker compose"
+    "query": "drop two agents answer faster"
    },
    {
     "repo": "version-aware-postgresql-documentation-assistant",
@@ -26,66 +26,66 @@
  "pool": {
   "c1": {
    "repo": "modelmesh",
-   "sha": "4c5978b",
-   "subject": "Skip a model whose daily limit is used up",
-   "body": "Free plans often have a limit per day beside the one per minute, and\nanswer 429 for both. The wait was capped at max_cooldown, so a model that\nwas done for the day was asked again every minute, or every second when\nthe wait was only in the error body.\n\nThe body of a 429 is now read. If it names a daily limit, the model is\nskipped for as long as the provider asks, up to 24 hours, or for the new\nretry.daily_cooldown (1 hour) if it gives no time. Google's retryDelay is\nused for short limits too.\n\nWhen every target has used up its daily limit, the client gets a 429\n[...]",
-   "date": "2026-12-25T11:54:36Z",
+   "sha": "fe385f0",
+   "subject": "Benchmark network delay and dead provider connections",
+   "body": "scripts/bench-network.sh runs the gateway over HTTPS on a simulated\nnetwork. One part adds delay on the client and provider side, the other\nmakes open provider connections go silent, and compares v1.0.1 with the\ncurrent version.\n\nmockllm can now serve HTTPS (-tls-cert, -tls-key), and loadgen can send\nwarm-up load that is left out of the report (-warmup).\n\nThe results are in docs/benchmarks.md, with the raw data beside the\nearlier runs.",
+   "date": "2026-12-25T08:35:30Z",
    "repo_description": ""
   },
   "c2": {
    "repo": "modelmesh",
-   "sha": "7969708",
-   "subject": "Say why other models were passed over",
-   "body": "The client could see which model answered, but not why it was not the\nfirst one of the list. A successful answer now carries\n\n  X-ModelMesh-Moves: <model>|<reason>, ...\n\nwith each model that was passed over and one of six reasons: busy, slow,\nfull, used up, resting or failed. Models that were skipped without being\nasked are listed too. The header is left out with hide_upstream.",
-   "date": "2026-12-25T14:12:11Z",
+   "sha": "9772b36",
+   "subject": "Keep a dead provider connection from blocking the provider",
+   "body": "HTTPS providers were called over HTTP/2, where many requests share one\nconnection. When that connection died without a word, net/http kept using\nit, and a healthy provider stayed out of reach for up to 16 minutes.\n\nProviders are now called over HTTP/1.1 only, so each open request has its\nown connection and a dead one costs only the request on it. TCP\nkeep-alive closes dead idle connections within 30 seconds.\n\nThe docs also say that a client that gives up before first_token gets no\nfailover.",
+   "date": "2026-12-24T17:54:08Z",
    "repo_description": ""
   },
   "c3": {
    "repo": "modelmesh",
-   "sha": "624f2f6",
-   "subject": "Fix edge cases in hedging, params and move reasons",
-   "body": "A slow target that lost the race counted as working as soon as it sent\nits first event. A model that sends an empty event and then hangs was\ntherefore never rested. It now has to send text, a tool call or one more\nevent; a timeout or an error before that counts as a failure.\n\nmax_tokens and max_completion_tokens now count as one field, so a target's\nparams no longer add one name when the client sent the other.\n\nIn X-ModelMesh-Moves, a 402 is now \"used up\" and a 504 is \"slow\".",
-   "date": "2026-12-25T14:12:12Z",
+   "sha": "48fdf80",
+   "subject": "Correct the breaker note in the benchmark doc",
+   "body": "The breaker no longer opens in the faults scenario: streams that stall\nafter the load has ended are not taken for a dead provider any more.",
+   "date": "2026-12-24T11:45:15Z",
    "repo_description": ""
   },
   "c4": {
    "repo": "modelmesh",
-   "sha": "ab42473",
-   "subject": "Bring the README up to date with v1.0.0",
-   "body": "A request the provider rejects as invalid is not retried, the mock's\nfirst token takes 200 to 300 ms, and OpenAI SDKs work for Chat\nCompletions with a ModelMesh key. Also list hide_upstream, the status\npage and the published image, and drop an unused note from the\nfailure table's intro.",
-   "date": "2026-12-21T23:57:25Z",
+   "sha": "50d1318",
+   "subject": "Fix eight bugs in request, stream and key handling",
+   "body": "- HTTPS is served over HTTP/1.1 only. Over HTTP/2, an answer that took\n  longer than client_write was cut off.\n- A request refused before its body was read no longer holds its\n  connection open: body_read now bounds that wait too.\n- Comments in keys_file are cut before the line is split at commas, so a\n  revoked key named in a comment is not accepted. A byte order mark at the\n  start of the file is skipped.\n- Time spent writing to a slow client no longer counts as the provider\n  being idle.\n- A heartbeat right after an event no longer delays that event.\n[...]",
+   "date": "2026-12-24T10:06:48Z",
    "repo_description": ""
   },
   "c5": {
    "repo": "hivemind",
-   "sha": "4abffd0",
-   "subject": "run the whole stack with one docker compose up, add the demo",
-   "body": "- docker compose builds and starts the database, traces, setup, the simulated\n  business, hivemind and the screens on one port; the made-up data is loaded\n  only into an empty database (hm-seed --if-empty)\n- an optional tunnel gives the screens a temporary public address; only the\n  email addresses named in .env get in\n- the readme starts with a recorded demo and a quick start\n- a reply about something that went wrong says sorry, once\n- the tone judge runs on nvidia's nemotron 3 ultra with sharper questions; a\n  reason longer than asked is cut instead of asked for again\n[...]",
-   "date": "2026-12-23T12:03:17Z",
+   "sha": "edf0b10",
+   "subject": "drop two agents, answer faster, test on unseen chats, one-page readme",
+   "body": "- the case lead is gone: fixed code plans the checks for each kind of case,\n  once. the reconciler is code alone and puts the answers on one fact sheet\n  (migration 015). 24 parts, 8 of them use a model\n- \"reading your message\" shows at once, and a slow model's next free model is\n  asked beside it; the first good answer counts. on the same 20 chats, 95% of\n  replies came within 10 s instead of 34 s\n- graph.py is split into the nodes package, private codes are out of the\n  comments, and ruff and mypy run with the tests on every push\n[...]",
+   "date": "2026-12-24T05:51:48Z",
    "repo_description": ""
   },
   "c6": {
    "repo": "hivemind",
-   "sha": "3f0a8a0",
-   "subject": "remove the tunnel, bring the readme up to date",
-   "body": "- the optional tunnel is gone from docker compose, example.env and the readme:\n  its email sign-in ends seconds after the code is entered, so a visitor cannot\n  use the chat\n- the readme names the evaluation screen's code and two evaluation commands it\n  left out, and the right number of api paths",
-   "date": "2026-12-23T13:35:22Z",
+   "sha": "ef4605f",
+   "subject": "drop the tests badge from the readme",
+   "body": "the tests section already says what github runs on every push.",
+   "date": "2026-12-23T16:37:18Z",
    "repo_description": ""
   },
   "c7": {
    "repo": "hivemind",
-   "sha": "dfc152a",
-   "subject": "name the bags handed over, settle each claimed item once",
-   "body": "- the proof of delivery names the bags handed over (migration 014), so an item\n  packed into the bag that never reached the door is proven missing, and one in\n  a bag that did arrive is not\n- each claimed item gets exactly one status; entries that disagree leave it\n  unsettled, and the prompt says what the customer says of the items\n- findings reach the reconciler and the reviewer whole, not cut part-way through\n  a long order\n- the order check shows the delivery fee, so the total adds up\n- photos of damaged items are drawn again: food seen through the pack's window,\n[...]",
-   "date": "2026-12-23T06:23:12Z",
+   "sha": "a9ed942",
+   "subject": "name the result columns by agent count",
+   "body": "",
+   "date": "2026-12-24T13:33:18Z",
    "repo_description": ""
   },
   "c8": {
    "repo": "hivemind",
-   "sha": "d26937b",
-   "subject": "fix faults the live run found, play the customer on nemotron 3 ultra",
-   "body": "- a second dispute handed to a person carries what the case found before\n- a dispute looked at again keeps the photos the customer sent\n- a refund and the charge it is for are read as one claim, either way round\n- a model request stops at our own time limit\n- the grader reads a case's answer, not a later reply on how it stands\n- the harness sends a first message even when the customer marks it done\n- the simulated customer runs on nvidia's nemotron 3 ultra, groq gpt-oss-20b behind it",
-   "date": "2026-12-22T11:19:44Z",
+   "sha": "aed61e0",
+   "subject": "call the model parts llm parts, not separate agents",
+   "body": "hivemind is described as one support agent: a workflow of 24 parts, 8 of which\nuse an llm. readme, docs and screens use those words. trace spans for the parts\nare now chain spans with a hivemind.part attribute, and the evaluation reads\nthat. demo video and gifs recorded again.",
+   "date": "2026-12-25T14:06:59Z",
    "repo_description": ""
   },
   "c9": {
@@ -123,54 +123,73 @@
  },
  "draft": [
   {
-   "text": "Client skipped models at daily limit and added move headers.",
+   "text": "Providers now use HTTP/1.1, preventing dead-connection blocks.",
    "cites": [
-    "c1",
     "c2"
    ]
   },
   {
-   "text": "Docker compose started the entire stack and demo together.",
+   "text": "Idle client writes no longer count as provider idle time.",
+   "cites": [
+    "c4"
+   ]
+  },
+  {
+   "text": "Consolidated agents to cut answer latency to under 10 seconds.",
    "cites": [
     "c5"
    ]
   },
   {
-   "text": "Quote reviews needed two approvals and showed option name.",
+   "text": "Indexed full manuals, showing entry context for each quote.",
    "cites": [
-    "c10"
+    "c12"
    ]
   }
  ],
- "struck": {},
+ "struck": {
+  "2": "Commit reports 95% within 10 s, not all under 10 s."
+ },
  "rows": [
   {
    "kind": "add",
-   "text": "Client skipped models at daily limit and added move headers.",
+   "text": "Providers now use HTTP/1.1, preventing dead-connection blocks.",
    "cites": [
-    "modelmesh@4c5978b",
-    "modelmesh@7969708"
+    "modelmesh@9772b36"
    ]
   },
   {
    "kind": "add",
-   "text": "Docker compose started the entire stack and demo together.",
+   "text": "Idle client writes no longer count as provider idle time.",
    "cites": [
-    "hivemind@4abffd0"
+    "modelmesh@50d1318"
    ]
   },
   {
+   "kind": "del",
+   "text": "Consolidated agents to cut answer latency to under 10 seconds.",
+   "reason": "Commit reports 95% within 10 s, not all under 10 s."
+  },
+  {
    "kind": "add",
-   "text": "Quote reviews needed two approvals and showed option name.",
+   "text": "Dropped two agents and achieved 95% replies within 10 s.",
    "cites": [
-    "version-aware-postgresql-documentation-assistant@235a4b4"
+    "hivemind@edf0b10"
+   ],
+   "fix": true
+  },
+  {
+   "kind": "add",
+   "text": "Indexed full manuals, showing entry context for each quote.",
+   "cites": [
+    "version-aware-postgresql-documentation-assistant@0b062d6"
    ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 0.96
+   "secs": 1.27
   },
   {
    "name": "retriever",
@@ -178,11 +197,23 @@
   },
   {
    "name": "writer",
-   "secs": 4.3
+   "secs": 3.81
   },
   {
    "name": "judge",
-   "secs": 0.75
+   "secs": 1.4
+  },
+  {
+   "name": "writer",
+   "secs": 13.95
+  },
+  {
+   "name": "writer",
+   "secs": 0.0
+  },
+  {
+   "name": "judge",
+   "secs": 9.72
   }
  ]
 }
