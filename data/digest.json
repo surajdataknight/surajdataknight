@@ -1,24 +1,20 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-23",
-  "until": "2026-12-30",
-  "commits": 38
+  "since": "2026-12-24",
+  "until": "2026-12-31",
+  "commits": 26
  },
- "ran_at": "2026-12-30 09:07 UTC",
+ "ran_at": "2026-12-31 09:06 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "modelmesh",
-    "query": "skip model daily limit"
+    "query": "benchmark network delay dead provider"
    },
    {
     "repo": "hivemind",
-    "query": "drop two agents answer faster"
-   },
-   {
-    "repo": "version-aware-postgresql-documentation-assistant",
-    "query": "add 40 questions document qwen answers"
+    "query": "keep executive decision through outage"
    }
   ],
   "fallback": false
@@ -26,61 +22,53 @@
  "pool": {
   "c1": {
    "repo": "modelmesh",
-   "sha": "4c5978b",
-   "subject": "Skip a model whose daily limit is used up",
-   "body": "Free plans often have a limit per day beside the one per minute, and\nanswer 429 for both. The wait was capped at max_cooldown, so a model that\nwas done for the day was asked again every minute, or every second when\nthe wait was only in the error body.\n\nThe body of a 429 is now read. If it names a daily limit, the model is\nskipped for as long as the provider asks, up to 24 hours, or for the new\nretry.daily_cooldown (1 hour) if it gives no time. Google's retryDelay is\nused for short limits too.\n\nWhen every target has used up its daily limit, the client gets a 429\n[...]",
-   "date": "2026-12-25T11:54:36Z",
+   "sha": "fe385f0",
+   "subject": "Benchmark network delay and dead provider connections",
+   "body": "scripts/bench-network.sh runs the gateway over HTTPS on a simulated\nnetwork. One part adds delay on the client and provider side, the other\nmakes open provider connections go silent, and compares v1.0.1 with the\ncurrent version.\n\nmockllm can now serve HTTPS (-tls-cert, -tls-key), and loadgen can send\nwarm-up load that is left out of the report (-warmup).\n\nThe results are in docs/benchmarks.md, with the raw data beside the\nearlier runs.",
+   "date": "2026-12-25T08:35:30Z",
    "repo_description": ""
   },
   "c2": {
    "repo": "modelmesh",
-   "sha": "7969708",
-   "subject": "Say why other models were passed over",
-   "body": "The client could see which model answered, but not why it was not the\nfirst one of the list. A successful answer now carries\n\n  X-ModelMesh-Moves: <model>|<reason>, ...\n\nwith each model that was passed over and one of six reasons: busy, slow,\nfull, used up, resting or failed. Models that were skipped without being\nasked are listed too. The header is left out with hide_upstream.",
-   "date": "2026-12-25T14:12:11Z",
+   "sha": "48fdf80",
+   "subject": "Correct the breaker note in the benchmark doc",
+   "body": "The breaker no longer opens in the faults scenario: streams that stall\nafter the load has ended are not taken for a dead provider any more.",
+   "date": "2026-12-24T11:45:15Z",
    "repo_description": ""
   },
   "c3": {
    "repo": "modelmesh",
-   "sha": "7eddd74",
-   "subject": "Let a target set its own request fields",
-   "body": "Models in one list often need different settings, such as a higher\nmax_tokens for a model that thinks first. Until now every target got the\nsame request, with only the model name changed.\n\nA target can now have \"params\", fields that are sent to that target only.\nThey fill in what the client left out: a field the client sends always\nwins, also when it is null. model, messages, stream and stream_options are\nrefused at startup, because the gateway sets them.",
-   "date": "2026-12-25T14:11:54Z",
+   "sha": "9772b36",
+   "subject": "Keep a dead provider connection from blocking the provider",
+   "body": "HTTPS providers were called over HTTP/2, where many requests share one\nconnection. When that connection died without a word, net/http kept using\nit, and a healthy provider stayed out of reach for up to 16 minutes.\n\nProviders are now called over HTTP/1.1 only, so each open request has its\nown connection and a dead one costs only the request on it. TCP\nkeep-alive closes dead idle connections within 30 seconds.\n\nThe docs also say that a client that gives up before first_token gets no\nfailover.",
+   "date": "2026-12-24T17:54:08Z",
    "repo_description": ""
   },
   "c4": {
    "repo": "modelmesh",
-   "sha": "73dea3c",
-   "subject": "Ask a second target when the first is slow to begin",
-   "body": "A slow model kept the client waiting until first_token ran out, and only\nthen was the next one asked. With \"hedge_after\" on a model, a target that\nhas not begun its answer by then gets a second one beside it, and the\nclient gets the answer of the first to begin. It is off by default.\n\nA stream begins with its first text or tool call, not its first event:\nsome models send an empty event at once and the text much later.\n\nThere is at most one extra target per request. It counts toward\nmax_attempts and spends a token of the retry budget, so hedging cannot\n[...]",
-   "date": "2026-12-25T14:12:10Z",
+   "sha": "443c871",
+   "subject": "Open the breaker when a provider keeps breaking its streams",
+   "body": "Every stream counts as a success when it starts, which reset the failure\ncount, so a provider that broke all its streams was hardly ever skipped.\n\nBreaks are now counted on their own: when failure_threshold streams that\nstarted one after another have all broken, the breaker opens. The order\nis that of their starts, because a broken stream ends sooner than a clean\none and would otherwise make a mostly working provider look dead. If the\nstream of a half-open probe breaks, the breaker opens again at once.",
+   "date": "2026-12-24T11:10:34Z",
    "repo_description": ""
   },
   "c5": {
    "repo": "hivemind",
-   "sha": "edf0b10",
-   "subject": "drop two agents, answer faster, test on unseen chats, one-page readme",
-   "body": "- the case lead is gone: fixed code plans the checks for each kind of case,\n  once. the reconciler is code alone and puts the answers on one fact sheet\n  (migration 015). 24 parts, 8 of them use a model\n- \"reading your message\" shows at once, and a slow model's next free model is\n  asked beside it; the first good answer counts. on the same 20 chats, 95% of\n  replies came within 10 s instead of 34 s\n- graph.py is split into the nodes package, private codes are out of the\n  comments, and ruff and mypy run with the tests on every push\n[...]",
-   "date": "2026-12-24T05:51:48Z",
+   "sha": "c40b21f",
+   "subject": "keep an executive's decision through an outage, hide more upi ids, read every answer",
+   "body": "- a upi id is hidden with a full stop after it or a space typed in it, while\n  \"i paid 500 @ paytm\" stays as written\n- a decision that could not be carried out because the backend was down is\n  carried out by the sweep, for a week; nothing is paid or told twice\n- a rejection names what the customer asked for instead of always saying \"we\n  can't give a refund\", and the console offers only the reasons that fit\n- a message sent while an executive's question is open is read first: a safety\n  or legal message gets a case of its own at once, another request is worked\n[...]",
+   "date": "2026-12-24T10:37:54Z",
    "repo_description": ""
   },
   "c6": {
    "repo": "hivemind",
-   "sha": "ef4605f",
-   "subject": "drop the tests badge from the readme",
-   "body": "the tests section already says what github runs on every push.",
-   "date": "2026-12-23T16:37:18Z",
+   "sha": "cb64052",
+   "subject": "license: switch from mit to agpl-3.0",
+   "body": "changed copies, hosted ones too, have to share their source.",
+   "date": "2026-12-25T17:27:26Z",
    "repo_description": ""
   },
   "c7": {
-   "repo": "hivemind",
-   "sha": "a9ed942",
-   "subject": "name the result columns by agent count",
-   "body": "",
-   "date": "2026-12-24T13:33:18Z",
-   "repo_description": ""
-  },
-  "c8": {
    "repo": "hivemind",
    "sha": "aed61e0",
    "subject": "call the model parts llm parts, not separate agents",
@@ -88,121 +76,78 @@
    "date": "2026-12-25T14:06:59Z",
    "repo_description": ""
   },
-  "c9": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "ba7d331",
-   "subject": "Add 40 questions and document how Qwen answers them",
+  "c8": {
+   "repo": "hivemind",
+   "sha": "51777b7",
+   "subject": "readme: how to stop, start over and change a port",
    "body": "",
-   "date": "2026-12-24T05:54:08Z",
-   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
-  },
-  "c10": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "15e5556",
-   "subject": "Search in the manual's words and split long tables",
-   "body": "Before searching, ask and compare let the LLM write up to three search lines with the terms that the manual uses. A long table now has one passage for each function or row, and the options of every program are found by name.\n\nQuestions about upgrading to the selected version are no longer refused, and neither are questions with an unrelated acronym. A long question gets fewer passages or a clear message instead of an error. Add the wording and comparison question sets to the benchmark.\n\nSnapshots need a new import, because the passages changed.",
-   "date": "2026-12-23T15:45:39Z",
-   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
-  },
-  "c11": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "4fdab2c",
-   "subject": "Read plain numbers as numbers and review question parts in context",
-   "body": "",
-   "date": "2026-12-24T05:54:06Z",
-   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
-  },
-  "c12": {
-   "repo": "version-aware-postgresql-documentation-assistant",
-   "sha": "40ea788",
-   "subject": "Run the tests and a search of the real manuals on GitHub",
-   "body": "Check the Go code, run the Python tests with PostgreSQL on three Python versions, and import, index and search the three manuals. The search fails below 100 of 143 found questions, or with one result from the wrong version.",
-   "date": "2026-12-23T15:45:40Z",
-   "repo_description": "Ask questions about PostgreSQL 16 and 17 and get quotes from the official manual of exactly that version, with citations you can reopen. Runs locally."
+   "date": "2026-12-25T10:33:32Z",
+   "repo_description": ""
   }
  },
  "draft": [
   {
-   "text": "Skipped models that had exhausted their daily quota.",
+   "text": "Added HTTPS support for mock LLM and warm-up load.",
    "cites": [
     "c1"
    ]
   },
   {
-   "text": "Added a header indicating why each model was bypassed.",
+   "text": "Switched providers to HTTP/1.1 and tightened breaker rules.",
    "cites": [
-    "c2"
+    "c3",
+    "c4"
    ]
   },
   {
-   "text": "Removed two agents, cutting response time to under ten secs.",
+   "text": "Masked UPI IDs and kept executive decisions during outages.",
    "cites": [
     "c5"
    ]
   },
   {
-   "text": "Search now uses manual wording and splits long tables.",
+   "text": "Renamed model parts to LLM parts and updated tracing.",
    "cites": [
-    "c10"
-   ]
-  },
-  {
-   "text": "Interpreted plain numbers as numeric values in questions.",
-   "cites": [
-    "c11"
+    "c7"
    ]
   }
  ],
- "struck": {
-  "2": "Commit reports 95% within 10 s, not all under ten seconds."
- },
+ "struck": {},
  "rows": [
   {
    "kind": "add",
-   "text": "Skipped models that had exhausted their daily quota.",
+   "text": "Added HTTPS support for mock LLM and warm-up load.",
    "cites": [
-    "modelmesh@4c5978b"
+    "modelmesh@fe385f0"
    ]
   },
   {
    "kind": "add",
-   "text": "Added a header indicating why each model was bypassed.",
+   "text": "Switched providers to HTTP/1.1 and tightened breaker rules.",
    "cites": [
-    "modelmesh@7969708"
-   ]
-  },
-  {
-   "kind": "del",
-   "text": "Removed two agents, cutting response time to under ten secs.",
-   "reason": "Commit reports 95% within 10 s, not all under ten seconds."
-  },
-  {
-   "kind": "add",
-   "text": "Removed two agents; 95% of replies were within 10 s.",
-   "cites": [
-    "hivemind@edf0b10"
-   ],
-   "fix": true
-  },
-  {
-   "kind": "add",
-   "text": "Search now uses manual wording and splits long tables.",
-   "cites": [
-    "version-aware-postgresql-documentation-assistant@15e5556"
+    "modelmesh@9772b36",
+    "modelmesh@443c871"
    ]
   },
   {
    "kind": "add",
-   "text": "Interpreted plain numbers as numeric values in questions.",
+   "text": "Masked UPI IDs and kept executive decisions during outages.",
    "cites": [
-    "version-aware-postgresql-documentation-assistant@4fdab2c"
+    "hivemind@c40b21f"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Renamed model parts to LLM parts and updated tracing.",
+   "cites": [
+    "hivemind@aed61e0"
    ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 1.73
+   "secs": 1.01
   },
   {
    "name": "retriever",
@@ -210,23 +155,11 @@
   },
   {
    "name": "writer",
-   "secs": 2.89
+   "secs": 2.31
   },
   {
    "name": "judge",
-   "secs": 1.51
-  },
-  {
-   "name": "writer",
-   "secs": 13.82
-  },
-  {
-   "name": "writer",
-   "secs": 0.0
-  },
-  {
-   "name": "judge",
-   "secs": 5.54
+   "secs": 0.94
   }
  ]
 }
