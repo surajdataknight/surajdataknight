@@ -18,7 +18,7 @@
 <rect x="203.0" y="114" width="216.0" height="26" rx="13" fill="#110e1a" stroke="#272038"/>
 <rect x="203.0" y="114" width="216.0" height="26" rx="13" fill="none" stroke="#a78bfa" style="opacity:0;animation:k2 11.0s linear infinite"/>
 <circle cx="216.0" cy="127" r="3.5" fill="#a78bfa"/>
-<text x="226.0" y="131" class="s"><tspan class="p">retriever</tspan><tspan class="d"> 8 of 26 commits</tspan></text>
+<text x="226.0" y="131" class="s"><tspan class="p">retriever</tspan><tspan class="d"> 7 of 10 commits</tspan></text>
 <line x1="423.0" y1="127" x2="439.0" y2="127" stroke="#4a4260" stroke-width="1.3"/><path d="M436.0,123.5 L440.0,127 L436.0,130.5" fill="none" stroke="#4a4260" stroke-width="1.3"/>
 <rect x="445.0" y="114" width="141.0" height="26" rx="13" fill="#110e1a" stroke="#272038"/>
 <rect x="445.0" y="114" width="141.0" height="26" rx="13" fill="none" stroke="#a78bfa" style="opacity:0;animation:k3 11.0s linear infinite"/>
@@ -33,11 +33,11 @@
 <rect x="36" y="158" width="768" height="36" rx="8" fill="#151022" stroke="#272038"/>
 <text x="52" y="181" class="m"><tspan class="p b">this-week.md</tspan><tspan class="v">  +4</tspan><tspan class="f"> −0</tspan></text>
 <text x="788" y="181" text-anchor="end" class="s d"><tspan class="g">judge passed every line</tspan></text>
-<g style="animation:k5 11.0s linear infinite"><rect x="36" y="194" width="768" height="26" fill="none"/><text x="66" y="211" text-anchor="end" class="s f">1</text><text x="80" y="211" class="m f"> </text><text x="100" y="211" class="m v">## this week · 2026-12-24 → 12-31</text></g>
-<g style="animation:k6 11.0s linear infinite"><rect x="36" y="220" width="768" height="26" fill="#a78bfa14"/><text x="66" y="237" text-anchor="end" class="s f">2</text><text x="80" y="237" class="m v">+</text><text x="100" y="237" class="m">Added HTTPS support for mock LLM and warm-up load.</text><text x="788" y="237" text-anchor="end" class="s d">modelmesh</text></g>
-<g style="animation:k7 11.0s linear infinite"><rect x="36" y="246" width="768" height="26" fill="#a78bfa14"/><text x="66" y="263" text-anchor="end" class="s f">3</text><text x="80" y="263" class="m v">+</text><text x="100" y="263" class="m">Switched providers to HTTP/1.1 and tightened breaker rules.</text><text x="788" y="263" text-anchor="end" class="s d">modelmesh +1</text></g>
-<g style="animation:k8 11.0s linear infinite"><rect x="36" y="272" width="768" height="26" fill="#a78bfa14"/><text x="66" y="289" text-anchor="end" class="s f">4</text><text x="80" y="289" class="m v">+</text><text x="100" y="289" class="m">Masked UPI IDs and kept executive decisions during outages.</text><text x="788" y="289" text-anchor="end" class="s d">hivemind</text></g>
-<g style="animation:k9 11.0s linear infinite"><rect x="36" y="298" width="768" height="26" fill="#a78bfa14"/><text x="66" y="315" text-anchor="end" class="s f">5</text><text x="80" y="315" class="m v">+</text><text x="100" y="315" class="m">Renamed model parts to LLM parts and updated tracing.</text><text x="788" y="315" text-anchor="end" class="s d">hivemind</text></g>
+<g style="animation:k5 11.0s linear infinite"><rect x="36" y="194" width="768" height="26" fill="none"/><text x="66" y="211" text-anchor="end" class="s f">1</text><text x="80" y="211" class="m f"> </text><text x="100" y="211" class="m v">## this week · 2026-12-25 → 01-01</text></g>
+<g style="animation:k6 11.0s linear infinite"><rect x="36" y="220" width="768" height="26" fill="#a78bfa14"/><text x="66" y="237" text-anchor="end" class="s f">2</text><text x="80" y="237" class="m v">+</text><text x="100" y="237" class="m">Fixed hedging to count slow or empty replies as failures.</text><text x="788" y="237" text-anchor="end" class="s d">modelmesh</text></g>
+<g style="animation:k7 11.0s linear infinite"><rect x="36" y="246" width="768" height="26" fill="#a78bfa14"/><text x="66" y="263" text-anchor="end" class="s f">3</text><text x="80" y="263" class="m v">+</text><text x="100" y="263" class="m">Allowed each target to specify its own request parameters.</text><text x="788" y="263" text-anchor="end" class="s d">modelmesh</text></g>
+<g style="animation:k8 11.0s linear infinite"><rect x="36" y="272" width="768" height="26" fill="#a78bfa14"/><text x="66" y="289" text-anchor="end" class="s f">4</text><text x="80" y="289" class="m v">+</text><text x="100" y="289" class="m">Renamed model parts to llm parts and updated tracing.</text><text x="788" y="289" text-anchor="end" class="s d">hivemind</text></g>
+<g style="animation:k9 11.0s linear infinite"><rect x="36" y="298" width="768" height="26" fill="#a78bfa14"/><text x="66" y="315" text-anchor="end" class="s f">5</text><text x="80" y="315" class="m v">+</text><text x="100" y="315" class="m">Added readme steps to stop, restart, and change the port.</text><text x="788" y="315" text-anchor="end" class="s d">hivemind</text></g>
 <rect x="36" y="158" width="768" height="174" rx="8" fill="none" stroke="#272038"/>
 <line x1="36" y1="194" x2="804" y2="194" stroke="#272038"/>
 </svg>

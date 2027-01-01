@@ -1,20 +1,20 @@
 {
  "window": {
   "label": "week",
-  "since": "2026-12-24",
-  "until": "2026-12-31",
-  "commits": 26
+  "since": "2026-12-25",
+  "until": "2027-01-01",
+  "commits": 10
  },
- "ran_at": "2026-12-31 09:06 UTC",
+ "ran_at": "2027-01-01 09:29 UTC",
  "plan": {
   "tasks": [
    {
     "repo": "modelmesh",
-    "query": "benchmark network delay dead provider"
+    "query": "Fix edge cases hedging params"
    },
    {
     "repo": "hivemind",
-    "query": "keep executive decision through outage"
+    "query": "call model parts llm parts"
    }
   ],
   "fallback": false
@@ -22,42 +22,42 @@
  "pool": {
   "c1": {
    "repo": "modelmesh",
-   "sha": "fe385f0",
-   "subject": "Benchmark network delay and dead provider connections",
-   "body": "scripts/bench-network.sh runs the gateway over HTTPS on a simulated\nnetwork. One part adds delay on the client and provider side, the other\nmakes open provider connections go silent, and compares v1.0.1 with the\ncurrent version.\n\nmockllm can now serve HTTPS (-tls-cert, -tls-key), and loadgen can send\nwarm-up load that is left out of the report (-warmup).\n\nThe results are in docs/benchmarks.md, with the raw data beside the\nearlier runs.",
-   "date": "2026-12-25T08:35:30Z",
+   "sha": "624f2f6",
+   "subject": "Fix edge cases in hedging, params and move reasons",
+   "body": "A slow target that lost the race counted as working as soon as it sent\nits first event. A model that sends an empty event and then hangs was\ntherefore never rested. It now has to send text, a tool call or one more\nevent; a timeout or an error before that counts as a failure.\n\nmax_tokens and max_completion_tokens now count as one field, so a target's\nparams no longer add one name when the client sent the other.\n\nIn X-ModelMesh-Moves, a 402 is now \"used up\" and a 504 is \"slow\".",
+   "date": "2026-12-25T14:12:12Z",
    "repo_description": ""
   },
   "c2": {
    "repo": "modelmesh",
-   "sha": "48fdf80",
-   "subject": "Correct the breaker note in the benchmark doc",
-   "body": "The breaker no longer opens in the faults scenario: streams that stall\nafter the load has ended are not taken for a dead provider any more.",
-   "date": "2026-12-24T11:45:15Z",
+   "sha": "7eddd74",
+   "subject": "Let a target set its own request fields",
+   "body": "Models in one list often need different settings, such as a higher\nmax_tokens for a model that thinks first. Until now every target got the\nsame request, with only the model name changed.\n\nA target can now have \"params\", fields that are sent to that target only.\nThey fill in what the client left out: a field the client sends always\nwins, also when it is null. model, messages, stream and stream_options are\nrefused at startup, because the gateway sets them.",
+   "date": "2026-12-25T14:11:54Z",
    "repo_description": ""
   },
   "c3": {
    "repo": "modelmesh",
-   "sha": "9772b36",
-   "subject": "Keep a dead provider connection from blocking the provider",
-   "body": "HTTPS providers were called over HTTP/2, where many requests share one\nconnection. When that connection died without a word, net/http kept using\nit, and a healthy provider stayed out of reach for up to 16 minutes.\n\nProviders are now called over HTTP/1.1 only, so each open request has its\nown connection and a dead one costs only the request on it. TCP\nkeep-alive closes dead idle connections within 30 seconds.\n\nThe docs also say that a client that gives up before first_token gets no\nfailover.",
-   "date": "2026-12-24T17:54:08Z",
+   "sha": "73dea3c",
+   "subject": "Ask a second target when the first is slow to begin",
+   "body": "A slow model kept the client waiting until first_token ran out, and only\nthen was the next one asked. With \"hedge_after\" on a model, a target that\nhas not begun its answer by then gets a second one beside it, and the\nclient gets the answer of the first to begin. It is off by default.\n\nA stream begins with its first text or tool call, not its first event:\nsome models send an empty event at once and the text much later.\n\nThere is at most one extra target per request. It counts toward\nmax_attempts and spends a token of the retry budget, so hedging cannot\n[...]",
+   "date": "2026-12-25T14:12:10Z",
    "repo_description": ""
   },
   "c4": {
    "repo": "modelmesh",
-   "sha": "443c871",
-   "subject": "Open the breaker when a provider keeps breaking its streams",
-   "body": "Every stream counts as a success when it starts, which reset the failure\ncount, so a provider that broke all its streams was hardly ever skipped.\n\nBreaks are now counted on their own: when failure_threshold streams that\nstarted one after another have all broken, the breaker opens. The order\nis that of their starts, because a broken stream ends sooner than a clean\none and would otherwise make a mostly working provider look dead. If the\nstream of a half-open probe breaks, the breaker opens again at once.",
-   "date": "2026-12-24T11:10:34Z",
+   "sha": "a4f6392",
+   "subject": "switch license to AGPL-3.0",
+   "body": "",
+   "date": "2026-12-25T17:31:48Z",
    "repo_description": ""
   },
   "c5": {
    "repo": "hivemind",
-   "sha": "c40b21f",
-   "subject": "keep an executive's decision through an outage, hide more upi ids, read every answer",
-   "body": "- a upi id is hidden with a full stop after it or a space typed in it, while\n  \"i paid 500 @ paytm\" stays as written\n- a decision that could not be carried out because the backend was down is\n  carried out by the sweep, for a week; nothing is paid or told twice\n- a rejection names what the customer asked for instead of always saying \"we\n  can't give a refund\", and the console offers only the reasons that fit\n- a message sent while an executive's question is open is read first: a safety\n  or legal message gets a case of its own at once, another request is worked\n[...]",
-   "date": "2026-12-24T10:37:54Z",
+   "sha": "aed61e0",
+   "subject": "call the model parts llm parts, not separate agents",
+   "body": "hivemind is described as one support agent: a workflow of 24 parts, 8 of which\nuse an llm. readme, docs and screens use those words. trace spans for the parts\nare now chain spans with a hivemind.part attribute, and the evaluation reads\nthat. demo video and gifs recorded again.",
+   "date": "2026-12-25T14:06:59Z",
    "repo_description": ""
   },
   "c6": {
@@ -70,14 +70,6 @@
   },
   "c7": {
    "repo": "hivemind",
-   "sha": "aed61e0",
-   "subject": "call the model parts llm parts, not separate agents",
-   "body": "hivemind is described as one support agent: a workflow of 24 parts, 8 of which\nuse an llm. readme, docs and screens use those words. trace spans for the parts\nare now chain spans with a hivemind.part attribute, and the evaluation reads\nthat. demo video and gifs recorded again.",
-   "date": "2026-12-25T14:06:59Z",
-   "repo_description": ""
-  },
-  "c8": {
-   "repo": "hivemind",
    "sha": "51777b7",
    "subject": "readme: how to stop, start over and change a port",
    "body": "",
@@ -87,26 +79,25 @@
  },
  "draft": [
   {
-   "text": "Added HTTPS support for mock LLM and warm-up load.",
+   "text": "Fixed hedging to count slow or empty replies as failures.",
    "cites": [
     "c1"
    ]
   },
   {
-   "text": "Switched providers to HTTP/1.1 and tightened breaker rules.",
+   "text": "Allowed each target to specify its own request parameters.",
    "cites": [
-    "c3",
-    "c4"
+    "c2"
    ]
   },
   {
-   "text": "Masked UPI IDs and kept executive decisions during outages.",
+   "text": "Renamed model parts to llm parts and updated tracing.",
    "cites": [
     "c5"
    ]
   },
   {
-   "text": "Renamed model parts to LLM parts and updated tracing.",
+   "text": "Added readme steps to stop, restart, and change the port.",
    "cites": [
     "c7"
    ]
@@ -116,38 +107,37 @@
  "rows": [
   {
    "kind": "add",
-   "text": "Added HTTPS support for mock LLM and warm-up load.",
+   "text": "Fixed hedging to count slow or empty replies as failures.",
    "cites": [
-    "modelmesh@fe385f0"
+    "modelmesh@624f2f6"
    ]
   },
   {
    "kind": "add",
-   "text": "Switched providers to HTTP/1.1 and tightened breaker rules.",
+   "text": "Allowed each target to specify its own request parameters.",
    "cites": [
-    "modelmesh@9772b36",
-    "modelmesh@443c871"
+    "modelmesh@7eddd74"
    ]
   },
   {
    "kind": "add",
-   "text": "Masked UPI IDs and kept executive decisions during outages.",
-   "cites": [
-    "hivemind@c40b21f"
-   ]
-  },
-  {
-   "kind": "add",
-   "text": "Renamed model parts to LLM parts and updated tracing.",
+   "text": "Renamed model parts to llm parts and updated tracing.",
    "cites": [
     "hivemind@aed61e0"
+   ]
+  },
+  {
+   "kind": "add",
+   "text": "Added readme steps to stop, restart, and change the port.",
+   "cites": [
+    "hivemind@51777b7"
    ]
   }
  ],
  "spans": [
   {
    "name": "planner",
-   "secs": 1.01
+   "secs": 0.53
   },
   {
    "name": "retriever",
@@ -155,11 +145,11 @@
   },
   {
    "name": "writer",
-   "secs": 2.31
+   "secs": 2.06
   },
   {
    "name": "judge",
-   "secs": 0.94
+   "secs": 0.61
   }
  ]
 }
